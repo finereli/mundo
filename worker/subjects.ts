@@ -30,6 +30,7 @@ export interface Subject {
   kind: 'subject'
   code: string
   name: string // in the menu
+  blurb: string // what it is, in a line, for the catalog
   short?: string // for the title bar, when the name is long
   // A voice for the [[...]] buttons (worker/speech.ts), when sound matters.
   speech?: { voice: string; locale: string; name: string }
@@ -70,6 +71,7 @@ export const SUBJECTS: Record<string, Subject> = {
     kind: 'subject',
     code: 'en-words',
     name: 'English spelling',
+    blurb: 'Why words are spelled the way they are: syllables, stress, the rules, and Latin and Greek roots.',
     speech: { voice: 'en-CA-LiamNeural', locale: 'en-CA', name: 'Canadian English' },
     hearing:
       'Much of this is sound, and people who\'ve spoken English all their lives often can\'t hear stress or a weakened vowel in their own heads: they need to hear it, so play the words whenever the question is how something sounds.',
@@ -101,6 +103,7 @@ In your own writing, split a word into syllables with hyphens (*rab-bit*), put a
     kind: 'subject',
     code: 'en-sentences',
     name: 'English grammar',
+    blurb: 'How sentences are built, from subject and verb to punctuation and clear writing.',
     about: 'English grammar: the parts of a sentence, punctuation, and how sentences are built',
     learner: NATIVE,
     brings:
@@ -129,6 +132,7 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
     kind: 'subject',
     code: 'he-read',
     name: 'Hebrew reading and writing',
+    blurb: 'For people who already speak Hebrew: letters, vowels, roots and spelling.',
     short: 'Hebrew',
     speech: { voice: 'he-IL-HilaNeural', locale: 'he-IL', name: 'Hebrew' },
     hearing:
@@ -198,6 +202,7 @@ They can type Hebrew with a Hebrew keyboard, which is a setting on their phone o
     kind: 'subject',
     code: 'math',
     name: 'Math',
+    blurb: 'From fractions to algebra and logarithms, with mental math all the way.',
     about: 'math, from fractions to algebra and beyond, with mental math all the way',
     learner: (name) =>
       `${name} knows the four operations and has done some math at school or at home; the conversation will show how much, and where it stops making sense. They may be young or an adult.`,

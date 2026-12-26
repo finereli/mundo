@@ -7,6 +7,7 @@
   import ThemeIcon from './components/ThemeIcon.svelte'
   import Chat from './components/Chat.svelte'
   import Settings from './components/Settings.svelte'
+  import Catalog from './components/Catalog.svelte'
   import Words from './components/Words.svelte'
   import InstallBanner from '$shared/ui/InstallBanner.svelte'
   import PushBanner from '$shared/ui/PushBanner.svelte'
@@ -58,12 +59,6 @@
     return last ? ago(last, now) : undefined
   }
   const setMenu = (active: string[]) => tutor.setActive(active).catch((e) => (tutor.notice = e instanceof Error ? e.message : String(e)))
-  // Going back to a hidden course puts it in the menu again.
-  async function unhide(code: string) {
-    await setMenu([...(tutor.state?.active ?? []), code])
-    router.go(`/c/${code}`)
-    menuOpen = false
-  }
   const groups = $derived.by(() => {
     const active = tutor.state?.active ?? []
     return [
@@ -78,13 +73,12 @@
             done: studiedToday((tutor.state?.recent ?? []).filter((m) => m.lang === c.code), now),
             // The last one stays, so there's always a course to open.
             menu: [
-              ...(active.length > 1 ? [{ label: 'Hide', run: () => setMenu(active.filter((x) => x !== c.code)) }] : []),
+              ...(active.length > 1 ? [{ label: 'Remove from menu', run: () => setMenu(active.filter((x) => x !== c.code)) }] : []),
               { label: 'Settings', run: () => router.go(`/settings/course/${c.code}`) },
             ],
           })),
       },
-      ...(tutor.hidden.length ? [{ title: 'Hidden', fold: true, entries: tutor.hidden.map((c) => ({ label: c.name, hash: `/c/${c.code}`, note: lastIn(c.code), run: () => unhide(c.code) })) }] : []),
-      { entries: [{ label: 'Settings', hash: '/settings', current: view === 'settings' }] },
+      { entries: [...(tutor.catalog.length ? [{ label: 'Catalog', hash: '/catalog', current: view === 'catalog' }] : []), { label: 'Settings', hash: '/settings', current: view === 'settings' }] },
     ]
   })
 </script>
@@ -94,6 +88,8 @@
     <TopBar leading="back" title={sectionTitle} onleading={() => router.back(section === 'course' ? '/settings/courses' : '/settings')} />
   {:else if view === 'settings'}
     <TopBar leading="back" title="Settings" onleading={() => router.back('/')} />
+  {:else if view === 'catalog'}
+    <TopBar leading="back" title="Catalog" onleading={() => router.back('/')} />
   {:else if view === 'words'}
     <TopBar leading="back" title="Words" onleading={() => router.back('/')} />
   {:else}
@@ -102,6 +98,8 @@
   <div class="body">
     {#if view === 'settings'}
       <div class="scroll"><Settings {section} {course} /></div>
+    {:else if view === 'catalog'}
+      <div class="scroll"><Catalog /></div>
     {:else if view === 'words'}
       <div class="scroll"><Words /></div>
     {:else}

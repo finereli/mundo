@@ -10,7 +10,7 @@ import { build, compress, compressIdle, forget, insert, messages, validZone } fr
 import { BOOK, Reader, markerStream, story, type Mark } from './books'
 import { collect, words } from './words'
 import { pushRoutes, sendDue } from './reminders'
-import { Notebook, RECORD_TOOLS, checkRecords, record } from './record'
+import { Notebook, RECORD_TOOLS, checkRecords, progress, record } from './record'
 import { type Fact, LOG_FACTS, drilled, facts, hasFacts, parseFacts, saveFacts } from './facts'
 import { type SpeechEnv, audioType, say } from './speech'
 import { guideTool, usedLine } from './guide'
@@ -85,6 +85,7 @@ async function state(env: Env, sub: string) {
       name: c.name,
       short: c.short ?? c.name,
       kind: c.kind,
+      blurb: c.blurb,
       translit: c.translit ?? null,
       math: !isLanguage(c) && !!c.math,
       rtl: !isLanguage(c) && !!c.rtl,
@@ -102,6 +103,8 @@ async function state(env: Env, sub: string) {
     last: Object.fromEntries(
       (await env.DB.prepare("SELECT lang, MAX(created_at) AS at FROM messages WHERE user_sub = ? AND role = 'user' GROUP BY lang").bind(sub).all<{ lang: string; at: number }>()).results.map((r) => [r.lang, r.at])
     ),
+    // How far they've got in each, for the catalog.
+    progress: await progress(env.DB, sub, COURSES),
     // Sessions finished in the last two days, by their Done for today or the
     // tutor's {{end}}, for the menu's check on a course finished today. The
     // app decides, since "today" is their midnight.

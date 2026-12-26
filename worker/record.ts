@@ -131,6 +131,25 @@ const rowsOf = async (db: D1Database, sub: string, lang: string) =>
 const changesOf = async (db: D1Database, sub: string, lang: string) =>
   (await db.prepare('SELECT idea, name, needs, removed, why FROM map_changes WHERE user_sub = ? AND lang = ? ORDER BY created_at').bind(sub, lang).all<Change>()).results
 
+// How far they've got in each course: the ideas on their map they've used at
+// least once, of all of them. For the catalog, so it's rough on purpose:
+// someone who knew half the course already looks further back than they are.
+// The courses come as an argument, since they import this file.
+export async function progress(db: D1Database, sub: string, courses: { [lang: string]: Course }): Promise<{ [lang: string]: { used: number; of: number } }> {
+  const [used, changes] = await Promise.all([
+    db.prepare("SELECT DISTINCT lang, idea FROM record WHERE user_sub = ? AND what = 'used'").bind(sub).all<{ lang: string; idea: string }>(),
+    db.prepare('SELECT lang, idea, removed FROM map_changes WHERE user_sub = ?').bind(sub).all<{ lang: string; idea: string; removed: number }>(),
+  ])
+  const out: { [lang: string]: { used: number; of: number } } = {}
+  for (const lang of new Set(used.results.map((r) => r.lang))) {
+    if (!courses[lang]) continue
+    const map = new Set(courses[lang].nodes.filter((n) => n.kind !== 'word').map((n) => n.id))
+    for (const c of changes.results) if (c.lang === lang) c.removed ? map.delete(c.idea) : map.add(c.idea)
+    out[lang] = { used: used.results.filter((r) => r.lang === lang && map.has(r.idea)).length, of: map.size }
+  }
+  return out
+}
+
 // -------------------------------------------------------------- the tools
 
 // What each tool is for, with the reasons; when to use them is the tutor's

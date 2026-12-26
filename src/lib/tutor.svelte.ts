@@ -27,6 +27,7 @@ export interface Course {
   name: string
   short: string // for the title bar
   kind: 'language' | 'subject'
+  blurb: string // what it is, for the catalog
   translit: Translit | null
   rtl: boolean // Hebrew: their box and messages run from the side they write in
   math: boolean // the box mixes text and math, and messages draw LaTeX
@@ -41,6 +42,7 @@ interface State {
   notes: Record<string, string> // per course
   remindAt: string | null
   totalCost: number
+  progress?: Record<string, { used: number; of: number }> // ideas used at least once, per course
   last: Record<string, number> // when they last wrote, per course
   recent: Array<{ lang: string; at: number; done: number }> // their Done for today of the last two days
 }
@@ -104,15 +106,17 @@ class Tutor {
     this.messagesFor = messages ? code : null
   }
 
-  // Written in before and taken out of the menu. The ones they never started
-  // are under Add a course.
-  get hidden() {
+  // The courses they aren't taking: the ones they've written in first, latest
+  // on top, then the rest in the usual order.
+  get catalog() {
     const st = this.state
-    return st?.courses.filter((c) => !st.active.includes(c.code) && st.last?.[c.code]) ?? []
+    const last = (c: Course) => st?.last?.[c.code] ?? 0
+    return st?.courses.filter((c) => !st.active.includes(c.code)).sort((a, b) => last(b) - last(a)) ?? []
   }
-  get unstarted() {
-    const st = this.state
-    return st?.courses.filter((c) => !st.active.includes(c.code) && !st.last?.[c.code]) ?? []
+
+  // Start one from the catalog, or go back to it.
+  async take(code: string) {
+    if (this.state && !this.state.active.includes(code)) await this.setActive([...this.state.active, code])
   }
 
   // The courses in the menu. Taking out the open one opens another.

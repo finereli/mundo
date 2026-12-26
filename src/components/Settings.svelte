@@ -97,7 +97,6 @@
     location.hash = `#/c/${code}`
   }
   // In the menu or not. The last one stays.
-  let adding = $state(false)
   async function toggle(code: string) {
     const active = st?.active ?? []
     const next = active.includes(code) ? active.filter((c) => c !== code) : [...active, code]
@@ -111,11 +110,6 @@
       switching = false
     }
   }
-  async function add(code: string) {
-    adding = false
-    await open(code)
-  }
-
   async function startOver() {
     if (!c || !confirm(`Start ${c.name} over from the beginning? The tutor forgets the whole conversation and what it noted about you. Your other courses stay as they are.`)) return
     await tutor.startOver(c.code)
@@ -146,38 +140,15 @@
       <section><p class="hint">Sign in first.</p></section>
     {:else if st}
       <section>
-        <p class="hint">Each course has its own conversation and keeps your place. Yours are in the menu.</p>
+        <p class="hint">The courses you're taking. Each has its own conversation.</p>
         <ul class="rows">
           {#each st.courses.filter((x) => st.active.includes(x.code)) as x (x.code)}
             <SettingsRow href="#/settings/course/{x.code}" title={x.name} sub={x.code === st.lang ? 'Open now' : x.kind === 'language' ? 'Language' : 'Subject'} />
           {/each}
         </ul>
       </section>
-      {#if tutor.hidden.length}
-        <section>
-          <h3>Hidden</h3>
-          <p class="hint">Courses you've started and taken out of the menu. They keep your place.</p>
-          <ul class="rows">
-            {#each tutor.hidden as x (x.code)}
-              <SettingsRow href="#/settings/course/{x.code}" title={x.name} sub={x.kind === 'language' ? 'Language' : 'Subject'} />
-            {/each}
-          </ul>
-        </section>
-      {/if}
-      {#if tutor.unstarted.length}
-        <section>
-          {#if adding}
-            <h3>Add a course</h3>
-            {#each tutor.unstarted as x (x.code)}
-              <div class="setting">
-                <span>{x.name}</span>
-                <button class="apply-btn" disabled={switching} onclick={() => add(x.code)}>Add</button>
-              </div>
-            {/each}
-          {:else}
-            <button class="apply-btn" onclick={() => (adding = true)}>Add a course</button>
-          {/if}
-        </section>
+      {#if tutor.catalog.length}
+        <section><a class="link" href="#/catalog">More courses in the catalog</a></section>
       {/if}
     {/if}
   </SettingsPage>
@@ -215,7 +186,7 @@
           <span>In the menu</span>
           <button class="switch" class:on={st.active.includes(c.code)} role="switch" aria-checked={st.active.includes(c.code)} aria-label="{c.name} in the menu" disabled={switching || (st.active.length === 1 && st.active.includes(c.code))} onclick={() => toggle(c.code)}><span></span></button>
         </div>
-        <p class="hint gap">Taking it out of the menu keeps your place for when you add it back.</p>
+        <p class="hint gap">Out of the menu, it goes back to the catalog and keeps your place.</p>
       </section>
       <section>
         <h3>Start over</h3>

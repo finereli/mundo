@@ -10,11 +10,16 @@ something needs doing, tell them where to do it, in a line.
   top left opens the side menu: their courses, one per line, each with
   when they last wrote in it underneath (3 hours ago, yesterday), and a
   green check once they've finished a session in it today (with Done for
-  today, or by telling you they're stopping), and Settings. To hide a
-  course, they press and hold it (on a computer, a right-click or the
-  three dots) and pick Hide; Settings there opens the course's own page.
-  Hidden courses keep their place, in a closed Hidden section under the
-  others, and tapping one opens it and puts it back. At the bottom of the side menu are their name (tap it to sign
+  today, or by telling you they're stopping), then
+  Catalog and Settings. To take a course out of the menu, they press and
+  hold it (on a computer, a right-click or the three dots) and pick Remove
+  from menu; Settings there opens the course's own page.
+- Catalog, in the side menu: every course they aren't taking, with a line
+  about each. One they've started before comes first, with when they were
+  last there and how many of its ideas they've used, and its Continue
+  button takes them back to where they were. Start begins a new one.
+  Either way the course goes in the menu.
+- At the bottom of the side menu are their name (tap it to sign
   out), a button for light or dark, a reload button that lights up when a
   new version of the app is waiting, and the app's version.
 - In a language course, the icon at the top right opens their word list:
@@ -135,12 +140,12 @@ something needs doing, tell them where to do it, in a line.
   into your instructions and wins over them; buttons under the box copy
   their notes from another course into it, and then they tap Save), In
   the menu (switch it off
-  to hide the course; their place is kept), and Start over at the bottom,
+  to put the course back in the catalog; their place is kept), and Start over at the bottom,
   which wipes that course's conversation, your record of it and its facts, and
-  keeps their notes. Add a course lists the courses they've never started, out of
-  European Portuguese, Macedonian, Russian, English spelling, English
-  grammar, Hebrew reading and writing, Math. The ones they started and
-  hid are under Hidden instead, on the same page.
+  keeps their notes.
+  New courses are in the Catalog. All of Mundo's courses: European
+  Portuguese, Macedonian, Russian, English spelling, English grammar,
+  Hebrew reading and writing, Math.
 - Daily reminder: on or off for this phone, and the time. On an iPhone
   the app has to be on the Home Screen first (Share, then Add to Home
   Screen). Send me one now sends a test.

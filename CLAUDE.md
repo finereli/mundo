@@ -171,17 +171,19 @@ those ten.
   A green check (`done`) marks a course finished today, by Done for
   today or the tutor's `{{end}}` (`studiedToday` in `src/lib/ago.ts`). Ten minutes of messages
   counted too at first, but a session marked done was the plainer sign. Settings > Courses lists the
-  installed ones, each with its own page (open it, notes for its tutor, in
-  the menu or not, start over), and an Add a course button for the rest.
-  Starting over lives there on purpose: it's rare, close to a debugging
-  tool. They hide a course from the menu itself (a long press, a
-  right-click or the dots, in the kit's Drawer) or with the switch on its
-  page. A course they've written in and hidden isn't the same to them as one
-  they never tried (Eli, December 2026), so it goes to a folded Hidden
-  section in the menu, where a tap brings it back, and Add a course lists
-  only the ones they never started (`hidden` and `unstarted` in
-  `src/lib/tutor.svelte.ts`). There's no finished state yet, since nothing
-  decides that a course is finished. Only the learner adds a course to the menu: an address (`#/c/<code>`)
+  ones they're taking, each with its own page (open it, notes for its
+  tutor, in the menu or not, start over). Starting over lives there on
+  purpose: it's rare, close to a debugging tool.
+  A course is either in the menu, because they're taking it, or in the
+  Catalog (`Catalog.svelte`), a page with every other course and a line
+  about each (`blurb`). One they've tried before is a catalog entry like
+  the rest, listed first, with when they were last there and how far they
+  got: the ideas they've used at least once, of all on their map
+  (`progress` in `worker/record.ts`). A Hidden section in the menu was
+  tried for an hour and dropped: Eli wants only what he's working on in
+  the menu, and hidden was a third state to look after (December 2026).
+  They take a course out from the menu itself (a long press, a right-click
+  or the dots, in the kit's Drawer) or with the switch on its page. Only the learner adds a course to the menu: an address (`#/c/<code>`)
   never does, since Back from Settings used to put a course right back after
   a learner took it out (December 2026). `users.lang` is the one open last. A switch shows at once:
   the app keeps each conversation it has loaded and shows it while it
@@ -772,6 +774,12 @@ those ten.
 
 ## Roadmap
 
+- Courses as data, so one can be added or changed without a deploy. The
+  catalog should hold a hundred one day. For now they stay in the source,
+  since most course changes come with code (a new widget, a typing spec),
+  and a deploy takes a minute. Move them once new courses stop needing
+  code, or once someone who can't deploy wants to write one. Search and
+  grouping in the catalog come with the numbers.
 - More subjects, the ones that can be worked out from a few principles:
   physics (mechanics first: predict, get it wrong, fix the model),
   chemistry (from an element's place in the periodic table you can predict

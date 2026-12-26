@@ -15,6 +15,7 @@ export interface Language {
   kind: 'language'
   code: string
   name: string
+  blurb: string // what it is, in a line, for the catalog
   short?: string // for the title bar, when the name is long
   voice: string // how the prompt names the voice
   // The Azure voice the course app uses (worker/speech.ts).
@@ -49,6 +50,7 @@ export const LANGUAGES: Record<string, Language> = {
     kind: 'language',
     code: 'pt',
     name: 'European Portuguese',
+    blurb: 'Build your own sentences from the first lesson, in the Portuguese of Portugal, and read old stories together.',
     short: 'Portuguese',
     voice: 'Portuguese (Portugal)',
     speech: { voice: 'pt-PT-RaquelNeural', locale: 'pt-PT' },
@@ -81,6 +83,7 @@ export const LANGUAGES: Record<string, Language> = {
     kind: 'language',
     code: 'mk',
     name: 'Macedonian',
+    blurb: 'Build your own sentences from the first lesson, and learn to read and write them in Cyrillic.',
     voice: 'Macedonian',
     speech: { voice: 'mk-MK-MarijaNeural', locale: 'mk-MK' },
     learner: (name) =>
@@ -132,6 +135,7 @@ export const LANGUAGES: Record<string, Language> = {
     kind: 'language',
     code: 'ru',
     name: 'Russian',
+    blurb: 'Start from nothing: build your own sentences from the first lesson, and learn the letters as they come up.',
     voice: 'Russian',
     speech: { voice: 'ru-RU-SvetlanaNeural', locale: 'ru-RU' },
     learner: (name) =>
