@@ -21,6 +21,9 @@ export interface Translit {
   button: string // on the button under the box: абв
   off?: boolean // starts switched off in the box, for a course where they mostly write English
   strip?: Array<[string, string]> // keys that are hard to guess, shown above the box: key, letter
+  // An apostrophe between two letters only keeps them from being read as a
+  // pair (t't), and goes. After these letters it stays, as part of the word.
+  apart?: string
   ends?: Record<string, string> // letters with another shape at the end of a word (מ, ם)
 }
 
@@ -41,7 +44,7 @@ export function translit(spec: Translit) {
   for (const [pat] of spec.multi) for (let i = 1; i < pat.length; i++) pending.add(pat.slice(0, i))
   // The characters a run can hold: Latin letters, and whatever else the
   // spec turns into a letter (an apostrophe for ь).
-  const extra = [...new Set([...spec.multi.map(([p]) => p), ...Object.keys(spec.single)].join(''))].filter((c) => !/[a-z]/i.test(c))
+  const extra = [...new Set([...spec.multi.map(([p]) => p), ...Object.keys(spec.single), spec.apart === undefined ? '' : "'’"].join(''))].filter((c) => !/[a-z]/i.test(c))
   const runs = new RegExp(`[a-zA-Z${extra.map((c) => c.replace(/[\\\]^-]/g, '\\$&')).join('')}]+`, 'g')
   const matchCase = (out: string, src: string) => (src === src.toUpperCase() && /[a-z]/i.test(src) ? out.charAt(0).toUpperCase() + out.slice(1) : out)
   function run(s: string, final: boolean, before: string) {
@@ -55,6 +58,10 @@ export function translit(spec: Translit) {
         break
       }
       const prev = out ? out[out.length - 1] : before
+      if (spec.apart !== undefined && /^['’][a-z]/i.test(s.slice(i)) && LETTER.test(prev) && !spec.apart.includes(prev)) {
+        i++
+        continue
+      }
       const multi = spec.multi.find(([p, , ctx]) => low.startsWith(p) && fits(ctx, prev))
       if (multi) {
         out += matchCase(multi[1], s[i])

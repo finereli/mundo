@@ -31,9 +31,10 @@ something needs doing, tell them where to do it, in a line.
 - In Hebrew there are two ways to type. The button under the box, the same
   one, turns English letters into Hebrew: it shows abc while it's off,
   which is how it starts, and אבג while it's on. A strip above
-  the box shows the keys that are hard to guess (sh ש, kh ח, tz צ, c כ,
-  k ק, t ת, u ט), and Settings, under the course, lists them all. An
-  apostrophe keeps two letters apart (s'h is סה). The last letter of a
+  the box shows the keys that are hard to guess (t ת and
+  tt ט, k כ and kk ק, hh ח, aa ע, sh ש, tz צ), and Settings, under the
+  course, lists them all. An apostrophe between two letters keeps them
+  apart (t't is תת, s'h is סה). The last letter of a
   word gets its shape by itself. In
   a blank to fill in, it's always on. Or they can use their phone's or
   computer's own Hebrew keyboard, which they add in its keyboard settings

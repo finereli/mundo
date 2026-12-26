@@ -134,24 +134,24 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
     hearing:
       'They know Hebrew by ear, so a word they hear is a word they understand. That makes the voice the best way to ask for a spelling: play the word, and they write it. It also settles a reading, after they\'ve tried one.',
     rtl: true,
-    // The keys follow how people write Hebrew in English letters, except that
-    // letters that sound the same have their own, since choosing is the
-    // lesson. Hebrew leaves most vowels out, so two letters can look like a
-    // pair (כניסה has ס then ה): an apostrophe keeps them apart, s'h. The pairs
-    // are the ones that rarely collide in a list of common words; ch for ח
-    // would have turned רוצה or צריכה into something else.
+    // Of two letters that sound the same, the second is the first one's key
+    // twice (t ת, tt ט), so they choose, since choosing is the lesson. Hebrew
+    // leaves most vowels out, so two letters can look like a pair (לתת has ת
+    // twice, כניסה has ס then ה): an apostrophe keeps them apart, t't, s'h. In
+    // a list of common words about 1 in 60 needs one, most often ה before ח.
     translit: {
       script: 'Hebrew',
       button: 'אבג',
       off: true,
-      multi: [["s'h", 'סה'], ["k'h", 'קה'], ["t'z", 'תז'], ['s’h', 'סה'], ['k’h', 'קה'], ['t’z', 'תז'], ['sh', 'ש'], ['kh', 'ח'], ['tz', 'צ']],
+      multi: [['tt', 'ט'], ['kk', 'ק'], ['hh', 'ח'], ['aa', 'ע'], ['sh', 'ש'], ['tz', 'צ']],
       single: {
-        a: 'א', b: 'ב', g: 'ג', d: 'ד', h: 'ה', v: 'ו', o: 'ו', z: 'ז', x: 'ח', u: 'ט', y: 'י', i: 'י', c: 'כ', l: 'ל', m: 'מ',
-        n: 'נ', s: 'ס', e: 'ע', p: 'פ', f: 'פ', k: 'ק', q: 'ק', r: 'ר', w: 'ש', t: 'ת', j: "ג'",
+        a: 'א', b: 'ב', g: 'ג', d: 'ד', h: 'ה', v: 'ו', o: 'ו', z: 'ז', x: 'ח', u: 'ט', y: 'י', i: 'י', k: 'כ', c: 'כ', l: 'ל', m: 'מ',
+        n: 'נ', s: 'ס', e: 'ע', p: 'פ', f: 'פ', q: 'ק', r: 'ר', w: 'ש', t: 'ת', j: "ג'",
       },
+      apart: 'גזצ',
       ends: { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' },
-      strip: [['sh', 'ש'], ['kh', 'ח'], ['tz', 'צ'], ['c', 'כ'], ['k', 'ק'], ['t', 'ת'], ['u', 'ט'], ['e', 'ע'], ["s'h", 'סה']],
-      keys: "a א, b ב, g ג, d ד, h ה, v or o ו, z ז, kh or x ח, u ט, y or i י, c כ, l ל, m מ, n נ, s ס, e ע, p or f פ, tz צ, k or q ק, r ר, sh or w ש, t ת; an apostrophe keeps two letters apart, s'h סה, k'h קה, t'z תז; the last letter of a word changes shape by itself",
+      strip: [['t', 'ת'], ['tt', 'ט'], ['k', 'כ'], ['kk', 'ק'], ['hh', 'ח'], ['aa', 'ע'], ['sh', 'ש'], ['tz', 'צ'], ["t't", 'תת']],
+      keys: "a א, b ב, g ג, d ד, h ה, v or o ו, z ז, hh or x ח, tt or u ט, y or i י, k or c כ, l ל, m מ, n נ, s ס, aa or e ע, p or f פ, tz צ, kk or q ק, r ר, sh or w ש, t ת; an apostrophe keeps two letters apart, t't תת, s'h סה; the last letter of a word changes shape by itself",
     },
     about: 'reading and writing Hebrew, for someone who speaks it: the letters, nikud, spelling, roots and patterns, and reading without nikud',
     learner: (name) =>
@@ -169,9 +169,9 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
 - In a marked word, keep a letter and its nikud together in the brackets: {{mark: סֵ[פֶ]ר}}.
 - Bold a prefix, a root or an ending in a word when you're talking about it (**ה**ילד).
 They can type Hebrew with a Hebrew keyboard, which is a setting on their phone or computer, or with English letters that turn into Hebrew. The button under the box switches that on: it shows abc while it's off, which is how it starts, since they mostly write to you in English, and אבג while it's on. In a blank it's always on. Tell them about it in a line the first time they need to write Hebrew, with the keys they'd need for that word if they aren't obvious, and again if they send Hebrew in English letters.
-- The keys: a א, b ב, g ג, d ד, h ה, v or o ו, z ז, kh or x ח, u ט, y or i י, c כ, l ל, m מ, n נ, s ס, e ע, p or f פ, tz צ, k or q ק, r ר, sh or w ש, t ת. A strip above the box shows the ones that are hard to guess. They type the letters that are written, not the sounds, so שלום is shlvm.
-- When two letters look like one of those pairs, an apostrophe keeps them apart: cnys'h for כניסה, mtvk'h for מתוקה, t'zvnh for תזונה. So כניש for כניסה, or מתוח for מתוקה, may be the key and not their spelling: show them the apostrophe.
-- Letters that sound the same have different keys, so t or u, c or k, kh or c, v or b is their own choice. When they ask which key, ask which letter.
+- The keys: a א, b ב, g ג, d ד, h ה, v or o ו, z ז, hh or x ח, tt or u ט, y or i י, k or c כ, l ל, m מ, n נ, s ס, aa or e ע, p or f פ, tz צ, kk or q ק, r ר, sh or w ש, t ת. A strip above the box shows the ones that are hard to guess. They type the letters that are written, not the sounds, so שלום is shlvm.
+- An apostrophe between two letters keeps them from being read as a pair, and doesn't show: lt't for לתת, knys'h for כניסה, hhvrym is חורים and h'hvrym is ההורים. The one they'll meet most is ה before ח: h'hhdr for החדר, since hhhdr comes out as חהדר. So כניש for כניסה, or לט for לתת, may be the key and not their spelling: show them the apostrophe. After ג, ז and צ it stays, since it belongs to the word: g'yrph for ג'ירפה.
+- Letters that sound the same have different keys, so t or tt, k or kk, hh or k, a or aa, v or b is their own choice. When they ask which key, ask which letter.
 - The app writes the last letter's shape for them (ם, ך), so with this keyboard a right one doesn't show they know it. When that's what you're teaching, have them tell you or tap it.`,
     map: map(hebrewBrief, hebrewGraph as Graph),
     nodes: nodes(hebrewGraph as Graph),
