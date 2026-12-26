@@ -91,7 +91,6 @@ class Tutor {
   async setLang(code: string) {
     if (!this.state || code === this.state.lang) return
     this.state.lang = code
-    if (!this.state.active.includes(code)) this.state.active = [...this.state.active, code]
     this.show(code, this.#cache.get(code) ?? null)
     this.words = null
     const saving = apiJson<State>('/api/settings', { method: 'PUT', body: { lang: code } }).then((st) => {

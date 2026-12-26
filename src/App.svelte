@@ -35,11 +35,15 @@
   const course = $derived(router.route.view === 'settings' ? router.route.course : undefined)
   const titles = { courses: 'Courses', course: 'Course', reminder: 'Daily reminder', openrouter: 'OpenRouter', account: 'Account' }
   const sectionTitle = $derived(section === 'course' ? (tutor.state?.courses.find((c) => c.code === course)?.name ?? 'Course') : section ? titles[section] : '')
-  // A course in the menu opens its own conversation (/c/<code>).
+  // A course in the menu opens its own conversation (/c/<code>). The address
+  // of one they took out (Back from Settings, an old notification) shows the
+  // open course: going to an address never puts a course back in the menu.
   const wanted = $derived(router.route.view === 'chat' ? router.route.course : undefined)
   $effect(() => {
     const st = tutor.state
-    if (wanted && st && wanted !== st.lang && st.courses.some((c) => c.code === wanted)) tutor.setLang(wanted).catch((e) => (tutor.notice = e instanceof Error ? e.message : String(e)))
+    if (!wanted || !st || wanted === st.lang) return
+    if (!st.active.includes(wanted)) router.replace('/')
+    else tutor.setLang(wanted).catch((e) => (tutor.notice = e instanceof Error ? e.message : String(e)))
   })
   // The clock the menu's "3 hours ago" reads: set when the menu opens, and
   // each minute on a computer, where the menu stays open as a sidebar.

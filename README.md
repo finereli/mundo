@@ -174,7 +174,9 @@ those ten.
   installed ones, each with its own page (open it, notes for its tutor, in
   the menu or not, start over), and an Add a course button for the rest.
   Starting over lives there on purpose: it's rare, close to a debugging
-  tool. `users.lang` is the one open last. A switch shows at once:
+  tool. Only Settings adds a course to the menu: an address (`#/c/<code>`)
+  never does, since Back from Settings used to put a course right back after
+  a learner took it out (December 2026). `users.lang` is the one open last. A switch shows at once:
   the app keeps each conversation it has loaded and shows it while it
   refreshes, or the loading dots, and every chat request names its course
   (`?c=`), so it never waits for the switch to be saved. Every switch lands
@@ -697,7 +699,7 @@ those ten.
   (Settings > Daily reminder, default 18:30 in their time zone, taken from the
   app's requests), only on days they haven't written to the tutor yet, in
   any course. One a day however many courses they keep: it's about the
-  course they wrote in last, and a tap opens that course, also when the app
+  course in their menu they wrote in last, and a tap opens that course, also when the app
   is already open (the service worker tells the page where to go). A
   cron every 15 minutes (`worker/reminders.ts` sendDue) has Haiku pick a
   word or phrase from the recent conversation, a notch easier than the

@@ -91,7 +91,9 @@
 
   let switching = $state(false)
   // The chat switches as soon as it opens (App.svelte reads #/c/<code>).
-  function open(code: string) {
+  // Opening one that isn't in the menu puts it there first.
+  async function open(code: string) {
+    if (!st?.active.includes(code)) await toggle(code)
     location.hash = `#/c/${code}`
   }
   // In the menu or not. The last one stays.
@@ -111,8 +113,7 @@
   }
   async function add(code: string) {
     adding = false
-    await toggle(code)
-    open(code)
+    await open(code)
   }
 
   async function startOver() {
