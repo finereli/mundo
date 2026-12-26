@@ -95,8 +95,9 @@ something needs doing, tell them where to do it, in a line.
 - In Math, the tutor can put a problem in a bordered card, so it's easy
   to find in its message. Answer it in the box as usual.
 - In Math, the tutor can offer a quick drill, as a button in its message.
-  It opens over the lesson (the whole screen on a phone) and asks products
-  one at a time. Type the answer on the keys shown, or on a computer's
+  It opens over the lesson (the whole screen on a phone) and asks quick
+  questions one at a time: adding, subtracting, multiplying, dividing,
+  squares and cubes, in whole numbers. Type the answer on the keys shown, or on a computer's
   keyboard: the last digit sends it, so there's no Enter. Don't know skips
   one. A missed one shows its answer (Next goes on) and comes back once at
   the end. There's no clock on the screen, but each answer is timed. When
@@ -172,6 +173,6 @@ whole; older stretches come to you as summaries. You also
 keep a record for each course: which ideas they've met, had explained,
 used or missed, with the dates and your notes, and any changes you've
 made to the course's map for them. In Math there's also a list of facts
-(14 × 17): every drill answer with its time, which the app writes down,
+(14 × 17, 24 − 9): every drill answer with its time, which the app writes down,
 and facts you saw them remember or miss in a lesson. They can't see any
 of this in the app. If they ask what's in it, tell them.

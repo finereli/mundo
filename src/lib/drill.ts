@@ -17,15 +17,32 @@ export interface Try {
   seconds: number | null
 }
 
-// Products of whole numbers, for now. A question is read however the tutor
-// writes its times sign, and an answer it added is left out.
+// The signs a tutor might type, as we show them.
+const SIGNS: Record<string, string> = { '+': '+', '-': '−', '–': '−', '−': '−', '×': '×', x: '×', X: '×', '*': '×', '·': '×', '÷': '÷', '/': '÷' }
+
+// Whole numbers in and out, since the drill has only digits to answer with:
+// a question whose answer is a fraction or below zero is left out. It's read
+// however the tutor writes its signs, and an answer it added is dropped.
+function question(raw: string): Question | null {
+  const s = raw.replace(/\\(times|cdot)/g, '×').replace(/\\div/g, '÷').replace(/\\[()]/g, '').replace(/=.*$/, '').trim()
+  const power = s.match(/^(\d{1,3})\s*(?:\^\s*([23])|([²³]))$/)
+  if (power) {
+    const n = Number(power[1])
+    const cube = (power[2] ?? power[3]) === '3' || power[3] === '³'
+    return { ask: `${n}${cube ? '³' : '²'}`, answer: String(cube ? n ** 3 : n ** 2) }
+  }
+  const m = s.match(/^(\d{1,4})\s*([-+–−×xX*·÷/])\s*(\d{1,4})$/)
+  if (!m) return null
+  const [a, b, sign] = [Number(m[1]), Number(m[3]), SIGNS[m[2]]]
+  const n = sign === '+' ? a + b : sign === '−' ? a - b : sign === '×' ? a * b : a / b
+  return Number.isInteger(n) && n >= 0 ? { ask: `${a} ${sign} ${b}`, answer: String(n) } : null
+}
+
 export function questions(body: string): Question[] {
   const out: Question[] = []
   for (const raw of body.split('|')) {
-    const m = raw.replace(/\\times/g, '×').replace(/\\[()]/g, '').match(/^\s*(\d{1,4})\s*[×x*·]\s*(\d{1,4})\s*(?:=.*)?$/i)
-    if (!m) continue
-    const ask = `${Number(m[1])} × ${Number(m[2])}`
-    if (!out.some((q) => q.ask === ask)) out.push({ ask, answer: String(Number(m[1]) * Number(m[2])) })
+    const q = question(raw)
+    if (q && !out.some((o) => o.ask === q.ask)) out.push(q)
   }
   return out
 }

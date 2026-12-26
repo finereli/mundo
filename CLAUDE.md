@@ -434,11 +434,15 @@ those ten.
   draws a button, and the results go back into the chat with the seconds
   for each, so the tutor sees them like any answer and goes on from there.
   It's the one place where the app grades, since they need to know at once,
-  and it works out the products itself, since a model can get one wrong.
+  and it works out the answers itself, since a model can get one wrong.
   Each question is timed up to its last digit, which also sends it. The
   learner sees no clock. A question during which they left the app isn't
-  timed. A miss shows the answer and comes back once at the end. For now it
-  asks products of whole numbers, and only Math has it.
+  timed. A miss shows the answer and comes back once at the end. It
+  began with products and now asks adding, subtracting, dividing, squares
+  and cubes too: a learner who knew the rules of algebra was slow at
+  24 − 9 (December 2026). Answers are whole numbers, zero or more, since
+  the keys are digits and the last one sends the answer. Only Math has it
+  so far.
 - The facts (`worker/facts.ts`, migration 0010): what a learner knows by
   heart and how well it has held. Single facts are too many and too small
   for the map (Eli), so they have a list of their own, run like the
@@ -446,7 +450,8 @@ those ten.
   drill answer with its time, but only the first try, since a miss that
   comes back at the end has just shown its answer. The tutor adds what it
   sees in lessons (`log_facts`), so a fact that slips there goes back
-  into drills. 14 × 17 and 17 × 14 are one fact. The prompt's KNOWING FACTS BY HEART
+  into drills. 14 × 17 and 17 × 14 are one fact, and 24 ÷ 8 is a different
+  one from 3 × 8, since a learner can know one and not the other. The prompt's KNOWING FACTS BY HEART
   is written as intent, with reasons: it asks the tutor to explain drills
   the first time, and when a learner pushes back, to say lightly why
   they're worth it, offer less, and leave it if they'd still rather not.
@@ -806,8 +811,10 @@ those ten.
   they stay separate courses at all is open. For now the math tutor
   explains the bit of physics or economics a problem needs.
 - Geometry and trigonometry, as a course of their own.
-- Drills for more than products: a fraction and its percent, verb endings
-  and genders in the languages, Hebrew letters on sight. Each needs a way to
+- Drills in other courses, since Eli finds a bit of drilling useful in
+  general: vocabulary first, then verb endings and genders in the
+  languages, Hebrew letters on sight, and in Math a fraction and its
+  percent. Each needs a way to
   answer that times the learner and not their typing (tapping one of a few
   forms, say), and only for what they already understand.
 - Math: a photo of working on paper, read by the tutor; the fraction bar as

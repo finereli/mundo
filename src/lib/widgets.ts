@@ -132,7 +132,7 @@ ${STYLE.replace(/^/gm, '    ')}
     place: 'block',
     echo: true,
     tutor: () =>
-      `{{drill: 17 × 14 | 13 × 18 | 15 × 15}}: a button that opens a short drill over the lesson. It asks the products one at a time in a new order, the app marks and times each one without showing a clock, and one they miss shows its answer and comes back at the end. You only write the questions, since the app works out the answers. Eight or so take a minute or two. The results come back as the same line, with what they answered and the seconds for each. Around two or three seconds, typing included, usually means they remembered it, and longer that they worked it out, though people differ, so compare them with themselves. They see their times next to each answer too, but not what you can read in them.`,
+      `{{drill: 17 × 14 | 24 − 9 | 56 ÷ 8 | 15² | 4³}}: a button that opens a short drill over the lesson. It can ask adding, subtracting, multiplying and dividing with two whole numbers, squares and cubes, one kind or mixed, as long as the answer is a whole number too (no fractions, nothing below zero). It asks them one at a time in a new order, the app marks and times each one without showing a clock, and one they miss shows its answer and comes back at the end. You only write the questions, since the app works out the answers. Eight or so take a minute or two. The results come back as the same line, with what they answered and the seconds for each. Around two or three seconds, typing included, usually means they remembered it, and longer that they worked it out, though people differ, so compare them with themselves. They see their times next to each answer too, but not what you can read in them.`,
   },
   end: {
     name: 'end',

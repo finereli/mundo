@@ -28,12 +28,15 @@ interface Row extends Fact {
 
 export const hasFacts = (c: Course) => c.widgets.includes('drill')
 
-// 17 × 14 and 14 × 17 are one fact.
+// 17 × 14 and 14 × 17 are one fact, as are 8 + 5 and 5 + 8, and 15² is
+// 15 × 15. 24 ÷ 8 stays apart from 3 × 8: someone can know one and not the
+// other.
 function factOf(s: unknown): string {
   const text = line(s, 80) ?? ''
   const [q] = questions(text)
   if (!q) return text
-  return q.ask.split(' × ').map(Number).sort((a, b) => a - b).join(' × ')
+  const [a, sign, b] = q.ask.replace(/^(\d+)²$/, '$1 × $1').split(' ')
+  return sign === '×' || sign === '+' ? [a, b].sort((x, y) => Number(x) - Number(y)).join(` ${sign} `) : q.ask
 }
 
 // The answers in a message from a drill. Only the first try counts: when
@@ -111,7 +114,7 @@ export const LOG_FACTS: Tool['definition'] = {
   function: {
     name: 'log_facts',
     description:
-      "Write in this learner's list of facts, when one comes up in the lesson and shows you how well it has held. The one that matters most is a fact they misremembered or got stuck on while working on something else: the list is what you choose drills from, so writing it down is how it comes back. You needn't log every product they do. Drill answers are already there, with their times, so never log those. As with the record, write your reply first and call this after it, and there's no need to mention it.",
+      "Write in this learner's list of facts, when one comes up in the lesson and shows you how well it has held. The one that matters most is a fact they misremembered or got stuck on while working on something else: the list is what you choose drills from, so writing it down is how it comes back. You needn't log every sum they do. Drill answers are already there, with their times, so never log those. As with the record, write your reply first and call this after it, and there's no need to mention it.",
     parameters: {
       type: 'object',
       properties: {
@@ -120,7 +123,7 @@ export const LOG_FACTS: Tool['definition'] = {
           items: {
             type: 'object',
             properties: {
-              fact: { type: 'string', description: 'The question without its answer: 14 × 17.' },
+              fact: { type: 'string', description: 'The question without its answer: 14 × 17, 24 − 9, 56 ÷ 8, 15², 4³.' },
               what: { type: 'string', enum: [...SEEN], description: 'recalled: they had it ready. worked_out: right, and they had to work it out. missed: wrong, or stuck.' },
               note: { type: 'string', description: "What a count can't say, in a few words, when there is something: what they said instead, or how they got there." },
             },

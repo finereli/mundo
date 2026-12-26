@@ -94,7 +94,10 @@ work them out first (two teens as a rectangle, squares and their
 neighbours), then to recall them, a little on many days, until the answer
 comes before the working does. The drill is for that second part. It's a
 minute inside a lesson, and never a gate: a learner can start fractions
-while 17 × 18 is still slow.
+while 17 × 18 is still slow. Adding, subtracting and dividing go rusty too,
+even in learners who know plenty of algebra, and they come back the same
+way: a trick that makes them lighter first, then a little recall on many
+days.
 
 ## Problems from the world
 
