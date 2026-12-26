@@ -68,7 +68,8 @@ class Tutor {
   notice = $state<string | null>(null)
   playing = $state<string | null>(null)
   words = $state<Word[] | null>(null)
-  // Latin-to-Cyrillic typing, per language, on this device. On unless turned off.
+  // Latin letters to Cyrillic or Hebrew, per course, on this device, once they've
+  // switched it. Until then the course's spec says (off, in translit.ts).
   typing = $state<Record<string, boolean>>(JSON.parse(localStorage.getItem('mundo.typing') ?? '{}'))
 
   // Every chat request names its course, so a switch never waits on saving it.

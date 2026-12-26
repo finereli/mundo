@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Typed } from '../lib/translit'
+  import { type Conv, Typed } from '../lib/translit'
   import { dirOf } from '../lib/hebrew'
   // {{blanks: I ___ this music. | It was an ___ concert.}}: sentences with a
   // box for each ___, so the learner types only the missing words. Send
@@ -8,7 +8,7 @@
   // boxes take typing; an older one shows its sentences with empty gaps.
   // No autocorrect: in a spelling lesson it would answer for them. For
   // Macedonian, `typing` turns Latin letters into Cyrillic, as in the box.
-  let { body, live = false, answer = false, onsend, onslash, typing = null }: { body: string; live?: boolean; answer?: boolean; onsend?: (text: string) => void; onslash?: (e: KeyboardEvent) => boolean; typing?: { live: (v: string) => string; final: (v: string) => string } | null } = $props()
+  let { body, live = false, answer = false, onsend, onslash, typing = null }: { body: string; live?: boolean; answer?: boolean; onsend?: (text: string) => void; onslash?: (e: KeyboardEvent) => boolean; typing?: Conv | null } = $props()
 
   type Bit = { text: string } | { gap: number } | { said: string }
   const lines = $derived(
@@ -24,7 +24,7 @@
   })
   const count = $derived(bits.flat().filter((b) => 'gap' in b).length)
   let words = $state<string[]>([])
-  // Which letters are Cyrillic to be and which were typed as English.
+  // Which letters are Cyrillic or Hebrew to be and which were typed as English.
   const typed: Typed[] = []
   function write(el: HTMLInputElement, i: number) {
     const out = (typed[i] ??= new Typed()).edit(el.value, typing, el.selectionStart ?? undefined)
@@ -36,9 +36,11 @@
   let boxes: HTMLInputElement[] = $state([])
   const ready = $derived(count > 0 && Array.from({ length: count }, (_, i) => words[i]?.trim()).every(Boolean))
 
+  // The text next to a blank: a letter there means the word goes on.
+  const side = (b?: Bit) => (b && 'text' in b ? b.text : '')
   function submit() {
     if (!ready || !onsend) return
-    const filled = bits.map((l) => l.map((b) => ('gap' in b ? `*${(typing ? typed[b.gap].final(typing) : words[b.gap]).trim()}*` : 'said' in b ? `*${b.said}*` : b.text)).join(''))
+    const filled = bits.map((l) => l.map((b, k) => ('gap' in b ? `*${(typing ? typed[b.gap].final(typing, side(l[k - 1]), side(l[k + 1])) : words[b.gap]).trim()}*` : 'said' in b ? `*${b.said}*` : b.text)).join(''))
     onsend(`{{blanks: ${filled.join(' | ')}}}`)
   }
   function key(e: KeyboardEvent, i: number) {

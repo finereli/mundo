@@ -1,5 +1,5 @@
-// Latin letters typed into Cyrillic as you go, for languages with a
-// translit spec (worker/languages.ts). Ported from the course kit's
+// Latin letters typed into Cyrillic or Hebrew as you go, for courses with a
+// translit spec (worker/languages.ts, worker/subjects.ts). Ported from the course kit's
 // kit/src/app/check.ts: a run of Latin letters converts as soon as it
 // can't grow into a longer pattern (g might become gj, so it waits), and
 // everything converts on send.
@@ -17,6 +17,10 @@ export interface Translit {
   multi: Array<[string, string] | [string, string, Context]> // longest first
   single: Record<string, string>
   keys?: string // the keys, for Settings
+  script: string // what they become: Cyrillic
+  button: string // on the button under the box: абв
+  off?: boolean // starts switched off in the box, for a course where they mostly write English
+  ends?: Record<string, string> // letters with another shape at the end of a word (מ, ם)
 }
 
 const LETTER = /\p{L}/u
@@ -66,14 +70,46 @@ export function translit(spec: Translit) {
     // While typing: the run at the end may still be growing.
     live: (v: string) => v.replace(runs, (r, at: number) => run(r, at + r.length !== v.length, v[at - 1] ?? '')),
     final: (v: string) => v.replace(runs, (r, at: number) => run(r, true, v[at - 1] ?? '')),
+    ends: spec.ends ? endings(spec.ends) : undefined,
   }
 }
 
-// A box where Latin letters turn into Cyrillic only while that's switched on.
+// Hebrew has five letters with another shape at the end of a word. A letter
+// takes it once something that ends the word follows, or the message is sent,
+// and goes back if they add to the word. A mark (״ or ׳) with a letter after it
+// is inside the word (רמב״ם), and a letter alone isn't a word. `before` and
+// `after` are what's around a blank.
+function endings(shapes: Record<string, string>) {
+  const base = Object.fromEntries(Object.entries(shapes).map(([b, e]) => [e, b]))
+  return (text: string, kept: boolean[], final: boolean, before: string, after: string) => {
+    const all = before + text + after
+    return [...Array(text.length)]
+      .map((_, i) => {
+        const ch = base[text[i]] ?? text[i]
+        if (kept[i] || !shapes[ch]) return text[i]
+        const at = before.length + i
+        let next = at + 1
+        while (/[\p{M}"'״׳]/u.test(all[next] ?? '')) next++
+        const more = next < all.length ? LETTER.test(all[next]) : !final
+        // Nothing before it, or one letter and a mark (כ״כ).
+        const alone = !/[\p{L}\p{M}]["'״׳]?$/u.test(all.slice(0, at)) || /(^|[^\p{L}\p{M}"'״׳])\p{L}["״]$/u.test(all.slice(0, at))
+        return more || alone ? ch : shapes[ch]
+      })
+      .join('')
+  }
+}
+
+// A box where Latin letters turn into another script only while that's switched on.
 // Letters typed while it was off are English and stay as they are, so one
 // message can hold both ("why is это neuter?"). It remembers which is which
 // by comparing the text before and after each edit.
-type Conv = { live: (v: string) => string; final: (v: string) => string }
+export type Conv = {
+  live: (v: string) => string
+  final: (v: string) => string
+  ends?: (text: string, kept: boolean[], final: boolean, before: string, after: string) => string
+}
+// Hebrew letters from their own keyboard are theirs, last letter included.
+const OWN = /[\u05d0-\u05ea]/
 export class Typed {
   text = ''
   #kept: boolean[] = [] // per character: typed while it was off
@@ -82,7 +118,7 @@ export class Typed {
   // failed to send): its Latin letters are already as they should be.
   load(text: string) {
     this.text = text
-    this.#kept = [...Array(text.length)].map((_, i) => /[a-z'’]/i.test(text[i]))
+    this.#kept = [...Array(text.length)].map((_, i) => /[a-z'’]/i.test(text[i]) || OWN.test(text[i]))
   }
 
   // The box after an edit, and where the caret goes. conv is null while off.
@@ -95,16 +131,18 @@ export class Typed {
     let start = 0
     while (start < most - end && old[start] === raw[start]) start++
     const fresh = raw.length - end - start
-    this.#kept = [...this.#kept.slice(0, start), ...Array(fresh).fill(!conv), ...this.#kept.slice(old.length - end)]
+    this.#kept = [...this.#kept.slice(0, start), ...[...Array(fresh)].map((_, i) => !conv || OWN.test(raw[start + i])), ...this.#kept.slice(old.length - end)]
     this.text = raw
-    return conv ? this.#convert(conv.live, caret) : { text: raw, caret }
+    return conv ? this.#convert(conv, false, caret) : { text: raw, caret }
   }
 
-  final(conv: Conv): string {
-    return this.#convert(conv.final, 0).text
+  // before and after: the text on either side of a blank.
+  final(conv: Conv, before = '', after = ''): string {
+    return this.#convert(conv, true, 0, before, after).text
   }
 
-  #convert(f: (v: string) => string, caret: number) {
+  #convert(conv: Conv, final: boolean, caret: number, before = '', after = '') {
+    const f = final ? conv.final : conv.live
     let text = ''
     let to = 0
     const kept: boolean[] = []
@@ -122,6 +160,7 @@ export class Typed {
       for (let k = 0; k < out.length; k++) kept.push(this.#kept[i])
       i = j
     }
+    if (conv.ends) text = conv.ends(text, kept, final, before, after)
     this.text = text
     this.#kept = kept
     return { text, caret: to }

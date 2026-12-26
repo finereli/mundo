@@ -4,6 +4,7 @@
 // in stages with a teaching note on each concept, and the examples the
 // tutor's prompt needs. The brief and the graph are the map:
 // subjects/<code>/brief.md and graph.json.
+import type { Translit } from '../src/lib/translit'
 import wordsBrief from '../subjects/en-words/brief.md'
 import wordsGraph from '../subjects/en-words/graph.json'
 import sentencesBrief from '../subjects/en-sentences/brief.md'
@@ -40,6 +41,7 @@ export interface Subject {
   brings: string // what the learner already has that settles the answers
   example: string // one turn of the method, for the prompt
   widgets: string[] // what the tutor can draw (src/lib/widgets.ts)
+  translit?: Translit // Latin letters that turn into the course's own (src/lib/translit.ts)
   math?: boolean // the learner's box mixes text and math (src/components/MathBox.svelte)
   writing: string // this course's conventions: when to use which widget, how to set words out
   map: string
@@ -132,6 +134,21 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
     hearing:
       'They know Hebrew by ear, so a word they hear is a word they understand. That makes the voice the best way to ask for a spelling: play the word, and they write it. It also settles a reading, after they\'ve tried one.',
     rtl: true,
+    // One key for one letter, with no pairs like Russian's sh: Hebrew leaves
+    // most vowels out, so ס and ה meet in כניסה and ת and ז in תזונה. Letters
+    // that sound the same have their own keys, since choosing is the lesson.
+    translit: {
+      script: 'Hebrew',
+      button: 'אבג',
+      off: true,
+      multi: [],
+      single: {
+        a: 'א', b: 'ב', g: 'ג', d: 'ד', h: 'ה', v: 'ו', o: 'ו', z: 'ז', x: 'ח', u: 'ט', y: 'י', i: 'י', k: 'כ', l: 'ל', m: 'מ',
+        n: 'נ', s: 'ס', e: 'ע', p: 'פ', f: 'פ', c: 'צ', q: 'ק', r: 'ר', w: 'ש', t: 'ת', j: "ג'",
+      },
+      ends: { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' },
+      keys: 'a א, b ב, g ג, d ד, h ה, v or o ו, z ז, x ח, u ט, y or i י, k כ, l ל, m מ, n נ, s ס, e ע, p or f פ, c צ, q ק, r ר, w ש, t ת; the last letter of a word changes shape by itself',
+    },
     about: 'reading and writing Hebrew, for someone who speaks it: the letters, nikud, spelling, roots and patterns, and reading without nikud',
     learner: (name) =>
       `${name} speaks Hebrew fluently and is starting to read and write it. They read English comfortably, and that's the language you talk in, with all the examples in Hebrew. They may know the letters and some nikud already, or read slowly, or guess; the conversation will show you, and if they want to go faster they can say so. They may be young or an adult.`,
@@ -147,7 +164,10 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
 - Put a Hebrew sentence or a passage on a line of its own, with no English on it, so it runs from the right. Inside an English sentence keep to a word or a short phrase, and use words instead of an arrow or a plus sign, since an arrow between two Hebrew words points the wrong way.
 - In a marked word, keep a letter and its nikud together in the brackets: {{mark: סֵ[פֶ]ר}}.
 - Bold a prefix, a root or an ending in a word when you're talking about it (**ה**ילד).
-They need a Hebrew keyboard, which is a setting on their phone or computer. If they write Hebrew in English letters, ask whether they have one before anything else.`,
+They can type Hebrew with a Hebrew keyboard, which is a setting on their phone or computer, or with English letters that turn into Hebrew. The button under the box switches that on: it shows abc while it's off, which is how it starts, since they mostly write to you in English, and אבג while it's on. In a blank it's always on. Tell them about it in a line the first time they need to write Hebrew, with the keys they'd need for that word if they aren't obvious, and again if they send Hebrew in English letters.
+- Each key is one letter: a א, b ב, g ג, d ד, h ה, v or o ו, z ז, x ח, u ט, y or i י, k כ, l ל, m מ, n נ, s ס, e ע, p or f פ, c צ, q ק, r ר, w ש, t ת. w and u look like ש and ט. They type the letters that are written, not the sounds, so שלום is wlvm, and wrong letters from English habit (sh gives סה) are about the key, not their spelling.
+- Letters that sound the same have different keys, so t or u, k or q, x or k, v or b is their own choice. When they ask which key, ask which letter.
+- The app writes the last letter's shape for them (ם, ך), so with this keyboard a right one doesn't show they know it. When that's what you're teaching, have them tell you or tap it.`,
     map: map(hebrewBrief, hebrewGraph as Graph),
     nodes: nodes(hebrewGraph as Graph),
     topics: [

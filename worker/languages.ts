@@ -9,14 +9,7 @@ import { concepts as mkConcepts } from '../languages/mk/concepts'
 import { concepts as ruConcepts } from '../languages/ru/concepts'
 import { type Idea, mapLines } from './record'
 import type { Intro, Topic } from './subjects'
-
-// Latin letters typed into Cyrillic as you go (src/lib/translit.ts, which
-// has the same type and explains the contexts).
-export interface Translit {
-  multi: Array<[string, string] | [string, string, 'start' | 'vowel' | 'consonant' | 'letter']> // longest first
-  single: Record<string, string>
-  keys: string // the keys, for Settings
-}
+import type { Translit } from '../src/lib/translit'
 
 export interface Language {
   kind: 'language'
@@ -37,7 +30,7 @@ export interface Language {
   signs: string // the signs topic, with a few signs
   book: boolean // the 1877 book (worker/books.ts) is in this language
   fallback: string // the reminder's title when there's nothing better
-  translit?: Translit
+  translit?: Translit // Latin letters typed into Cyrillic as you go
   typing?: string // what the tutor tells them about typing it, early on
   topics: Topic[] // for Change topic (worker/prompt.ts lists the same ones)
   widgets: string[] // what the tutor can draw besides [[...]] (src/lib/widgets.ts)
@@ -118,6 +111,8 @@ export const LANGUAGES: Record<string, Language> = {
     typing:
       "They can type Macedonian with Latin letters, which turn into Cyrillic as they type (gj for ѓ, kj for ќ, dzh for џ, zh for ж, ch for ч, sh for ш). The button under the box, marked абв, turns that off so they can write English, and back on (it shows abc while it's off). Tell them about it the first time they need to type Macedonian, in a line, and again if their English comes out in Cyrillic.",
     translit: {
+      script: 'Cyrillic',
+      button: 'абв',
       multi: [
         ['dzh', 'џ'],
         ['gj', 'ѓ'],
@@ -167,6 +162,8 @@ export const LANGUAGES: Record<string, Language> = {
     typing:
       "They can type Russian with Latin letters, which turn into Cyrillic as they type, mostly the way English speakers spell Russian: zh for ж, kh or h for х, c for ц, ch for ч, sh for ш, shch for щ, ya, yu, yo for я, ю, ё, y for ы after a consonant (my, ty) and for й after a vowel (moy), yy for ый (novyy), ' for ь (mat'), '' for ъ, ye for е at the start of a word or after a vowel (yest'), and e at the start of a word for э (eto). The button under the box, marked абв, turns that off so they can write English, and back on (it shows abc while it's off). Tell them about it the first time they need to type Russian, in a line, and again if their English comes out in Cyrillic.",
     translit: {
+      script: 'Cyrillic',
+      button: 'абв',
       multi: [
         ['shch', 'щ'],
         ["''", 'ъ'],

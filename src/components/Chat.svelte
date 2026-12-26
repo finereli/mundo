@@ -75,9 +75,13 @@
     if (!code) shownFor = ''
   })
 
-  // Latin letters become Cyrillic as they're typed (Settings > Courses).
+  // Latin letters become Cyrillic or Hebrew as they're typed (Settings > Courses).
   const lang = $derived(tutor.course)
-  const typing = $derived(lang?.translit && tutor.typing[lang.code] !== false ? translit(lang.translit) : null)
+  const conv = $derived(lang?.translit ? translit(lang.translit) : null)
+  const typing = $derived(lang?.translit && (tutor.typing[lang.code] ?? !lang.translit.off) ? conv : null)
+  // A blank always takes the course's letters where the box starts out
+  // switched off, since what goes in a Hebrew word is Hebrew.
+  const inBlank = $derived(lang?.translit?.off ? conv : typing)
   let box = $state<HTMLElement>()
 
   // A course with math writes it in \( \) and \[ \], drawn by KaTeX, which
@@ -292,7 +296,7 @@
     {:else if p.kind === 'problem'}<div class="problem">{@html p.html}</div>
     {:else if p.kind === 'tool'}<Sentence task={p.task} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'show'}<Sentence show={p.text} />
-    {:else if p.kind === 'blanks'}<Blanks body={p.body} live={choose} {typing} onslash={slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'blanks'}<Blanks body={p.body} live={choose} typing={inBlank} onslash={lang?.translit?.off ? undefined : slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'drill'}<Drill body={p.body} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'plot' && p.widget === 'numberline'}<NumberLine body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if p.kind === 'plot'}<Graph body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
@@ -407,13 +411,13 @@
           {/if}
         </div>
         {#if lang?.translit}
-          <!-- Latin letters to Cyrillic as you type; off for writing English. -->
+          <!-- Latin letters to Cyrillic or Hebrew as you type; off for writing English. -->
           <!-- On a computer, a tip on hover: / does the same from the keyboard. -->
           <span class="key-wrap">
-            <button class="script-btn" class:on={!!typing} onpointerdown={(e) => e.preventDefault()} onclick={flip} aria-pressed={!!typing} aria-label={typing ? 'Typing Cyrillic' : 'Typing Latin letters'}>
-              {typing ? 'абв' : 'abc'}
+            <button class="script-btn" class:on={!!typing} onpointerdown={(e) => e.preventDefault()} onclick={flip} aria-pressed={!!typing} aria-label={typing ? `Typing ${lang.translit.script}` : 'Typing Latin letters'}>
+              {typing ? lang.translit.button : 'abc'}
             </button>
-            <span class="tip" role="tooltip">Cyrillic letters <kbd>/</kbd></span>
+            <span class="tip" role="tooltip">{lang.translit.script} letters <kbd>/</kbd></span>
           </span>
         {/if}
         {#if math}

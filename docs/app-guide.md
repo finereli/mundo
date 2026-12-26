@@ -28,9 +28,15 @@ something needs doing, tell them where to do it, in a line.
   same as the button (/ then a space is a plain slash). Settings, under
   the course, lists which letters
   make which (in Russian: zh for ж, y for ы, ' for ь, and so on).
-- In Hebrew they type with their phone's or computer's own Hebrew
-  keyboard, which they add in its keyboard settings (on a phone, the globe
-  key then switches between Hebrew and English). The box turns to run from
+- In Hebrew there are two ways to type. The button under the box, the same
+  one, turns English letters into Hebrew: it shows abc while it's off,
+  which is how it starts, and אבג while it's on. Each key is one letter
+  (w is ש, u is ט, x is ח, c is צ, q is ק), the last letter of a word gets
+  its shape by itself, and Settings, under the course, lists them all. In
+  a blank to fill in, it's always on. Or they can use their phone's or
+  computer's own Hebrew keyboard, which they add in its keyboard settings
+  (on a phone, the globe key then switches between Hebrew and English).
+  The box turns to run from
   the right when they start a message in Hebrew, and autocorrect is off in
   it, where the phone allows that, so the spelling is theirs.
 - In Math, a ∑ button under the box, next to the send arrow, switches
