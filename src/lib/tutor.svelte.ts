@@ -104,6 +104,17 @@ class Tutor {
     this.messagesFor = messages ? code : null
   }
 
+  // Written in before and taken out of the menu. The ones they never started
+  // are under Add a course.
+  get hidden() {
+    const st = this.state
+    return st?.courses.filter((c) => !st.active.includes(c.code) && st.last?.[c.code]) ?? []
+  }
+  get unstarted() {
+    const st = this.state
+    return st?.courses.filter((c) => !st.active.includes(c.code) && !st.last?.[c.code]) ?? []
+  }
+
   // The courses in the menu. Taking out the open one opens another.
   async setActive(active: string[]) {
     const open = this.state?.lang

@@ -153,11 +153,22 @@
           {/each}
         </ul>
       </section>
-      {#if st.courses.some((x) => !st.active.includes(x.code))}
+      {#if tutor.hidden.length}
+        <section>
+          <h3>Hidden</h3>
+          <p class="hint">Courses you've started and taken out of the menu. They keep your place.</p>
+          <ul class="rows">
+            {#each tutor.hidden as x (x.code)}
+              <SettingsRow href="#/settings/course/{x.code}" title={x.name} sub={x.kind === 'language' ? 'Language' : 'Subject'} />
+            {/each}
+          </ul>
+        </section>
+      {/if}
+      {#if tutor.unstarted.length}
         <section>
           {#if adding}
             <h3>Add a course</h3>
-            {#each st.courses.filter((x) => !st.active.includes(x.code)) as x (x.code)}
+            {#each tutor.unstarted as x (x.code)}
               <div class="setting">
                 <span>{x.name}</span>
                 <button class="apply-btn" disabled={switching} onclick={() => add(x.code)}>Add</button>

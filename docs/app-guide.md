@@ -10,7 +10,11 @@ something needs doing, tell them where to do it, in a line.
   top left opens the side menu: their courses, one per line, each with
   when they last wrote in it underneath (3 hours ago, yesterday), and a
   green check once they've finished a session in it today (with Done for
-  today, or by telling you they're stopping), and Settings. At the bottom of the side menu are their name (tap it to sign
+  today, or by telling you they're stopping), and Settings. To hide a
+  course, they press and hold it (on a computer, a right-click or the
+  three dots) and pick Hide; Settings there opens the course's own page.
+  Hidden courses keep their place, in a closed Hidden section under the
+  others, and tapping one opens it and puts it back. At the bottom of the side menu are their name (tap it to sign
   out), a button for light or dark, a reload button that lights up when a
   new version of the app is waiting, and the app's version.
 - In a language course, the icon at the top right opens their word list:
@@ -133,9 +137,10 @@ something needs doing, tell them where to do it, in a line.
   the menu (switch it off
   to hide the course; their place is kept), and Start over at the bottom,
   which wipes that course's conversation, your record of it and its facts, and
-  keeps their notes. Add a course lists the courses they don't have yet:
+  keeps their notes. Add a course lists the courses they've never started, out of
   European Portuguese, Macedonian, Russian, English spelling, English
-  grammar, Hebrew reading and writing, Math.
+  grammar, Hebrew reading and writing, Math. The ones they started and
+  hid are under Hidden instead, on the same page.
 - Daily reminder: on or off for this phone, and the time. On an iPhone
   the app has to be on the Home Screen first (Share, then Add to Home
   Screen). Send me one now sends a test.

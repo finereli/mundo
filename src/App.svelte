@@ -53,17 +53,40 @@
     const tick = setInterval(() => (now = Date.now()), 60_000)
     return () => clearInterval(tick)
   })
-  const groups = $derived([
-    {
-      entries: (tutor.state?.courses ?? [])
-        .filter((c) => tutor.state?.active.includes(c.code))
-        .map((c) => {
-          const last = tutor.state?.last?.[c.code]
-          return { label: c.name, hash: `/c/${c.code}`, current: view === 'chat' && c.code === tutor.state?.lang, note: last ? ago(last, now) : undefined, done: studiedToday((tutor.state?.recent ?? []).filter((m) => m.lang === c.code), now) }
-        }),
-    },
-    { entries: [{ label: 'Settings', hash: '/settings', current: view === 'settings' }] },
-  ])
+  const lastIn = (code: string) => {
+    const last = tutor.state?.last?.[code]
+    return last ? ago(last, now) : undefined
+  }
+  const setMenu = (active: string[]) => tutor.setActive(active).catch((e) => (tutor.notice = e instanceof Error ? e.message : String(e)))
+  // Going back to a hidden course puts it in the menu again.
+  async function unhide(code: string) {
+    await setMenu([...(tutor.state?.active ?? []), code])
+    router.go(`/c/${code}`)
+    menuOpen = false
+  }
+  const groups = $derived.by(() => {
+    const active = tutor.state?.active ?? []
+    return [
+      {
+        entries: (tutor.state?.courses ?? [])
+          .filter((c) => active.includes(c.code))
+          .map((c) => ({
+            label: c.name,
+            hash: `/c/${c.code}`,
+            current: view === 'chat' && c.code === tutor.state?.lang,
+            note: lastIn(c.code),
+            done: studiedToday((tutor.state?.recent ?? []).filter((m) => m.lang === c.code), now),
+            // The last one stays, so there's always a course to open.
+            menu: [
+              ...(active.length > 1 ? [{ label: 'Hide', run: () => setMenu(active.filter((x) => x !== c.code)) }] : []),
+              { label: 'Settings', run: () => router.go(`/settings/course/${c.code}`) },
+            ],
+          })),
+      },
+      ...(tutor.hidden.length ? [{ title: 'Hidden', fold: true, entries: tutor.hidden.map((c) => ({ label: c.name, hash: `/c/${c.code}`, note: lastIn(c.code), run: () => unhide(c.code) })) }] : []),
+      { entries: [{ label: 'Settings', hash: '/settings', current: view === 'settings' }] },
+    ]
+  })
 </script>
 
 <div class="shell">

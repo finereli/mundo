@@ -174,7 +174,14 @@ those ten.
   installed ones, each with its own page (open it, notes for its tutor, in
   the menu or not, start over), and an Add a course button for the rest.
   Starting over lives there on purpose: it's rare, close to a debugging
-  tool. Only Settings adds a course to the menu: an address (`#/c/<code>`)
+  tool. They hide a course from the menu itself (a long press, a
+  right-click or the dots, in the kit's Drawer) or with the switch on its
+  page. A course they've written in and hidden isn't the same to them as one
+  they never tried (Eli, December 2026), so it goes to a folded Hidden
+  section in the menu, where a tap brings it back, and Add a course lists
+  only the ones they never started (`hidden` and `unstarted` in
+  `src/lib/tutor.svelte.ts`). There's no finished state yet, since nothing
+  decides that a course is finished. Only the learner adds a course to the menu: an address (`#/c/<code>`)
   never does, since Back from Settings used to put a course right back after
   a learner took it out (December 2026). `users.lang` is the one open last. A switch shows at once:
   the app keeps each conversation it has loaded and shows it while it
