@@ -20,6 +20,7 @@ export interface Translit {
   script: string // what they become: Cyrillic
   button: string // on the button under the box: абв
   off?: boolean // starts switched off in the box, for a course where they mostly write English
+  strip?: Array<[string, string]> // keys that are hard to guess, shown above the box: key, letter
   ends?: Record<string, string> // letters with another shape at the end of a word (מ, ם)
 }
 

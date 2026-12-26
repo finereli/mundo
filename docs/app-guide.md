@@ -30,9 +30,11 @@ something needs doing, tell them where to do it, in a line.
   make which (in Russian: zh for ж, y for ы, ' for ь, and so on).
 - In Hebrew there are two ways to type. The button under the box, the same
   one, turns English letters into Hebrew: it shows abc while it's off,
-  which is how it starts, and אבג while it's on. Each key is one letter
-  (w is ש, u is ט, x is ח, c is צ, q is ק), the last letter of a word gets
-  its shape by itself, and Settings, under the course, lists them all. In
+  which is how it starts, and אבג while it's on. A strip above
+  the box shows the keys that are hard to guess (sh ש, kh ח, tz צ, c כ,
+  k ק, t ת, u ט), and Settings, under the course, lists them all. An
+  apostrophe keeps two letters apart (s'h is סה). The last letter of a
+  word gets its shape by itself. In
   a blank to fill in, it's always on. Or they can use their phone's or
   computer's own Hebrew keyboard, which they add in its keyboard settings
   (on a phone, the globe key then switches between Hebrew and English).

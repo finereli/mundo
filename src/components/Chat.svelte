@@ -82,6 +82,11 @@
   // A blank always takes the course's letters where the box starts out
   // switched off, since what goes in a Hebrew word is Hebrew.
   const inBlank = $derived(lang?.translit?.off ? conv : typing)
+  const strip = $derived.by(() => {
+    const last = msgs[msgs.length - 1]
+    const blanks = !!lang?.translit?.off && last?.role === 'assistant' && /^\{\{\s*blanks:/m.test(last.content)
+    return typing || blanks ? lang?.translit?.strip : undefined
+  })
   let box = $state<HTMLElement>()
 
   // A course with math writes it in \( \) and \[ \], drawn by KaTeX, which
@@ -376,6 +381,10 @@
           {/each}
         </div>
       {/if}
+      {#if strip}
+        <!-- The keys nobody would guess, while Latin letters turn into others. -->
+        <div class="strip" role="note" aria-label="Keys">{#each strip as [k, l] (k)}<span><kbd>{k}</kbd> <bdi>{l}</bdi></span>{/each}</div>
+      {/if}
       <div class="box" bind:this={box}>
         {#if math}
         <!-- Leaving for another course, the box writes its text once more as it
@@ -613,6 +622,9 @@
   .sigma { font: 600 18px/1 Georgia, serif; min-width: 44px; }
   .sigma.on { background: var(--accent); color: var(--bg-surface); }
   .key-wrap { position: relative; margin-inline-start: auto; display: flex; }
+  .strip { display: flex; flex-wrap: wrap; gap: 0 10px; padding: 0 4px; font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary); }
+  .strip span { white-space: nowrap; }
+  .strip kbd { font: inherit; font-weight: 600; color: var(--accent-text); }
   .key-wrap .script-btn { margin-inline-start: 0; }
   .tip { display: none; position: absolute; bottom: calc(100% + 8px); right: 0; padding: 6px 10px; border-radius: 8px; background: var(--bg-elevated, var(--bg-surface)); color: var(--text-primary); border: 1px solid var(--border); box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); font-size: 0.8rem; line-height: 1.4; white-space: nowrap; pointer-events: none; z-index: 5; }
   .tip kbd { font: inherit; font-weight: 600; color: var(--accent); margin-inline-start: 2px; }

@@ -326,12 +326,15 @@ those ten.
   "second and third a" (December 2026). The box has autocorrect off for
   this course, since it would spell for them. They type with their device's
   own Hebrew keyboard, or with Latin letters that turn into Hebrew
-  (`translit` in `worker/subjects.ts`, the same code as Russian's). Each
-  key is one letter, with no pairs like Russian's sh: Hebrew leaves most
-  vowels out, so ס and ה meet in כניסה, and ת and ז in תזונה. So ש is w
-  and ט is u, which look like them, and ח is x. Letters that sound the
-  same have different keys (t ת, u ט; k כ, q ק), since choosing between
-  them is what the course teaches. The five letters with another shape at
+  (`translit` in `worker/subjects.ts`, the same code as Russian's).
+  Letters that sound the same have different keys (t ת, u ט; c כ, k ק),
+  since choosing between them is what the course teaches. Hebrew leaves
+  most vowels out, so two letters can look like a pair: ס and ה meet in
+  כניסה. The first version had one key for each letter, with w for ש, and
+  Eli found that jarring. Now sh is ש, kh is ח and tz is צ, which rarely
+  collide (counted in a list of common words; ch for ח broke רוצה), and an
+  apostrophe keeps two letters apart, s'h for סה. A strip above the box
+  shows the keys that are hard to guess (`strip` in the spec). The five letters with another shape at
   the end of a word get it by themselves, but only when typed this way: a
   learner's own keyboard has a key for each, and what they type there
   stays. It starts switched off in the box, since learners mostly write
