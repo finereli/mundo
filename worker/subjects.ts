@@ -151,7 +151,13 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
       apart: 'גזצ',
       ends: { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' },
       strip: [['t', 'ת'], ['tt', 'ט'], ['k', 'כ'], ['kk', 'ק'], ['hh', 'ח'], ['aa', 'ע'], ['sh', 'ש'], ['tz', 'צ'], ["t't", 'תת']],
-      keys: "a א, b ב, g ג, d ד, h ה, v or o ו, z ז, hh or x ח, tt or u ט, y or i י, k or c כ, l ל, m מ, n נ, s ס, aa or e ע, p or f פ, tz צ, kk or q ק, r ר, sh or w ש, t ת; an apostrophe keeps two letters apart, t't תת, s'h סה; the last letter of a word changes shape by itself",
+      notes: [
+        'Type the letters that are written, not the sounds: shlvm is שלום.',
+        'Some keys pressed twice make another letter: t is ת, tt is ט.',
+        "An apostrophe between two letters keeps them apart, and then it goes: lt't is לתת, knys'h is כניסה.",
+        "After ג or ז or צ it stays, since it's part of the word: g'yrph is ג'ירפה.",
+        'The last letter of a word gets its shape by itself: mlk is מלך.',
+      ],
     },
     about: 'reading and writing Hebrew, for someone who speaks it: the letters, nikud, spelling, roots and patterns, and reading without nikud',
     learner: (name) =>

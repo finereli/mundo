@@ -25,15 +25,16 @@ something needs doing, tell them where to do it, in a line.
   Latin letters into Cyrillic as they type; it shows abc when it's off,
   for writing English. It changes only what they type from then on, so a
   message can mix the two. On a computer / at the start of a word does the
-  same as the button (/ then a space is a plain slash). Settings, under
-  the course, lists which letters
-  make which (in Russian: zh for ж, y for ы, ' for ь, and so on).
+  same as the button (/ then a space is a plain slash). The ? next to
+  it opens a table of which letters make which (in Russian: zh for ж, y
+  for ы, ' for ь, and so on), with the rules under it. The same table is
+  in Settings, under the course.
 - In Hebrew there are two ways to type. The button under the box, the same
   one, turns English letters into Hebrew: it shows abc while it's off,
   which is how it starts, and אבג while it's on. A strip above
   the box shows the keys that are hard to guess (t ת and
-  tt ט, k כ and kk ק, hh ח, aa ע, sh ש, tz צ), and Settings, under the
-  course, lists them all. An apostrophe between two letters keeps them
+  tt ט, k כ and kk ק, hh ח, aa ע, sh ש, tz צ), and the ? next to
+  the button opens the whole table and the rules, as in Russian. An apostrophe between two letters keeps them
   apart (t't is תת, s'h is סה). The last letter of a
   word gets its shape by itself. In
   a blank to fill in, it's always on. Or they can use their phone's or

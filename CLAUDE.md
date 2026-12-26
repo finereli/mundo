@@ -441,7 +441,8 @@ those ten.
 - Popups (`Popup.svelte`): a widget that needs more room than a message has
   puts a button in the message and opens over the lesson, filling the
   screen on a phone. What's inside has to fit without scrolling, on a
-  small phone and on its side too. The drill is the first.
+  small phone and on its side too, unless it's only there to read, like
+  the table of keys. The drill was the first.
 - Pictures of numbers for math (`src/lib/plot.ts`, `NumberLine.svelte`,
   `Graph.svelte`): `{{numberline: 0..2 by 1/4 | 1/2; A: 5/4}}` draws a
   number line with a tick every quarter and its points, and `{{graph:
@@ -548,8 +549,10 @@ those ten.
   since тс is common (нравится is nravitsya), so ц is c. A run of letters
   now waits while it could still grow into a longer pattern before trying
   any pattern, which also fixed Macedonian dzh, which used to come out as
-  ѕ and х when typed a letter at a time. Settings lists each language's
-  keys (`keys` in its spec).
+  ѕ and х when typed a letter at a time. A ? next to the
+  button opens a table of every letter and its keys (`Keys.svelte`), made
+  from the spec itself, with the rules a table can't show under it (`notes`
+  in the spec). Settings shows the same one.
   After Eli's first lesson (December 2026) two things changed. The brief
   had said the letters come along by themselves, and the tutor gave him я
   with only "type ya", so now no letter a learner couldn't guess goes by

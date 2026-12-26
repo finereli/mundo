@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Keys from './Keys.svelte'
   import { push } from '../lib/push'
   import { reminder, refreshPush } from '../lib/reminder.svelte'
   // Settings in the kit's multi-pane shape: an index whose rows say the
@@ -193,7 +194,8 @@
       </section>
       {#if c.translit}
         <section>
-          <p class="hint">You can type {c.short} with Latin letters: they turn into {c.translit.script} as you type ({c.translit.keys}). The button under the box switches between {c.translit.button} and abc, for writing English. On a computer, / at the start of a word does the same.</p>
+          <p class="hint">You can type {c.short} with Latin letters: they turn into {c.translit.script} as you type.</p>
+          <Keys translit={c.translit} rtl={c.rtl} />
         </section>
       {/if}
       <section>

@@ -16,7 +16,7 @@ export type Context = 'start' | 'vowel' | 'consonant' | 'letter'
 export interface Translit {
   multi: Array<[string, string] | [string, string, Context]> // longest first
   single: Record<string, string>
-  keys?: string // the keys, for Settings
+  notes: string[] // the rules the table of keys can't show (Keys.svelte)
   script: string // what they become: Cyrillic
   button: string // on the button under the box: абв
   off?: boolean // starts switched off in the box, for a course where they mostly write English
@@ -105,6 +105,15 @@ function endings(shapes: Record<string, string>) {
       })
       .join('')
   }
+}
+
+// Every letter with the keys that make it, in the alphabet's order.
+export function chart(spec: Translit): Array<[string, string[]]> {
+  const by = new Map<string, string[]>()
+  // A pair comes first: it's easier to remember than the other key (hh or x).
+  const all = [...spec.multi.map(([k, l]) => [k, l]), ...Object.entries(spec.single)]
+  for (const [k, l] of all) if ([...l].length === 1 && !k.includes('’')) by.set(l, [...(by.get(l) ?? []), k])
+  return [...by].sort(([a], [b]) => a.localeCompare(b))
 }
 
 // A box where Latin letters turn into another script only while that's switched on.

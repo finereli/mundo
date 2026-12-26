@@ -2,6 +2,8 @@
   // The lesson: one long conversation with the tutor. Words in [[...]] come
   // as buttons that play them; the send path follows reference/chat.md in the
   // pwa kit (optimistic insert, never eat a message, Enter by pointer type).
+  import Keys from './Keys.svelte'
+  import Popup from './Popup.svelte'
   import { tick } from 'svelte'
   import { account, login } from '../lib/account.svelte'
   import { tutor } from '../lib/tutor.svelte'
@@ -88,6 +90,7 @@
     return typing || blanks ? lang?.translit?.strip : undefined
   })
   let box = $state<HTMLElement>()
+  let keysOpen = $state(false)
 
   // A course with math writes it in \( \) and \[ \], drawn by KaTeX, which
   // loads only for such a course; until then the messages show the LaTeX.
@@ -313,6 +316,12 @@
   {/each}
 {/snippet}
 
+{#if keysOpen && lang?.translit}
+  <Popup tall label="Keys" status="Latin letters to {lang.translit.script}" onclose={() => (keysOpen = false)}>
+    <Keys translit={lang.translit} rtl={lang.rtl} />
+  </Popup>
+{/if}
+
 <div class="chat">
   <div class="list" bind:this={list} onclick={onClick} role="presentation">
     {#if !account.user}
@@ -428,6 +437,7 @@
             </button>
             <span class="tip" role="tooltip">{lang.translit.script} letters <kbd>/</kbd></span>
           </span>
+          <button class="help" onclick={() => (keysOpen = true)} aria-label="Which keys make which letters">?</button>
         {/if}
         {#if math}
           <!-- Math on and off at the caret, in the same box. -->
@@ -625,6 +635,7 @@
   .strip { display: flex; flex-wrap: wrap; gap: 0 10px; padding: 0 4px; font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary); }
   .strip span { white-space: nowrap; }
   .strip kbd { font: inherit; font-weight: 600; color: var(--accent-text); }
+  .help { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); color: var(--text-secondary); font-size: 0.95rem; }
   .key-wrap .script-btn { margin-inline-start: 0; }
   .tip { display: none; position: absolute; bottom: calc(100% + 8px); right: 0; padding: 6px 10px; border-radius: 8px; background: var(--bg-elevated, var(--bg-surface)); color: var(--text-primary); border: 1px solid var(--border); box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); font-size: 0.8rem; line-height: 1.4; white-space: nowrap; pointer-events: none; z-index: 5; }
   .tip kbd { font: inherit; font-weight: 600; color: var(--accent); margin-inline-start: 2px; }
