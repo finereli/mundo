@@ -35,3 +35,9 @@
 }
 
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* A picture the tutor drew (lib/picture.ts): two images, one for each theme. */
+.pic { display: block; width: 340px; max-width: 100%; height: auto; max-height: 440px; margin: 0.3em 0 0.7em; }
+.pic.on-dark, :root.dark .pic.on-light { display: none; }
+:root.dark .pic.on-dark { display: block; }
+.drawing { color: var(--text-secondary); }

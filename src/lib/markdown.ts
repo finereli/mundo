@@ -5,6 +5,7 @@
 // Reader's lib/markdown.ts.
 import { type Task, type Tool, task } from './sentence'
 import { BLOCKS, ECHOES, PLOTS, braced } from './widgets'
+import { picture } from './picture'
 import { dirOf, dress, hasHebrew, wholeLetters } from './hebrew'
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -105,8 +106,17 @@ function lines(para: string[]): string[] {
   return runs.map((r) => `<p${way(r[0])}>${r.map(inline).join('<br>')}</p>`)
 }
 
+// The tutor's own drawings (lib/picture.ts) come out before the math, each
+// a paragraph of its own. One still being written shows a line in its place.
+const SVG = /(?:^[ \t]*```\w*[ \t]*\n\s*)?<svg\b[\s\S]*?(?:<\/svg>(?:\s*?\n[ \t]*```[ \t]*$)?|$(?![\s\S]))/gm
+
 export function markdown(src: string): string {
   maths = []
+  const pics: string[] = []
+  src = src.replace(SVG, (s) => {
+    pics.push(s.includes('</svg>') ? picture(s.slice(s.indexOf('<svg'), s.lastIndexOf('</svg>') + 6)) : '<p class="drawing">Drawing...</p>')
+    return `\n\n\u0005${pics.length - 1}\u0005\n\n`
+  })
   src = takeMath(src)
   const out: string[] = []
   let list: { tag: 'ul' | 'ol'; items: string[] } | null = null
@@ -168,7 +178,7 @@ export function markdown(src: string): string {
   if (pre) out.push(`<pre>${esc(pre.join('\n'))}</pre>`)
   flushPara()
   flushList()
-  return out.join('')
+  return out.join('').replace(/<p>\u0005(\d+)\u0005<\/p>/g, (_, i: string) => pics[Number(i)])
 }
 
 // A reply in pieces: the tutor's writing, passages of the book (put in by

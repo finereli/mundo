@@ -460,6 +460,24 @@ those ten.
   true`, which tells the app's parser to draw the learner's answer again) and the math course's `widgets`. A contributor wrote the
   pictures (PR #1); the hover, the tap and the chips came after, in
   December 2026.
+- Pictures the tutor draws itself (`src/lib/picture.ts`, December 2026):
+  in a math lesson the tutor wanted to show 17 × 14 as a floor cut into
+  four pieces, and could draw only number lines and graphs. It typed a
+  table, which the app doesn't draw, then bent a graph into a rectangle.
+  Eli turned down a widget for rectangles, since we can't predict what a
+  tutor will need to draw, so it writes plain `<svg>` in its message. The
+  default style is in `picture-style.ts`: classes for what you're talking
+  about, what you compare it with, and guides, and colors for light and
+  dark. The app puts it in every picture, and the tutor's instructions
+  include the same text, so it knows what each class does. The style is a
+  default: anything the tutor sets on a shape wins. In SVG a stylesheet
+  beats an attribute like `fill="red"`, so the app moves those attributes
+  into `style`. Each picture is drawn as an image, where the browser runs
+  no scripts and loads nothing from outside. An image can't see the page's
+  colors, so there are two, one for each theme. The number line and the
+  graph stay for when the values matter: the app works those out, and a
+  learner can tap them. Only Math has pictures so far; another course
+  gets them by adding `picture` to its `widgets`.
 - Languages: `worker/languages.ts` has everything that differs between
   them: the map, the learner line, the examples in the tutor's prompt,
   the voice, and Latin to Cyrillic typing. Each language's own material is

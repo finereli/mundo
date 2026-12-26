@@ -14,6 +14,8 @@
 // reply snippet), and its name in the courses that use it. One that needs more
 // room than a message has puts a button there and opens in a Popup.svelte.
 
+import { COLOR_DOCS, STYLE } from './picture-style'
+
 export interface Widget {
   name: string
   // inline: inside a sentence. block: a line of its own. around: an
@@ -99,6 +101,18 @@ export const WIDGETS: Record<string, Widget> = {
     plot: true,
     tutor: () =>
       `{{graph: -5..5 | y = 2x + 1; P: (1, 3)}}: a grid from -5 to 5 both ways (x 0..10, y 0..100 by 10 for different axes), with curves (y = ..., or x = 3 for an upright line) and points. A curve shows its equation and a point its coordinates, or its name if you give one (f: y = x^2, P: (1, 3)), and then they don't see its values even when they tap it. Put a task first to have them place points: {{graph: Plot (2, -1) | -5..5}}. Their tap lands where grid lines cross, or on a curve, so "tap where it's lowest" works too, and they see no coordinates while they place points. Without a task they can tap any spot to read its value and send it to you with a question ("why is it flat here?"), on this graph or an older one. Their spots come back to you as the same graph with the spots in stars (*(1, -1)*), with anything they typed after it.`,
+  },
+  picture: {
+    name: 'picture',
+    // Not a marker: markdown.ts finds the <svg> and lib/picture.ts draws it.
+    place: 'inline',
+    tutor: () =>
+      `<svg viewBox="0 0 320 200">...</svg>: a picture you draw yourself, as SVG in your message (no code block), for when seeing something would help and nothing above draws it: a rectangle cut into pieces, a fraction as a bar, a balance, a triangle, a table. When the values matter, use a number line or a graph if one fits, since the app works those out and they can tap them.
+  The app puts this stylesheet in every picture, so plain shapes already match the rest of the app and suit light and dark:
+${STYLE.replace(/^/gm, '    ')}
+  Its colors are ${COLOR_DOCS}. They're there so our pictures look alike, and you can set anything else on a shape when a picture needs it: what you set wins (fill="var(--second)", stroke-width="4", font-size="20"). A color of your own stays the same in light and dark, so pick one that shows on both.
+  Most people see it on a phone, about 320 wide, so keep the viewBox near that and as tall as it needs. You can't see what you drew, so work out the coordinates first: draw to scale when size is the point, leave about 20 around the edge for labels, and put a label where no line crosses it. One idea to a picture, and few words in it. Start with a <title> that says what it shows, for someone who can't see it. A picture can give the answer away like anything else, so label what they're to find with a letter or a ?. For example, 12 × 13 cut at 10:
+  <svg viewBox="0 0 320 300"><title>A rectangle 13 long and 12 wide, cut into four pieces</title><g><rect class="hi" x="50" y="40" width="190" height="190"/><rect x="240" y="40" width="57" height="190"/><rect x="50" y="230" width="190" height="38"/><rect x="240" y="230" width="57" height="38"/></g><text x="145" y="22">10</text><text x="268" y="22">3</text><text x="28" y="135">10</text><text x="28" y="249">2</text><text class="hi" x="145" y="135">A</text><text x="268" y="135">B</text><text x="145" y="249">C</text><text x="268" y="249">D</text></svg>`,
   },
   blanks: {
     name: 'blanks',
