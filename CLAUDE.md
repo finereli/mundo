@@ -450,6 +450,12 @@ those ten.
   is written as intent, with reasons: it asks the tutor to explain drills
   the first time, and when a learner pushes back, to say lightly why
   they're worth it, offer less, and leave it if they'd still rather not.
+  In the first two learners' drills (December 2026), one loved it. The
+  other got all eight right, but two took six and eleven seconds when the
+  rest took one and a half, and the tutor cheered the score and moved on;
+  ten minutes later the learner had to say that it was hard. So the
+  prompt asks the tutor to read the times as effort, and, while drills are
+  new, to ask how it felt before anything else.
 - Popups (`Popup.svelte`): a widget that needs more room than a message has
   puts a button in the message and opens over the lesson, filling the
   screen on a phone. What's inside has to fit without scrolling, on a

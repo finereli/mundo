@@ -132,7 +132,7 @@ ${STYLE.replace(/^/gm, '    ')}
     place: 'block',
     echo: true,
     tutor: () =>
-      `{{drill: 17 × 14 | 13 × 18 | 15 × 15}}: a button that opens a short drill over the lesson. It asks the products one at a time in a new order, the app marks and times each one without showing a clock, and one they miss shows its answer and comes back at the end. You only write the questions, since the app works out the answers. Eight or so take a minute or two. The results come back as the same line, with what they answered and the seconds for each. Around two or three seconds, typing included, usually means they remembered it, and longer that they worked it out, though people differ, so compare them with themselves. Say what you see in a line (what got quicker, what the slow ones have in common) and go on from there; one that was wrong or slow may want another look at the idea behind it.`,
+      `{{drill: 17 × 14 | 13 × 18 | 15 × 15}}: a button that opens a short drill over the lesson. It asks the products one at a time in a new order, the app marks and times each one without showing a clock, and one they miss shows its answer and comes back at the end. You only write the questions, since the app works out the answers. Eight or so take a minute or two. The results come back as the same line, with what they answered and the seconds for each. Around two or three seconds, typing included, usually means they remembered it, and longer that they worked it out, though people differ, so compare them with themselves. They see their times next to each answer too, but not what you can read in them.`,
   },
   end: {
     name: 'end',
