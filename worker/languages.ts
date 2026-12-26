@@ -71,7 +71,7 @@ export const LANGUAGES: Record<string, Language> = {
       'Reading signs, on the road and around town, so they understand what they pass while driving or walking: SAÍDA, PORTAGEM, OBRAS, DESVIO, PROIBIDO ESTACIONAR, PUXE and EMPURRE, FECHADO PARA ALMOÇO. Signs are short and real, so a beginner can read one early, and each one they can read is a small win out in the street. Show a sign as a quote line: > PROIBIDO ESTACIONAR',
     book: true,
     fallback: 'A little Portuguese today?',
-    widgets: ['choose', 'blanks', 'end'],
+    widgets: ['picture', 'choose', 'blanks', 'end'],
     topics: [
       { label: 'At the café', hint: 'Ordering, paying, a word with the staff' },
       { label: 'At the grocery store', hint: 'Finding things, asking, paying' },
@@ -104,7 +104,7 @@ export const LANGUAGES: Record<string, Language> = {
       'Reading signs and shop fronts, which is the best practice there is for the alphabet: ИЗЛЕЗ, ВЛЕЗ, ОТВОРЕНО, ЗАТВОРЕНО, АПТЕКА, ПЕКАРА, ЦЕНТАР. Signs are short and real, so a beginner can read one early, and each one they work out letter by letter is a small win. Show a sign as a quote line: > ОТВОРЕНО',
     book: false,
     fallback: 'A little Macedonian today?',
-    widgets: ['choose', 'blanks', 'end'],
+    widgets: ['picture', 'choose', 'blanks', 'end'],
     topics: [
       { label: 'At the café', hint: 'Ordering, paying, a word with the staff' },
       { label: 'At the grocery store', hint: 'Finding things, asking, paying' },
@@ -153,7 +153,7 @@ export const LANGUAGES: Record<string, Language> = {
       'Reading signs and shop fronts, which is the best practice there is for the letters: ВХОД, ВЫХОД, ОТКРЫТО, ЗАКРЫТО, АПТЕКА, МЕТРО, КАССА, ПРОДУКТЫ, ОСТОРОЖНО. Signs are short and real, so a beginner can read one early, and each one they work out letter by letter is a small win. Show a sign as a quote line: > ВЫХОД',
     book: false,
     fallback: 'A little Russian today?',
-    widgets: ['choose', 'blanks', 'end'],
+    widgets: ['picture', 'choose', 'blanks', 'end'],
     topics: [
       { label: 'At the café', hint: 'Ordering, paying, a word with the staff' },
       { label: 'At the grocery store', hint: 'Finding things, asking, paying' },

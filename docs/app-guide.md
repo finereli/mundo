@@ -95,8 +95,8 @@ something needs doing, tell them where to do it, in a line.
   them off is the task, and a point or curve the tutor named (A, f) keeps
   its value hidden. On a number line, only the labelled ticks show their
   value.
-- In Math, the tutor can also draw a picture of its own (a rectangle cut
-  into pieces, a balance, a triangle). It shows "Drawing..." until it's
+- The tutor can draw a picture of its own, in any course (a rectangle
+  cut into pieces, a timeline of tenses, a word's family). It shows "Drawing..." until it's
   ready. There's nothing to tap: they answer in the box.
 - In Portuguese, a story passage shows as a card: tap a sentence to hear
   it, and open the English underneath.

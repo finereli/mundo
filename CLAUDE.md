@@ -476,8 +476,9 @@ those ten.
   no scripts and loads nothing from outside. An image can't see the page's
   colors, so there are two, one for each theme. The number line and the
   graph stay for when the values matter: the app works those out, and a
-  learner can tap them. Only Math has pictures so far; another course
-  gets them by adding `picture` to its `widgets`.
+  learner can tap them. Every course has pictures: Math had
+  them first, and Eli was curious what the other tutors would do with
+  them.
 - Languages: `worker/languages.ts` has everything that differs between
   them: the map, the learner line, the examples in the tutor's prompt,
   the voice, and Latin to Cyrillic typing. Each language's own material is

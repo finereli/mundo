@@ -233,14 +233,16 @@
   .sentence:last-child { margin-bottom: 0; }
   .sentence.live { padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-surface); }
   .hint { margin: 0 0 8px; font-size: 0.8rem; color: var(--text-secondary); }
-  .line { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 4px; font-size: 1.05rem; line-height: 1.5; }
+  /* Words sit on one baseline, in a labelled box or out of one. */
+  .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 4px; font-size: 1.05rem; line-height: 1.5; }
   .w { white-space: nowrap; }
   .w.parts { margin-inline-end: 8px; }
   .tap { padding: 2px 5px; border: 1px solid transparent; border-radius: 6px; background: var(--bg-hover); color: var(--text-primary); font: inherit; cursor: pointer; }
-  .tap.on, .on { background: var(--accent); color: var(--bg-surface); border-radius: 5px; padding: 0 4px; }
+  .tap.on { background: var(--accent); color: var(--bg-surface); }
+  .w > .on:not(.tap) { background: var(--accent); color: var(--bg-surface); border-radius: 5px; padding: 0 4px; }
   .tap.start { border-color: var(--accent); }
   .group { display: inline-flex; flex-direction: column; align-items: center; padding: 2px 4px 1px; border: 1.5px solid var(--accent); border-radius: 8px; }
-  .group .words { display: flex; flex-wrap: wrap; gap: 4px; }
+  .group .words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
   .group.naming { border-style: dashed; }
   .label { font-size: 0.72rem; color: var(--accent-text); line-height: 1.3; }
   .labels { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
