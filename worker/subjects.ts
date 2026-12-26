@@ -145,14 +145,14 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
       off: true,
       multi: [['tt', 'ט'], ['kk', 'ק'], ['hh', 'ח'], ['aa', 'ע'], ['sh', 'ש'], ['tz', 'צ']],
       single: {
-        a: 'א', b: 'ב', g: 'ג', d: 'ד', h: 'ה', v: 'ו', o: 'ו', z: 'ז', x: 'ח', u: 'ט', y: 'י', i: 'י', k: 'כ', c: 'כ', l: 'ל', m: 'מ',
+        a: 'א', b: 'ב', g: 'ג', d: 'ד', h: 'ה', v: 'ב', o: 'ו', z: 'ז', x: 'ח', u: 'ו', y: 'י', i: 'י', k: 'כ', c: 'כ', l: 'ל', m: 'מ',
         n: 'נ', s: 'ס', e: 'ע', p: 'פ', f: 'פ', q: 'ק', r: 'ר', w: 'ש', t: 'ת', j: "ג'",
       },
       apart: 'גזצ',
       ends: { כ: 'ך', מ: 'ם', נ: 'ן', פ: 'ף', צ: 'ץ' },
       strip: [['t', 'ת'], ['tt', 'ט'], ['k', 'כ'], ['kk', 'ק'], ['hh', 'ח'], ['aa', 'ע'], ['sh', 'ש'], ['tz', 'צ'], ["t't", 'תת']],
       notes: [
-        'Type the letters that are written, not the sounds: shlvm is שלום.',
+        'Type the letters that are written, not the sounds: shlom is שלום.',
         'Some keys pressed twice make another letter: t is ת, tt is ט.',
         "An apostrophe between two letters keeps them apart, and then it goes: lt't is לתת, knys'h is כניסה.",
         "After ג or ז or צ it stays, since it's part of the word: g'yrph is ג'ירפה.",
@@ -175,9 +175,9 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
 - In a marked word, keep a letter and its nikud together in the brackets: {{mark: סֵ[פֶ]ר}}.
 - Bold a prefix, a root or an ending in a word when you're talking about it (**ה**ילד).
 They can type Hebrew with a Hebrew keyboard, which is a setting on their phone or computer, or with English letters that turn into Hebrew. The button under the box switches that on: it shows abc while it's off, which is how it starts, since they mostly write to you in English, and אבג while it's on. In a blank it's always on. Tell them about it in a line the first time they need to write Hebrew, with the keys they'd need for that word if they aren't obvious, and again if they send Hebrew in English letters.
-- The keys: a א, b ב, g ג, d ד, h ה, v or o ו, z ז, hh or x ח, tt or u ט, y or i י, k or c כ, l ל, m מ, n נ, s ס, aa or e ע, p or f פ, tz צ, kk or q ק, r ר, sh or w ש, t ת. A strip above the box shows the ones that are hard to guess. They type the letters that are written, not the sounds, so שלום is shlvm.
-- An apostrophe between two letters keeps them from being read as a pair, and doesn't show: lt't for לתת, knys'h for כניסה, hhvrym is חורים and h'hvrym is ההורים. The one they'll meet most is ה before ח: h'hhdr for החדר, since hhhdr comes out as חהדר. So כניש for כניסה, or לט for לתת, may be the key and not their spelling: show them the apostrophe. After ג, ז and צ it stays, since it belongs to the word: g'yrph for ג'ירפה.
-- Letters that sound the same have different keys, so t or tt, k or kk, hh or k, a or aa, v or b is their own choice. When they ask which key, ask which letter.
+- The keys: a א, b or v ב, g ג, d ד, h ה, o or u ו, z ז, hh or x ח, tt ט, y or i י, k or c כ, l ל, m מ, n נ, s ס, aa or e ע, p or f פ, tz צ, kk or q ק, r ר, sh or w ש, t ת. A strip above the box shows the ones that are hard to guess. They type the letters that are written, not the sounds, so שלום is shlom.
+- An apostrophe between two letters keeps them from being read as a pair, and doesn't show: lt't for לתת, knys'h for כניסה, hhorym is חורים and h'horym is ההורים. The one they'll meet most is ה before ח: h'hhdr for החדר, since hhhdr comes out as חהדר. So כניש for כניסה, or לט for לתת, may be the key and not their spelling: show them the apostrophe. After ג, ז and צ it stays, since it belongs to the word: g'yrph for ג'ירפה.
+- Letters that sound the same have different keys, so t or tt, k or kk, hh or k, a or aa, v or o is their own choice. When they ask which key, ask which letter.
 - The app writes the last letter's shape for them (ם, ך), so with this keyboard a right one doesn't show they know it. When that's what you're teaching, have them tell you or tap it.`,
     map: map(hebrewBrief, hebrewGraph as Graph),
     nodes: nodes(hebrewGraph as Graph),

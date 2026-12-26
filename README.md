@@ -334,7 +334,8 @@ those ten.
   is ש and tz is צ. Hebrew leaves most vowels out, so two letters can look
   like a pair (ס and ה meet in כניסה), and an apostrophe keeps them apart:
   s'h, t't. It goes once it has done that, except after ג, ז and צ, where
-  it's part of the word (`apart` in the spec). We counted the collisions
+  it's part of the word (`apart` in the spec). o and u are ו, also where it sounds like v (ורד is ord), and v
+  is ב, so those two are a choice as well. We counted the collisions
   in a list of common words: about 1 word in 60 needs an apostrophe,
   most often for ה before ח (h'hhdr, החדר), while kh for ח would have broken צריכה, and ch for ח with c for צ would
   have broken רוצה. A strip above the box shows the keys that are hard to
