@@ -19,6 +19,8 @@
   import { picked } from '../lib/picked.svelte'
   import AutoTextarea from '$shared/ui/AutoTextarea.svelte'
   import MathBox from './MathBox.svelte'
+  import Keypad from './Keypad.svelte'
+  import { letters } from '../lib/letters'
   import { translit, Typed } from '../lib/translit'
 
   // Each course keeps its own unsent message, on this device.
@@ -98,6 +100,8 @@
   const math = $derived(!!lang?.math)
   let mathReady = $state(false)
   let mathOn = $state(false)
+  let pad = $state(false) // the math keypad is where the phone's keyboard was
+  const padLetters = $derived(math ? letters(msgs) : [])
   let mbox = $state<MathBox>()
   $effect(() => {
     if (math && !mathReady) loadMath().then(() => (mathReady = true))
@@ -381,7 +385,7 @@
   </div>
 
   {#if account.user && st?.connected}
-    <div class="composer">
+    <div class="composer" class:math class:padded={math && pad}>
       {#if picked.cur}
         <!-- Spots tapped on a graph or a number line, sent with the message. -->
         <div class="chips">
@@ -398,7 +402,7 @@
         {#if math}
         <!-- Leaving for another course, the box writes its text once more as it
              closes; by then the draft is the other course's. -->
-        <MathBox bind:this={mbox} bind:value={() => draft, (v) => math && (draft = v)} bind:on={mathOn} placeholder="Your answer…" onenter={() => !touch && send()} />
+        <MathBox bind:this={mbox} bind:value={() => draft, (v) => math && (draft = v)} bind:on={mathOn} bind:pad letters={padLetters} placeholder="Your answer…" onenter={() => !touch && send()} />
         {:else}
         <AutoTextarea
           bind:value={draft}
@@ -452,6 +456,7 @@
         </button>
       </div>
     </div>
+    {#if math && pad}<Keypad letters={padLetters} onkey={(key) => mbox?.pressKey(key)} />{/if}
   {/if}
 </div>
 
@@ -612,6 +617,13 @@
     width: 100%;
     margin: 0 auto;
     box-sizing: border-box;
+  }
+  .composer.padded { padding-bottom: 4px; }
+  /* A phone on its side: the box and the buttons on one line, or the keys
+     (the phone's or ours) leave no room for the chat. */
+  @media (max-height: 430px) and (orientation: landscape) and (pointer: coarse) {
+    .composer.math { flex-direction: row; flex-wrap: wrap; align-items: flex-end; padding-top: 4px; }
+    .composer.math .box { flex: 1; }
   }
   .box { min-width: 0; display: flex; }
   .box :global(textarea) {

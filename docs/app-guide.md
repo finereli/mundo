@@ -52,27 +52,36 @@ something needs doing, tell them where to do it, in a line.
   The box turns to run from
   the right when they start a message in Hebrew, and autocorrect is off in
   it, where the phone allows that, so the spelling is theirs.
-- In Math, a ∑ button under the box, next to the send arrow, switches
-  math on and off where they're typing, so words and math mix in one
-  message (math shows on a blue patch). A number they type starts math by
-  itself, so 3/4 just works, and ∑ starts it for anything else (x, a
-  bracket). A space after a number, a letter or a fraction goes back to
-  text, so they can just type 2/3 each, and an operator after that space
-  goes on with the math, so 10 + 3 works too. On a
-  computer / starts math too, / then a space is a plain slash, and
-  hovering over ∑ says "Math expression /". In math, / turns what they just
-  typed (a number, a letter, or a group in brackets) into the top of a
-  fraction, ^ starts a power, and a space steps out of either. After an
-  operator, like the + in x +, it takes two spaces to go back to text.
-  sqrt, pi, sin, cos, tan, log and some Greek letter names become their
-  symbols, and <= becomes ≤. While math is on, a row of keys above the
-  box has brackets, × ÷ − = and π, then a fraction, a power and a square
-  root (on a phone, swipe the row to reach those). Tapping in the box moves the cursor there, inside a fraction
-  too. Backspace at the start of a fraction or power takes it away and
-  keeps what was in it. Autocorrect works while they type text, and is
-  off while they type math. On a
-  computer, Enter sends and Shift+Enter makes a new line; on a phone,
-  return makes a new line, and in math it steps out of math first.
+- In Math, words and math mix in one message (math shows on a blue
+  patch), and a ∑ button under the box, next to the send arrow, switches
+  between them. It works differently on a computer and on a phone.
+- In Math on a computer, everything is typed. A number starts math by
+  itself, so 3/4 just works, and so does /, or ∑ (hovering over ∑ says
+  "Math expression /"). / then a space is a plain slash. A space after a
+  number, a letter or a fraction goes back to text, so they can just type
+  2/3 each, and an operator after that space goes on with the math, so
+  10 + 3 works too. In math, / turns what they just typed (a number, a
+  letter, or a group in brackets) into the top of a fraction, ^ starts a
+  power, and a space steps out of either. After an operator, like the + in
+  x +, it takes two spaces to go back to text. sqrt, pi, sin, cos, tan, log
+  and some Greek letter names become their symbols, and <= becomes ≤. Enter
+  sends and Shift+Enter makes a new line.
+- In Math on a phone, only ∑ starts math: a number they type in a sentence
+  stays text. ∑ opens a keypad in the place of the phone's keyboard, with
+  digits, brackets, + − × ÷ =, a fraction (a/b), a square, any power, a
+  root, π and three letters: x, y and a, or the ones in your problem. If the
+  last word, with no space after it, looks like a formula (7, x+, 3/4), ∑
+  turns it into math and they go on from there. The square key adds the 2
+  and carries on after it, so x² is two taps. After a power, a root or the
+  top of a fraction, → moves on. For any other letter, abc brings back the
+  phone's keyboard and stays in math. ∑ again goes back to words. A tap on
+  their words brings the phone's keyboard too, a tap on a formula in the box
+  opens the keypad to change it, and a tap on the chat puts
+  the keypad away. Return on the phone's keyboard makes a new line.
+- In Math, tapping or clicking in the box moves the cursor there, inside a
+  fraction too. Backspace at the start of a fraction or power takes it away
+  and keeps what was in it. Autocorrect works while they type text, and is
+  off while they type math.
 
 ## In the conversation
 
@@ -91,7 +100,7 @@ something needs doing, tell them where to do it, in a line.
   plain text, and words to split stay as faded tiles.
 - In English spelling and Hebrew, the tutor can ask them to tap letters
   inside a word, like a vowel they barely say or the letters of a root: tap a letter to choose it, again to undo, then Send.
-- The tutor can write sentences with boxes in them. Type the missing word in each box (Enter moves to the
+- The tutor can write sentences with boxes in them. Type the missing word (in Math, usually a number) in each box (Enter moves to the
   next one) and tap Send; you don't have to type the sentences out.
 - In Math, the tutor can put a problem in a bordered card, so it's easy
   to find in its message. Answer it in the box as usual.
@@ -121,7 +130,8 @@ something needs doing, tell them where to do it, in a line.
   value.
 - The tutor can draw a picture of its own, in any course (a rectangle
   cut into pieces, a timeline of tenses, a word's family). It shows "Drawing..." until it's
-  ready. There's nothing to tap: they answer in the box.
+  ready. A picture is only for looking at, and there's nothing in it to
+  tap or type in: they answer in the box, or in blanks under the picture.
 - In Portuguese, a story passage shows as a card: tap a sentence to hear
   it, and open the English underneath.
 - A line with a date marks a new session, after half an hour away.

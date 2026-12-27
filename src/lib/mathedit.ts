@@ -1,6 +1,7 @@
 // The math box's model (components/MathBox.svelte): one message of text with
 // runs of math in it, written in a single box. ∑ switches math on and off
-// at the caret, and a number typed in text starts it too. In math, / makes what was just typed the top of a fraction,
+// at the caret. On a computer a number typed in text starts it too; on a
+// phone ∑ takes in the formula just typed (absorb). In math, / makes what was just typed the top of a fraction,
 // ^ starts a power, a space or → steps out of either, and words like sqrt,
 // pi and sin become their symbols. The message goes out as text with each
 // run of math in \( ... \), the LaTeX the tutor reads and writes, and comes
@@ -47,12 +48,35 @@ const ended = (n?: Atom) => !!n && (n.t !== 'ch' ? n.t !== 'tx' && n.t !== 'math
 // Letters and digits make words, for moving and selecting by word.
 const kind = (n: Atom) => ((n.t === 'tx' || n.t === 'ch') && /[\p{L}\p{M}\p{N}.'’]/u.test(n.c) ? 'word' : 'other')
 
+// Whether a word they typed on a phone looks like a formula, for absorb: it
+// has nothing but digits, letters and signs, and no run of letters that reads
+// as a word. One letter alone counts (x); two need a sign or a digit (ab+c),
+// since so and is are words. 2nd and 10am are words too.
+function formula(s: string): boolean {
+  if (!/^[a-zπ0-9+\-–—−*×÷·/=^()<>≤≥≠.,%√²³]+$/i.test(s)) return false
+  if (/\d(st|nd|rd|th|am|pm)$/i.test(s) || /^[-–—]$/.test(s)) return false
+  const longest = Math.max(0, ...(s.replace(/sqrt|sin|cos|tan|log|ln|pi/gi, '').match(/[a-z]+/gi) ?? []).map((w) => w.length))
+  const signs = /[0-9+\-–—−*×÷·/=^<>≤≥≠%√²³]/.test(s)
+  return signs ? longest < 3 : /^[(]?[a-zπ][),]?$/i.test(s)
+}
+// The bracketed group a string starts with, or nothing.
+function group(s: string): string {
+  if (s[0] !== '(') return ''
+  let open = 0
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') open++
+    else if (s[i] === ')' && --open === 0) return s.slice(0, i + 1)
+  }
+  return ''
+}
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 export class MathDoc {
   doc: Atom[] = []
   spaced = false // the last thing typed was a space, in math or just out of it
   ran: Atom | null = null // the run of math a space last took us out of
+  manual = false // a phone: only ∑ starts math, whatever they type
   cur: Pos = { list: this.doc, i: 0 }
   anchor: Pos | null = null // where a selection started; the caret is its other end
 
@@ -407,6 +431,7 @@ export class MathDoc {
   // Whether a digit typed here starts math: not inside a word (B12), and not
   // right after a run of math, which they may have just switched off.
   private starts(): boolean {
+    if (this.manual) return false
     const b = this.before
     return !b || (b.t === 'tx' && !/[\p{L}\p{M}0-9]/u.test(b.c))
   }
@@ -447,13 +472,10 @@ export class MathDoc {
     const run = b?.t === 'tx' && b.c === ' ' ? this.doc[this.cur.i - 2] : b
     return this.ran === run ? this.ran : null
   }
-  // They've just typed that space, and may still go on with the math.
-  get resting(): boolean {
-    return this.spaced && this.before?.t === 'tx' && !!this.beside
-  }
   // Whether what they type there belongs to the math they left: an operator
   // (10 + 3) or, once they've deleted the space, a digit.
   takes(c: string): boolean {
+    if (this.manual) return false
     const run = this.beside
     return !!run && (/[0-9]/.test(c) ? this.before === run : '+-−*×÷·/=<>≤≥≠^%'.includes(c))
   }
@@ -530,6 +552,97 @@ export class MathDoc {
       this.doc.splice(o.j, 1)
       this.cur = { list: this.doc, i: o.j }
     } else this.cur = { list: this.doc, i: o.j + 1 }
+  }
+
+  // For the keypad (components/Keypad.svelte), whose keys are always math:
+  // into the run beside the caret, or a new one.
+  intoMath() {
+    this.collapse(1)
+    this.spaced = false
+    if (this.inMath) return
+    const [b, a] = [this.before, this.after]
+    if (b?.t === 'math') this.enter(b.body, true)
+    else if (a?.t === 'math') this.enter(a.body)
+    else this.toggle()
+  }
+  // ∑ on a phone, before intoMath: when the word at the caret looks like a
+  // formula (7, x+, 3/4), it becomes one. Right after a run of math it joins
+  // that run. A phone starts a sentence with a capital, so X there is x,
+  // unless the lesson has a capital of its own (keep).
+  absorb(keep: string[] = []) {
+    if (this.inMath || this.sel) return
+    const word = (n?: Atom) => n?.t === 'tx' && !/\s/.test(n.c)
+    let [from, to] = [this.cur.i, this.cur.i]
+    while (word(this.doc[from - 1])) from--
+    while (word(this.doc[to])) to++
+    let s = this.doc.slice(from, to).map((n) => (n as { c: string }).c).join('')
+    if (!formula(s)) return
+    const before = this.doc.slice(0, from).map((n) => (n.t === 'tx' ? n.c : '\ufffc')).join('')
+    if (/(^|[.!?]\s+|\n\s*)$/.test(before) && /^[A-Z]/.test(s) && !keep.includes(s[0])) s = s[0].toLowerCase() + s.slice(1)
+    this.doc.splice(from, to - from)
+    this.cur = { list: this.doc, i: from }
+    this.ran = null
+    if (this.before?.t === 'math') this.enter(this.before.body, true)
+    else this.toggle()
+    this.feed(s)
+  }
+  // A formula written on one line. What / and ^ and √ take ends where it
+  // would on paper: x^2+1 is x squared, plus 1. With nothing after them the
+  // caret waits in the empty place.
+  private feed(s: string) {
+    s = s.replace(/[–—]/g, '-').replace(/²/g, '^2').replace(/³/g, '^3')
+    while (s) {
+      const m = s.match(/^(\/|\^|√|sqrt)/i)
+      if (!m) {
+        this.type(s[0])
+        s = s.slice(1)
+        continue
+      }
+      s = s.slice(m[0].length)
+      if (m[0] === '/') {
+        // The whole term goes on top: 2x/3 is 2x over 3.
+        const { list, i } = this.cur
+        let j = i
+        while (j > 0 && ended(list[j - 1]) && (list[j - 1] as { c?: string }).c !== ')') j--
+        if (i - j > 1) this.select({ list, i: j }, { list, i })
+        this.fraction()
+      }
+      else this.box(m[0] === '^' ? 'sup' : 'sqrt')
+      const inside = this.cur.list
+      const part = s.match(/^-?(\d+(\.\d+)?|[a-zπ])/i)?.[0] ?? group(s)
+      if (!part) continue
+      s = s.slice(part.length)
+      this.feed(part[0] === '(' ? part.slice(1, -1) : part)
+      this.out(inside)
+    }
+  }
+  // Out of a run they opened and left empty.
+  tidy() {
+    if (this.inMath && !this.cur.list.length && !this.inBox) this.toggle()
+  }
+  // A letter from the keypad is that letter: l and then n isn't ln.
+  letter(c: string) {
+    this.remove()
+    this.put(ch(c))
+  }
+  // Squares what's before the caret and stays after it.
+  square() {
+    this.collapse(1)
+    if (this.before?.t !== 'sup') this.put({ t: 'sup', body: [ch('2')] })
+  }
+  // A power, or back into the one just written: x with two powers in a row
+  // means nothing.
+  power() {
+    this.collapse(1)
+    const b = this.before
+    if (b?.t === 'sup') this.enter(b.body, true)
+    else this.box('sup')
+  }
+  // The keypad's →: on to the next place, or out of a power, a root or a
+  // fraction, but never out of the math.
+  step() {
+    const top = this.owner(this.cur.list)?.node.t === 'math'
+    if (this.inMath && !(top && this.cur.i === this.cur.list.length)) this.right()
   }
 
   // The text as a plain field holds it, one character per atom of the

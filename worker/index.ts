@@ -28,6 +28,7 @@ export interface Env extends SpeechEnv {
   ALERT_EMAIL?: SendEmail // Eli's email when a tutor isn't keeping its record (worker/notify.ts)
   ALERT_TO?: string
   ALERT_FROM?: string
+  ORIGIN?: string // the beta's own address (wrangler.jsonc, env.beta)
 }
 
 // The app guide the tutor reads when asked about the app (worker/guide.ts).
@@ -39,7 +40,7 @@ const json = (data: unknown, status = 200) => new Response(JSON.stringify(data),
 const error = (message: string, status: number, code?: string) => json({ error: message, code }, status)
 
 async function signedIn(request: Request, env: Env): Promise<LoginClaims | Response> {
-  const user = await verifyLogin(request, { audience: AUDIENCE, issuer: env.LOGIN_ISSUER || undefined })
+  const user = await verifyLogin(request, { audience: env.ORIGIN ? [env.ORIGIN] : AUDIENCE, issuer: env.LOGIN_ISSUER || undefined })
   if (!user || !user.email_verified) return error('Sign in first', 401)
   const allowed = (env.ALLOWED_EMAILS ?? '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean)
   if (!allowed.includes(user.email.toLowerCase())) return error("Mundo is invite-only for now. Ask Eli to let you in.", 403)

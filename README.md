@@ -380,10 +380,10 @@ those ten.
   on and off at the cursor, so text and math mix in one box; / makes the
   number, letter or bracketed group just typed the top of a fraction, ^
   starts a power, a space or → steps out, and sqrt, pi, sin and a few Greek names become symbols.
-  A digit typed in text starts math, so 3/4 just works, except inside a
+  On a computer a digit typed in text starts math, so 3/4 just works, except inside a
   word (B12) or right after a run they switched off; a minus before it
   comes along (-5), and deleting the digit goes back to text. ∑ starts
-  anything else. On a computer / does too, since reaching for ∑ with the
+  anything else. / does too, since reaching for ∑ with the
   mouse breaks the typing: after a space or nothing it starts math, after a letter it stays a slash (and/or), and / then a
   space puts back a plain slash (`slash` in `mathedit.ts`). Hovering over
   ∑ says so, on a computer only. A space after a finished
@@ -409,11 +409,9 @@ those ten.
   Android opens a new field's keyboard on its letters, so moving between
   the two sent someone typing numbers back to them. On a phone the focus
   now stays where it is until they type a letter, so for a while either
-  field can be in either mode (`sync` in `MathBox.svelte`). A row of keys (brackets, × ÷ − =, π,
-  then fraction, power, root) shows while math is on, since a phone's
-  letter keyboard hides / and ^. The simple ones come first; it had ← →
-  too, until Eli pointed out that a phone has tapping and a computer has
-  its own arrows (December 2026). On a computer the box moves and selects
+  field can be in either mode (`sync` in `MathBox.svelte`). On a computer
+  there are no buttons but ∑: a row of keys used to show over the box while
+  math was on, and Eli had it taken out once phones got a keypad (below). On a computer the box moves and selects
   like any other: in text the hidden field does it, with the computer's own
   keys, and ours follows its selection (so the field mustn't wrap: at 2px
   wide, Home went back one letter); in math we do it (`move`, `sel` in
@@ -421,6 +419,26 @@ those ten.
   comes back into the box from its LaTeX. A MathLive panel over the
   keyboard was tried first, and Eli found it clunky: he wanted the math in
   the box itself, and one line, not several.
+- The math keypad (`Keypad.svelte`, December 2026): a phone puts letters,
+  digits and symbols on different screens, and Eli found writing
+  (x − a)(x + a) = x² + ax − ax − a² there terrible. The row of keys over the
+  box had no x, no + and no digits. So on a phone ∑ now opens a keypad in the
+  place of the keyboard, laid out like Desmos's, and that formula takes one
+  tap a character. 1 2 3 are on top, as on a phone and in the drill. The
+  square key steps back out, since most powers are squares. The letters are
+  x, y and a, and one the tutor's problem uses takes the key of one it doesn't
+  (`lib/letters.ts`). On a phone only ∑ starts math (`manual` in
+  `mathedit.ts`). At first a digit did too, as on a computer, but without the
+  keypad, and Eli ran into being in math with no way to write it. ∑ takes in
+  what they typed instead: when the last word looks like a formula (7, x, x+,
+  3/4), it becomes one (`absorb`). A word like *so* or *2nd* stays, and the
+  capital a phone puts on the first letter of a sentence goes, so X is x. A tap on a
+  formula in the box opens the keypad too, since they're about to change it. The keypad needs the phone's keyboard
+  gone while the box keeps the focus, so a third hidden field, with
+  `inputmode="none"`, takes it. A phone resizes the page when its keyboard
+  comes or goes, and `lib/keyboard.svelte.ts` waits for that to swap the two in
+  the same frame. The keypad is as tall as their keyboard was, so the chat
+  hardly moves. Back on Android puts it away, through `CloseWatcher`.
 - A problem in a card: `{{problem}}` and `{{/problem}}`, each on a line
   of its own, put the whole problem between them (the situation and the
   question) in a bordered card, so it stands out from the explanation and
@@ -541,7 +559,12 @@ those ten.
   no scripts and loads nothing from outside. An image can't see the page's
   colors, so there are two, one for each theme. The number line and the
   graph stay for when the values matter: the app works those out, and a
-  learner can tap them. Every course has pictures: Math had
+  learner can tap them. A picture is only for looking at: a learner tapped
+  an empty box with a ? in it to type an answer (December 2026), and
+  rather than put boxes in pictures, which would turn a drawing into a
+  small app, the tutor doesn't draw anything that looks like a control. It
+  asks under the picture, in the box or with blanks, which Math has for
+  this. Every course has pictures: Math had
   them first, and Eli was curious what the other tutors would do with
   them.
 - Languages: `worker/languages.ts` has everything that differs between
@@ -842,7 +865,7 @@ those ten.
 - Math: a photo of working on paper, read by the tutor; the fraction bar as
   a widget, if fractions need a picture to tap; jumps on the number line
   (3 + 4 as two hops) and lines a learner draws on the graph; the tutor
-  choosing which keys the math row shows for a problem.
+  choosing which keys the keypad shows for a problem.
 - The tutor acting in the app, not only describing it: starting the next
   session, changing a setting, adding a course, as tools like
   `app_guide`, each confirmed by the learner.
@@ -900,6 +923,13 @@ those ten.
 ## Commands
 
 - `npm run deploy` - check, build and deploy (needs `CLOUDFLARE_API_TOKEN`)
+- `npm run deploy:beta` - the same for mundo-beta.finereli.com, a copy to try
+  things on a phone before they go live (`env.beta` in `wrangler.jsonc`). It
+  has its own database, `mundo-beta-db`, so nothing done there reaches a real
+  lesson, and no cron, so nobody gets a reminder from it. The only secret it
+  has is `ALLOWED_EMAILS`, so the voices and notifications don't work there. A
+  trigger in its database opens Math for whoever signs in
+  (`scripts/beta.sql`). `npm run db:migrate:beta` runs the migrations on it.
 - `npm run db:migrate` - D1 migrations on mundo-db (remote)
 - Local: `npm run build`, `node test/fake-login.mjs`, `.dev.vars` with
   `LOGIN_ISSUER=http://localhost:8790` and `ALLOWED_EMAILS=eli@test.dev`,

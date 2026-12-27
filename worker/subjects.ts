@@ -210,7 +210,7 @@ They can type Hebrew with a Hebrew keyboard, which is a setting on their phone o
       "They can count, and they live among quantities: sharing food, money, distances, time, speed. Any claim here can be checked by counting, drawing a picture, trying small numbers, or asking whether the answer is about the right size, and those are what they check their answers against.",
     example:
       'Tutor: "Two omelets, three people, everyone gets the same amount. How much does each person get?" They say less than a whole one, maybe a half. Tutor: "Try it: cut each omelet into three. How many pieces is that, and how many does each person get?" They say six pieces, two each, so two thirds. Tutor: "So 2 shared by 3 is \\(\\frac{2}{3}\\). What do 3 pizzas shared by 4 people give each?"',
-    widgets: ['math', 'numberline', 'graph', 'picture', 'problem', 'drill', 'choose', 'end'],
+    widgets: ['math', 'numberline', 'graph', 'picture', 'problem', 'blanks', 'drill', 'choose', 'end'],
     math: true,
     writing: `Write plain arithmetic as plain text when it reads easily (17 × 6), and use \\( \\) for fractions, powers, roots and anything with a letter in it. When you want them to look at a whole calculation, set it out with \\[ \\], one step to a line. Ask for answers in the head often, and say when you want working instead.`,
     map: map(mathBrief, mathGraph as Graph),
@@ -224,7 +224,7 @@ They can type Hebrew with a Hebrew keyboard, which is a setting on their phone o
     intro: {
       title: 'Hello!',
       body: "Here we'll work math out rather than memorize it: fractions, percent, powers, algebra, and how to do much of it in your head. Your tutor gives you a problem and asks how you'd go about it. You'll guess, get some wrong, and work it out.",
-      small: 'Type a number to start writing math, or tap ∑ next to the box: / makes a fraction from what you just typed, ^ a power, and a space steps out of either.',
+      small: 'On a phone, tap ∑ next to the box for the math keys. On a computer, a number or / starts math: / makes a fraction from what you just typed, ^ a power, and a space steps out of either.',
     },
     fallback: 'A problem or two today?',
   },
