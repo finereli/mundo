@@ -56,13 +56,14 @@ something needs doing, tell them where to do it, in a line.
   math on and off where they're typing, so words and math mix in one
   message (math shows on a blue patch). A number they type starts math by
   itself, so 3/4 just works, and ∑ starts it for anything else (x, a
-  bracket). A space and then a word, after a number, a letter or a
-  fraction, goes back to text, so they can just type 2/3 each. On a
+  bracket). A space after a number, a letter or a fraction goes back to
+  text, so they can just type 2/3 each, and an operator after that space
+  goes on with the math, so 10 + 3 works too. On a
   computer / starts math too, / then a space is a plain slash, and
   hovering over ∑ says "Math expression /". In math, / turns what they just
   typed (a number, a letter, or a group in brackets) into the top of a
-  fraction, ^ starts a power, and a space steps out of either; two
-  spaces in a row step out of math altogether;
+  fraction, ^ starts a power, and a space steps out of either. After an
+  operator, like the + in x +, it takes two spaces to go back to text.
   sqrt, pi, sin, cos, tan, log and some Greek letter names become their
   symbols, and <= becomes ≤. While math is on, a row of keys above the
   box has brackets, × ÷ − = and π, then a fraction, a power and a square

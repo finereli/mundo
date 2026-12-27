@@ -42,7 +42,7 @@ const ch = (c: string): Atom => ({ t: 'ch', c, k: /[0-9.]/.test(c) ? 'num' : /\p
 const sym = (w: string): Atom => ({ t: 'ch', k: 'sym', c: GREEK[w][0], tex: GREEK[w][1] })
 
 // Whether an atom can end an expression, so a word after it is prose.
-const ended = (n?: Atom) => !!n && (n.t !== 'ch' ? n.t !== 'tx' && n.t !== 'math' : n.k === 'num' || n.k === 'var' || n.k === 'sym' || n.c === ')')
+const ended = (n?: Atom) => !!n && (n.t !== 'ch' ? n.t !== 'tx' && n.t !== 'math' : n.k === 'num' || n.k === 'var' || n.k === 'sym' || n.c === ')' || n.c === '%')
 
 // Letters and digits make words, for moving and selecting by word.
 const kind = (n: Atom) => ((n.t === 'tx' || n.t === 'ch') && /[\p{L}\p{M}\p{N}.'’]/u.test(n.c) ? 'word' : 'other')
@@ -51,7 +51,8 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export class MathDoc {
   doc: Atom[] = []
-  spaced = false // the last thing typed in math was a space
+  spaced = false // the last thing typed was a space, in math or just out of it
+  ran: Atom | null = null // the run of math a space last took us out of
   cur: Pos = { list: this.doc, i: 0 }
   anchor: Pos | null = null // where a selection started; the caret is its other end
 
@@ -68,6 +69,10 @@ export class MathDoc {
   }
   get inMath() {
     return this.cur.list !== this.doc
+  }
+  // In a fraction, a power or a root.
+  private get inBox() {
+    return this.inMath && this.owner(this.cur.list)?.node.t !== 'math'
   }
   get empty() {
     return !this.doc.length
@@ -124,6 +129,7 @@ export class MathDoc {
   // Move the caret, by a step, a word or to the end of the line; with
   // extend, the selection grows from where the caret was.
   move(dir: -1 | 1, by: 'step' | 'word' | 'line' | 'all', extend: boolean) {
+    this.spaced = false
     if (!extend && by === 'step') return dir < 0 ? this.left() : this.right()
     const from = this.anchor ?? { ...this.cur }
     if (by === 'step' || by === 'word') this.skip(dir, by === 'word')
@@ -221,13 +227,18 @@ export class MathDoc {
     else this.cur = { list: o.list, i: o.j }
   }
   back() {
+    this.spaced = false
     if (this.remove()) return
     const { list, i } = this.cur
     if (i > 0) {
       const p = list[i - 1]
       const k = kids(p)
       // Backspace after a box goes into it; an empty box just goes.
-      if (k.some((l) => l.length)) this.enter(k[k.length - 1], true)
+      // A run of math has no edge to see, so there it deletes as well.
+      if (k.some((l) => l.length)) {
+        this.enter(k[k.length - 1], true)
+        if (p.t === 'math') this.back()
+      }
       else {
         list.splice(i - 1, 1)
         this.cur.i--
@@ -263,7 +274,7 @@ export class MathDoc {
   // The fraction takes what was just typed as its top: a number, a letter
   // (with its power), a box, or a group in brackets, whose brackets go.
   fraction() {
-    if (!this.inMath) this.toggle()
+    if (!this.inMath && !this.rejoin()) this.toggle()
     const r = this.sel
     if (r) {
       const f: Atom = { t: 'frac', num: this.lift(r), den: [] }
@@ -300,7 +311,7 @@ export class MathDoc {
   }
   // A root goes around what's selected; a power goes after it.
   box(t: 'sup' | 'sqrt') {
-    if (!this.inMath) this.toggle()
+    if (!this.inMath && !this.rejoin()) this.toggle()
     const r = t === 'sqrt' ? this.sel : null
     const b: Atom = { t, body: r ? this.lift(r) : [] }
     this.collapse(1)
@@ -313,7 +324,7 @@ export class MathDoc {
     return part
   }
   symbol(w: string) {
-    if (!this.inMath) this.toggle()
+    if (!this.inMath && !this.rejoin()) this.toggle()
     this.remove()
     this.put(sym(w))
   }
@@ -338,6 +349,11 @@ export class MathDoc {
 
   type(c: string): void {
     if (!this.inMath) {
+      if (this.takes(c)) {
+        this.rejoin()
+        return this.type(c)
+      }
+      this.spaced = false
       this.remove()
       if (/[0-9]/.test(c) && this.starts()) return this.start(c)
       return this.put({ t: 'tx', c })
@@ -345,18 +361,21 @@ export class MathDoc {
     if (c === '\n') return
     if (c !== '/' && c !== '^') this.remove()
     if (c === ' ') {
-      // A space steps out of a fraction or a power; between atoms it's
-      // nothing, and a second space in a row steps out of math altogether,
-      // leaving a space in the text.
+      // A space steps out of a fraction or a power, and after a finished
+      // expression out of math (leave). After an operator or in an open
+      // bracket it's nothing, and a second one in a row steps out of math
+      // altogether, leaving a space in the text.
+      if (this.inBox && !this.cur.list.length) return // 1 / 2
       const top = this.owner(this.cur.list)?.node.t === 'math'
       if (top && this.spaced) {
         this.toggle()
         this.put({ t: 'tx', c: ' ' })
         this.spaced = false
-      } else {
-        if (!top) this.out(this.cur.list)
-        this.spaced = true
+        return
       }
+      if (!top) this.out(this.cur.list)
+      this.leave()
+      this.spaced = true
       return
     }
     if (this.spaced && this.parts(c)) {
@@ -402,24 +421,60 @@ export class MathDoc {
     if (minus) this.put(ch('−'))
     this.put(ch(c))
   }
-  // Two things with a space between them that math would run together: a
-  // number after a number or a fraction (2 1/2 isn't 21/2), and, when a
-  // digit started the run, whatever follows a comma or a full stop. Then
-  // the run ends, its punctuation and the space are text, and c comes next.
-  private parts(c: string): boolean {
+  // A space at the end of a finished expression (a number, a letter, a
+  // fraction) ends the run, and it's a space in the text, there at once.
+  // The phone's keyboard then finds in the field what it typed: one that
+  // turns two spaces into a full stop does it here as in any other text.
+  // When a digit started the run, the punctuation after it is text too.
+  private leave() {
     const { list, i } = this.cur
     const node = this.owner(list)?.node
-    if (node?.t !== 'math' || i < list.length) return false
+    if (node?.t !== 'math' || i < list.length) return
     const chars = list.map((n) => (n.t === 'ch' ? n.c : ''))
-    const open = chars.filter((x) => x === '(').length > chars.filter((x) => x === ')').length
+    if (chars.filter((x) => x === '(').length > chars.filter((x) => x === ')').length) return
     let n = list.length
-    if (node.auto && !open) while (n > 1 && ',.;:?!'.includes(chars[n - 1] || ' ')) n--
-    const last = list[n - 1]
-    const number = last && (last.t === 'frac' || last.t === 'sup' || (last.t === 'ch' && last.k === 'num'))
-    if (n === list.length && !(number && /[0-9]/.test(c))) return false
+    if (node.auto) while (n > 1 && ',.;:?!'.includes(chars[n - 1] || ' ')) n--
+    if (!ended(list[n - 1])) return
     const after = list.splice(n)
     this.toggle()
+    this.ran = node
     this.put(...after.map((a): Atom => ({ t: 'tx', c: (a as { c: string }).c })), { t: 'tx', c: ' ' })
+  }
+  // Right after the run a space ended, with or without that space.
+  private get beside(): Atom | null {
+    if (this.inMath || !this.ran || this.sel) return null
+    const b = this.before
+    const run = b?.t === 'tx' && b.c === ' ' ? this.doc[this.cur.i - 2] : b
+    return this.ran === run ? this.ran : null
+  }
+  // They've just typed that space, and may still go on with the math.
+  get resting(): boolean {
+    return this.spaced && this.before?.t === 'tx' && !!this.beside
+  }
+  // Whether what they type there belongs to the math they left: an operator
+  // (10 + 3) or, once they've deleted the space, a digit.
+  takes(c: string): boolean {
+    const run = this.beside
+    return !!run && (/[0-9]/.test(c) ? this.before === run : '+-−*×÷·/=<>≤≥≠^%'.includes(c))
+  }
+  // Back into that run, at its end.
+  private rejoin(): boolean {
+    const run = this.beside
+    if (run?.t !== 'math') return false
+    if (this.before !== run) this.doc.splice(--this.cur.i, 1)
+    this.spaced = false
+    this.enter(run.body, true)
+    return true
+  }
+  // In an open bracket, a number after a number (2 1/2 isn't 21/2) ends the
+  // run: the space is text, and c comes next.
+  private parts(c: string): boolean {
+    const { list, i } = this.cur
+    if (this.owner(list)?.node.t !== 'math' || i < list.length) return false
+    const last = list[i - 1]
+    if (!last || !/[0-9]/.test(c) || !(last.t === 'frac' || last.t === 'sup' || (last.t === 'ch' && last.k === 'num'))) return false
+    this.toggle()
+    this.put({ t: 'tx', c: ' ' })
     return true
   }
 
@@ -429,6 +484,10 @@ export class MathDoc {
   // one followed by a space (unslash). Returns whether it took the slash.
   slash(): boolean {
     if (this.inMath || this.sel) return false
+    if (this.takes('/')) {
+      this.fraction()
+      return true
+    }
     const b = this.before
     if (b && b.t === 'tx' && /\p{L}/u.test(b.c)) return false
     let j = this.cur.i
@@ -457,6 +516,7 @@ export class MathDoc {
   // ∑: start a run of math at the caret, or step out of the one we're in.
   toggle() {
     this.collapse(1)
+    this.ran = null
     if (!this.inMath) {
       const m: Atom = { t: 'math', body: [] }
       this.put(m)
@@ -482,11 +542,13 @@ export class MathDoc {
   // Characters from..to of the mirror become text (a run of math inside
   // them goes too).
   replace(from: number, to: number, text: string) {
+    this.spaced = false
     this.doc.splice(from, to - from, ...[...text.replace(/\ufffc/g, '')].map((c): Atom => ({ t: 'tx', c })))
     this.cur = { list: this.doc, i: from + text.length }
     this.anchor = null
   }
   moveTo(i: number) {
+    this.spaced = false
     this.anchor = null
     this.cur = { list: this.doc, i: Math.max(0, Math.min(i, this.doc.length)) }
   }
@@ -549,6 +611,7 @@ export class MathDoc {
   place(l: number, i: number, after: boolean) {
     const list = [...this.#ids.keys()][l]
     if (!list) return
+    this.spaced = false
     this.cur = { list, i: Math.min(list.length, i + (after ? 1 : 0)) }
   }
   end() {

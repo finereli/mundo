@@ -379,24 +379,27 @@ those ten.
   over `lib/mathedit.ts`, written from scratch: a ∑ button switches math
   on and off at the cursor, so text and math mix in one box; / makes the
   number, letter or bracketed group just typed the top of a fraction, ^
-  starts a power, a space or → steps out, two spaces in a row step out of
-  math (Eli's habit; a keyboard that turns two spaces into ". " or ", "
-  counts too), and sqrt, pi, sin and a few Greek names become symbols.
+  starts a power, a space or → steps out, and sqrt, pi, sin and a few Greek names become symbols.
   A digit typed in text starts math, so 3/4 just works, except inside a
   word (B12) or right after a run they switched off; a minus before it
   comes along (-5), and deleting the digit goes back to text. ∑ starts
   anything else. On a computer / does too, since reaching for ∑ with the
   mouse breaks the typing: after a space or nothing it starts math, after a letter it stays a slash (and/or), and / then a
   space puts back a plain slash (`slash` in `mathedit.ts`). Hovering over
-  ∑ says so, on a computer only. It stops by itself: a space then a word, after
-  something that ends an expression (a number, a letter, a bracket, a
-  fraction), goes back to text, and after an operator it stays math, so
-  "x + y" works with spaces. Numbers that start math were tried once
+  ∑ says so, on a computer only. A space after a finished
+  expression (a number, a letter, a bracket, a fraction) is a space in the
+  text, there at once, and an operator typed after it goes on with the
+  math, so both "I have 10 more" and "10 + 3" work (`leave` and `takes` in
+  `mathedit.ts`). After an operator or in an open bracket a space does
+  nothing, and a second one steps out of math. The space used to wait for
+  the next word before it showed. The hidden field didn't have it either,
+  so when a phone's keyboard turned two spaces into a full stop, it deleted
+  a space that wasn't there, and "10" became "1." (December 2026). The fix
+  was to keep in the field what they typed, rather than to know each
+  keyboard's habits. Numbers that start math were tried once
   and dropped, since they covered only some cases, and came back when Eli
-  missed them (December 2026). A space ends a run between two numbers
-  (2 1/2 used to come out as 21/2), and in a run a digit started, after a
-  comma or a full stop too, so the punctuation stays text (`parts` in
-  `mathedit.ts`).
+  missed them (December 2026). In a run a digit started, a comma or
+  a full stop before the space is text too.
   Two hidden fields take the keyboard (a phone only opens one for a real
   field). In text, one holds the message's text, each run of math as one
   character, so autocorrect and suggestions work and whatever they change

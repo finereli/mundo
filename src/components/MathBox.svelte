@@ -24,6 +24,7 @@
   let d = MathDoc.parse(value)
   let written = value
   let html = $state('')
+  let keys = $state(false) // in math, or just out of it by a space, when an operator goes on with it
   let focused = $state(false)
   let tf = $state<HTMLTextAreaElement>()
   let mf = $state<HTMLInputElement>()
@@ -39,6 +40,7 @@
   function show(letter = false) {
     html = d.empty ? (focused ? CARET : '') + `<span class="hint">${placeholder}</span>` : d.draw(CARET)
     on = d.inMath
+    keys = on || d.resting
     written = d.toString()
     value = written
     sync(letter)
@@ -73,7 +75,9 @@
         // Even in the middle of a word: autocorrect would turn sqrt into sort.
         if (at !== mf) go(mf)
       } else if (stay) {
-        if (!composing && tf.value !== SENT) tf.value = SENT
+        // What they've typed in math stays in the field, since the keyboard
+        // may come back to it (two spaces into a full stop).
+        if (!composing && !tf.value.startsWith(SENT)) tf.value = SENT
         lastM = tf.value
       }
       return
@@ -131,6 +135,9 @@
       // A number may start math (MathDoc.type).
       d.replace(p, p + gone.length, '')
       d.type(added)
+    } else if (!gone && added.length === 1 && p === d.cur.i && d.takes(added)) {
+      // An operator right after math goes on with it: 10 + 3.
+      d.type(added)
     } else if (gone === '\ufffc' && !added && !d.sel) {
       // A backspace into a run of math goes into the math, as it does on a computer.
       d.moveTo(p + 1)
@@ -151,11 +158,14 @@
     while (p < a.length && p < v.length && a[p] === v[p]) p++
     let s = 0
     while (s < a.length - p && s < v.length - p && a[a.length - 1 - s] === v[v.length - 1 - s]) s++
-    const gone = a.slice(p, a.length - s)
-    const added = v.slice(p, v.length - s)
-    if (d.inMath && gone === ' ' && /^[.,،]\s?$/.test(added)) {
-      // The keyboard turned two spaces into ". " or ", ": that's the second
-      // space, which steps out of math.
+    let gone = a.slice(p, a.length - s)
+    let added = v.slice(p, v.length - s)
+    // A full stop that went in before the last space replaced it.
+    if (!gone && s === 1 && a.endsWith(' ') && /^[.,،]$/.test(added)) ((gone = ' '), (added += ' '))
+    if (d.inMath && (/^[.,،] $/.test(added) || (gone === ' ' && /^[.,،]$/.test(added)))) {
+      // The keyboard turned two spaces into ". " or ", ", in one change or
+      // two: that's the second space, which steps out of math.
+      d.spaced = true
       d.type(' ')
     } else {
       // A space made nothing in math, so deleting one deletes nothing.
@@ -163,7 +173,7 @@
       for (const c of added) if (c !== '\u200b') d.type(c)
     }
     lastM = v
-    if (!(e as InputEvent).isComposing && (v.length > 24 || v.length < 2)) f.value = lastM = SENT
+    if (!(e as InputEvent).isComposing && ((v.length > 24 && !v.endsWith(' ')) || v.length < 2)) f.value = lastM = SENT
     show(/\p{L}/u.test(added))
   }
   function oninput(e: Event) {
@@ -372,7 +382,7 @@
 </script>
 
 <div class="wrap">
-{#if on}
+{#if keys}
   <div class="keys" role="toolbar" aria-label="Math keys">
     {#each KEYS as [label, name, f] (label)}
       <button type="button" aria-label={name} onpointerdown={keep} onclick={() => act(f)}>{label}</button>
