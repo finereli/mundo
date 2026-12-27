@@ -444,8 +444,22 @@ those ten.
   began with products and now asks adding, subtracting, dividing, squares
   and cubes too: a learner who knew the rules of algebra was slow at
   24 − 9 (December 2026). Answers are whole numbers, zero or more, since
-  the keys are digits and the last one sends the answer. Only Math has it
-  so far.
+  the keys are digits and the last one sends the answer.
+  Any other question comes with its answer, and they tap it among a few:
+  `{{drill: Quer__ café? (asking a friend) = es | A Ana com__ fruta. = e}}`.
+  It began with a learner of Portuguese who understood how the verbs work
+  and still had to go through the endings to find one (December 2026).
+  Eli wanted a general tool, a question and the choices, and the tutor to
+  decide what to use it for: verb endings now, genders or words later.
+  Every question offers the answers of the whole drill, on keys that don't
+  move, or the tutor writes the wrong ones after the right one (`= pão /
+  queijo / leite`). We sort the choices, so the right one isn't always
+  first. The app marks a tap by the answer the tutor wrote, so a mistake
+  there is marked as right: sums are the only answers we can work out. An
+  answer they type would be a truer test of recall, but learners type a lot
+  in the lessons already, and a tap leaves the time to measure the learner
+  and not their typing. Typed answers can come later if they're missed.
+  Portuguese and Math have the drill so far (`widgets`).
 - The facts (`worker/facts.ts`, migration 0010): what a learner knows by
   heart and how well it has held. Single facts are too many and too small
   for the map (Eli), so they have a list of their own, run like the
@@ -454,7 +468,10 @@ those ten.
   comes back at the end has just shown its answer. The tutor adds what it
   sees in lessons (`log_facts`), so a fact that slips there goes back
   into drills. 14 × 17 and 17 × 14 are one fact, and 24 ÷ 8 is a different
-  one from 3 × 8, since a learner can know one and not the other. The prompt's KNOWING FACTS BY HEART
+  one from 3 × 8, since a learner can know one and not the other. A question
+  they tapped is kept whole, with its answer, and the tutor sees for itself
+  that the same ending keeps slipping in different sentences. There's no end
+  of sentences, so it reads the latest hundred. The prompt's KNOWING FACTS BY HEART
   is written as intent, with reasons: it asks the tutor to explain drills
   the first time, and when a learner pushes back, to say lightly why
   they're worth it, offer less, and leave it if they'd still rather not.
@@ -814,12 +831,10 @@ those ten.
   they stay separate courses at all is open. For now the math tutor
   explains the bit of physics or economics a problem needs.
 - Geometry and trigonometry, as a course of their own.
-- Drills in other courses, since Eli finds a bit of drilling useful in
-  general: vocabulary first, then verb endings and genders in the
-  languages, Hebrew letters on sight, and in Math a fraction and its
-  percent. Each needs a way to
-  answer that times the learner and not their typing (tapping one of a few
-  forms, say), and only for what they already understand.
+- Drills in the other courses, once Portuguese has shown how tapping
+  works: Macedonian and Russian forms, vocabulary, Hebrew letters on sight.
+  Adding `drill` to a course's `widgets` is most of it. Typed answers too,
+  if tapping turns out too easy.
 - Math: a photo of working on paper, read by the tutor; the fraction bar as
   a widget, if fractions need a picture to tap; jumps on the number line
   (3 + 4 as two hops) and lines a learner draws on the graph; the tutor

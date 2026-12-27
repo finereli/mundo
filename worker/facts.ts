@@ -9,7 +9,7 @@
 // next is the tutor's to judge.
 import type { Course } from './courses'
 import type { Tool } from './model'
-import { answered, lines, questions } from '../src/lib/drill'
+import { answered, lines, sum } from '../src/lib/drill'
 import { daysAgo, line, localDay } from './record'
 
 const SEEN = ['recalled', 'worked_out', 'missed'] as const
@@ -33,12 +33,15 @@ export const hasFacts = (c: Course) => c.widgets.includes('drill')
 // other.
 function factOf(s: unknown): string {
   const text = line(s, 80) ?? ''
-  const [q] = questions(text)
+  const q = sum(text)
   if (!q) return text
   const [a, sign, b] = q.ask.replace(/^(\d+)²$/, '$1 × $1').split(' ')
   return sign === '×' || sign === '+' ? [a, b].sort((x, y) => Number(x) - Number(y)).join(` ${sign} `) : q.ask
 }
 
+// A question to tap keeps its answer, since the app can't work it out later:
+// "Quer__ café? (asking a friend) = es".
+//
 // The answers in a message from a drill. Only the first try counts: when
 // one comes back at the end, they've just been shown the answer.
 export function drilled(text: string): Fact[] {
@@ -46,7 +49,7 @@ export function drilled(text: string): Fact[] {
     .flatMap(lines)
     .filter((l) => l.state !== 'left')
     .map((l) => ({
-      fact: factOf(l.ask),
+      fact: l.tapped ? line(`${l.ask} = ${l.answer}`, 160)! : factOf(l.ask),
       source: 'drill',
       what: l.state === 'right' ? 'right' : 'missed',
       seconds: l.time ? parseFloat(l.time) : null,
@@ -57,6 +60,9 @@ export function drilled(text: string): Fact[] {
 // ------------------------------------------------------------- the prompt
 
 const TIMES = 5 // the latest drill times shown for a fact
+// There are only so many sums, but no end of sentences with a gap, so the
+// tutor reads the latest of those.
+const LATEST = 100
 const times = (n: number) => (n === 1 ? 'once' : `${n} times`)
 
 // "- 14 × 17: drills: right 3 of 4, on 3 days, 6.1, 3.0, 2.2 s; lessons:
@@ -95,7 +101,12 @@ export async function facts(db: D1Database, sub: string, c: Course, tz: string, 
   const list = (of: Row[]) => {
     const m = new Map<string, Row[]>()
     for (const r of of) m.set(r.fact, [...(m.get(r.fact) ?? []), r])
-    return [...m].sort((a, b) => b[1].at(-1)!.created_at - a[1].at(-1)!.created_at).map(([f, r]) => counted(f, r, today)).join('\n')
+    let tapped = 0
+    return [...m]
+      .sort((a, b) => b[1].at(-1)!.created_at - a[1].at(-1)!.created_at)
+      .filter(([f]) => !f.includes(' = ') || ++tapped <= LATEST)
+      .map(([f, r]) => counted(f, r, today))
+      .join('\n')
   }
   const count = (of: Row[]) => new Set(of.filter((r) => r.source === 'drill').map((r) => r.seq)).size
   const old = rows.filter((r) => r.day < today)
@@ -114,7 +125,7 @@ export const LOG_FACTS: Tool['definition'] = {
   function: {
     name: 'log_facts',
     description:
-      "Write in this learner's list of facts, when one comes up in the lesson and shows you how well it has held. The one that matters most is a fact they misremembered or got stuck on while working on something else: the list is what you choose drills from, so writing it down is how it comes back. You needn't log every sum they do. Drill answers are already there, with their times, so never log those. As with the record, write your reply first and call this after it, and there's no need to mention it.",
+      "Write in this learner's list of facts, when one comes up in the lesson and shows you how well it has held. The one that matters most is a fact they misremembered or got stuck on while working on something else: the list is what you choose drills from, so writing it down is how it comes back. You needn't log every sum or every form they get right. Drill answers are already there, with their times, so never log those. As with the record, write your reply first and call this after it, and there's no need to mention it.",
     parameters: {
       type: 'object',
       properties: {
@@ -123,7 +134,7 @@ export const LOG_FACTS: Tool['definition'] = {
           items: {
             type: 'object',
             properties: {
-              fact: { type: 'string', description: 'The question without its answer: 14 × 17, 24 − 9, 56 ÷ 8, 15², 4³.' },
+              fact: { type: 'string', description: 'What they have to know, the same way each time so it adds up. A sum without its answer: 14 × 17, 24 − 9, 56 ÷ 8, 15², 4³. A form or a word with what it answers: querer, tu: queres.' },
               what: { type: 'string', enum: [...SEEN], description: 'recalled: they had it ready. worked_out: right, and they had to work it out. missed: wrong, or stuck.' },
               note: { type: 'string', description: "What a count can't say, in a few words, when there is something: what they said instead, or how they got there." },
             },

@@ -313,7 +313,9 @@ class Tutor {
         this.#clips.set(k, url)
         url.catch(() => this.#clips.delete(k))
       }
-      const audio = new Audio(await url)
+      const src = await url
+      if (this.playing !== text) return // they moved on while it loaded
+      const audio = new Audio(src)
       this.#audio = audio
       audio.onended = audio.onerror = () => {
         if (this.#audio === audio) this.playing = null
@@ -323,6 +325,11 @@ class Tutor {
       this.playing = null
       this.notice = `Couldn't play that: ${e instanceof Error ? e.message : e}`
     }
+  }
+
+  hush() {
+    this.#audio?.pause()
+    this.playing = null
   }
 }
 

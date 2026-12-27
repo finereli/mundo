@@ -66,7 +66,7 @@ export const LANGUAGES: Record<string, Language> = {
       'Reading signs, on the road and around town, so they understand what they pass while driving or walking: SAÍDA, PORTAGEM, OBRAS, DESVIO, PROIBIDO ESTACIONAR, PUXE and EMPURRE, FECHADO PARA ALMOÇO. Signs are short and real, so a beginner can read one early, and each one they can read is a small win out in the street. Show a sign as a quote line: > PROIBIDO ESTACIONAR',
     book: true,
     fallback: 'A little Portuguese today?',
-    widgets: ['picture', 'choose', 'blanks', 'end'],
+    widgets: ['picture', 'choose', 'blanks', 'drill', 'end'],
     topics: [
       { label: 'At the café', hint: 'Ordering, paying, a word with the staff' },
       { label: 'At the grocery store', hint: 'Finding things, asking, paying' },
