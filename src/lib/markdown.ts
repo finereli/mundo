@@ -271,7 +271,10 @@ export function parts(src: string, streaming = false): Part[] {
     let last = 0
     for (const m of t.matchAll(PROBLEM)) {
       text(t.slice(last, m.index))
-      if (m[1].trim()) out.push({ kind: 'problem', html: markdown(m[1].trim()) })
+      // A widget the tutor put inside the card is drawn right under it.
+      const said = m[1].replace(MARKER, '').trim()
+      if (said) out.push({ kind: 'problem', html: markdown(said) })
+      text((m[1].match(MARKER) ?? []).join('\n'))
       last = m.index! + m[0].length
     }
     text(t.slice(last))
