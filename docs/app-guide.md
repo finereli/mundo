@@ -91,7 +91,7 @@ something needs doing, tell them where to do it, in a line.
   plain text, and words to split stay as faded tiles.
 - In English spelling and Hebrew, the tutor can ask them to tap letters
   inside a word, like a vowel they barely say or the letters of a root: tap a letter to choose it, again to undo, then Send.
-- The tutor can write sentences with boxes in them. Type the missing word in each box (Enter moves to the
+- The tutor can write sentences with boxes in them. Type the missing word (in Math, usually a number) in each box (Enter moves to the
   next one) and tap Send; you don't have to type the sentences out.
 - In Math, the tutor can put a problem in a bordered card, so it's easy
   to find in its message. Answer it in the box as usual.
@@ -118,7 +118,8 @@ something needs doing, tell them where to do it, in a line.
   value.
 - The tutor can draw a picture of its own, in any course (a rectangle
   cut into pieces, a timeline of tenses, a word's family). It shows "Drawing..." until it's
-  ready. There's nothing to tap: they answer in the box.
+  ready. A picture is only for looking at, and there's nothing in it to
+  tap or type in: they answer in the box, or in blanks under the picture.
 - In Portuguese, a story passage shows as a card: tap a sentence to hear
   it, and open the English underneath.
 - A line with a date marks a new session, after half an hour away.

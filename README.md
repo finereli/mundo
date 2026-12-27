@@ -520,7 +520,12 @@ those ten.
   no scripts and loads nothing from outside. An image can't see the page's
   colors, so there are two, one for each theme. The number line and the
   graph stay for when the values matter: the app works those out, and a
-  learner can tap them. Every course has pictures: Math had
+  learner can tap them. A picture is only for looking at: a learner tapped
+  an empty box with a ? in it to type an answer (December 2026), and
+  rather than put boxes in pictures, which would turn a drawing into a
+  small app, the tutor doesn't draw anything that looks like a control. It
+  asks under the picture, in the box or with blanks, which Math has for
+  this. Every course has pictures: Math had
   them first, and Eli was curious what the other tutors would do with
   them.
 - Languages: `worker/languages.ts` has everything that differs between
