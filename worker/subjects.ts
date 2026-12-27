@@ -224,7 +224,7 @@ They can type Hebrew with a Hebrew keyboard, which is a setting on their phone o
     intro: {
       title: 'Hello!',
       body: "Here we'll work math out rather than memorize it: fractions, percent, powers, algebra, and how to do much of it in your head. Your tutor gives you a problem and asks how you'd go about it. You'll guess, get some wrong, and work it out.",
-      small: 'Type a number to start writing math, or tap ∑ next to the box: / makes a fraction from what you just typed, ^ a power, and a space steps out of either.',
+      small: 'On a phone, tap ∑ next to the box for the math keys. On a computer, a number or / starts math: / makes a fraction from what you just typed, ^ a power, and a space steps out of either.',
     },
     fallback: 'A problem or two today?',
   },

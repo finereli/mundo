@@ -402,7 +402,7 @@
         {#if math}
         <!-- Leaving for another course, the box writes its text once more as it
              closes; by then the draft is the other course's. -->
-        <MathBox bind:this={mbox} bind:value={() => draft, (v) => math && (draft = v)} bind:on={mathOn} bind:pad placeholder="Your answer…" onenter={() => !touch && send()} />
+        <MathBox bind:this={mbox} bind:value={() => draft, (v) => math && (draft = v)} bind:on={mathOn} bind:pad letters={padLetters} placeholder="Your answer…" onenter={() => !touch && send()} />
         {:else}
         <AutoTextarea
           bind:value={draft}
@@ -620,7 +620,7 @@
   }
   .composer.padded { padding-bottom: 4px; }
   /* A phone on its side: the box and the buttons on one line, or the keys
-     (the phone's or ours) leave no room for the chat, and push ∑ off the page. */
+     (the phone's or ours) leave no room for the chat. */
   @media (max-height: 430px) and (orientation: landscape) and (pointer: coarse) {
     .composer.math { flex-direction: row; flex-wrap: wrap; align-items: flex-end; padding-top: 4px; }
     .composer.math .box { flex: 1; }

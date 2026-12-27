@@ -9,10 +9,10 @@
   // box with no autocorrect at all hard to write text in. On a phone we
   // move between the fields only when they type a letter (sync), since
   // Android opens a new field's keyboard on its letters, and someone
-  // typing numbers had to go back to them each time. While math is on,
-  // a row of keys sits above the box for what a phone's letter keyboard
-  // hides.
-  // On a phone ∑ opens our own keypad in the keyboard's place (Keypad.svelte).
+  // typing numbers had to go back to them each time.
+  // On a computer it's all done from the keyboard: a number or / starts math.
+  // On a phone nothing they type starts math, only ∑, which takes in the
+  // formula they've just typed (MathDoc.absorb) and opens our own keypad in the keyboard's place (Keypad.svelte).
   // The focus then goes to a third hidden field whose inputmode is none, so
   // the phone puts its keyboard away but the box still has the focus (and a
   // real keyboard still types). The keypad waits for the phone's keyboard to
@@ -26,13 +26,19 @@
     on = $bindable(false),
     pad = $bindable(false),
     placeholder = '',
+    letters = [],
     onenter,
-  }: { value?: string; on?: boolean; pad?: boolean; placeholder?: string; onenter?: () => void } = $props()
+  }: { value?: string; on?: boolean; pad?: boolean; placeholder?: string; letters?: string[]; onenter?: () => void } = $props()
 
-  let d = MathDoc.parse(value)
+  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
+  function read(text: string) {
+    const doc = MathDoc.parse(text)
+    doc.manual = touch
+    return doc
+  }
+  let d = read(value)
   let written = value
   let html = $state('')
-  let keys = $state(false) // in math, or just out of it by a space, when an operator goes on with it
   let focused = $state(false)
   let tf = $state<HTMLTextAreaElement>()
   let mf = $state<HTMLInputElement>()
@@ -53,7 +59,6 @@
   function show(letter = false) {
     html = d.empty ? (focused ? CARET : '') + `<span class="hint">${placeholder}</span>` : d.draw(CARET)
     on = d.inMath || typingPad
-    if (typingPad === pad) keys = !pad && (d.inMath || d.resting)
     written = d.toString()
     value = written
     sync(letter)
@@ -125,7 +130,7 @@
   // send) starts the box again from it.
   $effect(() => {
     if (value !== written) {
-      d = MathDoc.parse(value)
+      d = read(value)
       show()
     }
   })
@@ -190,7 +195,8 @@
     show(/\p{L}/u.test(added))
   }
   function oninput(e: Event) {
-    if (moving) return
+    // A word the phone finishes as the keypad opens is in the message already.
+    if (moving || (typingPad && e.target !== pf)) return
     if (e.target === tf && !d.inMath) onText()
     else onMath(e.target as HTMLTextAreaElement, e)
   }
@@ -201,7 +207,7 @@
   function onkeydown(e: KeyboardEvent) {
     onselect()
     // On a computer / starts math, and / then a space is a plain slash
-    // (MathDoc.slash). A phone has ∑ and the keys.
+    // (MathDoc.slash). A phone has ∑.
     const slashed = d.slashed
     d.slashed = null
     if (!touch && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing) {
@@ -365,14 +371,13 @@
     if (wordsTap && e.type === 'pointerup') toKeyboard()
     wordsTap = false
   }
-  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
   function focus() {
     if (touch && field(document.activeElement)) return
     const f = d.inMath ? mf : tf
     if (f && document.activeElement !== f) go(f)
   }
 
-  // For the ∑ button, and the keys.
+  // For the ∑ button.
   function act(f: () => void) {
     d.spaced = false
     f()
@@ -391,13 +396,12 @@
   // The keypad and the phone's keyboard change places.
   let back: { destroy(): void } | null = null
   function swap() {
-    if (pad === typingPad) return
     pad = typingPad
-    keys = !pad && (d.inMath || d.resting)
   }
   function toPad() {
     if (!pf) return
     typingPad = true
+    d.absorb(letters)
     d.intoMath()
     const up = keyboard.up
     go(pf)
@@ -457,21 +461,6 @@
     }
     show()
   }
-  const keep = (e: Event) => e.preventDefault()
-  // The simple ones first: on a phone the row shows seven, and the rest are a
-  // swipe away. No arrows: a phone moves by tapping, a computer has its own.
-  const KEYS: Array<[string, string, () => void]> = [
-    ['(', '(', () => d.type('(')],
-    [')', ')', () => d.type(')')],
-    ['×', 'Times', () => d.type('*')],
-    ['÷', 'Divided by', () => d.type('÷')],
-    ['−', 'Minus', () => d.type('-')],
-    ['=', 'Equals', () => d.type('=')],
-    ['π', 'Pi', () => d.symbol('pi')],
-    ['a/b', 'Fraction', () => d.fraction()],
-    ['x²', 'Power', () => d.box('sup')],
-    ['√', 'Square root', () => d.box('sqrt')],
-  ]
   const onfocus = () => ((focused = true), show())
   // Moving between the fields blurs one and focuses the other: only a
   // blur that leaves them all is a blur.
@@ -484,13 +473,6 @@
 </script>
 
 <div class="wrap">
-{#if keys}
-  <div class="keys" role="toolbar" aria-label="Math keys">
-    {#each KEYS as [label, name, f] (label)}
-      <button type="button" aria-label={name} onpointerdown={keep} onclick={() => act(f)}>{label}</button>
-    {/each}
-  </div>
-{/if}
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="mbox" class:on class:focused bind:this={box} {onpointerdown} {onpointermove} {onpointerup} onpointercancel={onpointerup} role="textbox" tabindex="-1" aria-label={placeholder}>
   <textarea
@@ -551,23 +533,6 @@
 
 <style>
   .wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-  .keys { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .keys button {
-    flex: none;
-    min-width: 42px;
-    height: 38px;
-    padding: 0 10px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg-raised, var(--bg-surface));
-    color: var(--text-primary);
-    font: 18px/1 'Times New Roman', Georgia, serif;
-    touch-action: manipulation;
-  }
-  .keys button:active { background: var(--accent-soft); }
-  @media (max-height: 430px) and (orientation: landscape) and (pointer: coarse) {
-    .keys button { height: 30px; }
-  }
   .mbox {
     position: relative;
     flex: 1;
