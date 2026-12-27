@@ -5,9 +5,9 @@
 // {{drill: 17 × 14: 238, right, 2.1 s | 13 × 18: 224, wrong, 5.0 s; again: 234, right, 3.2 s}}
 //
 // Any other question comes with its answer, and they tap it among a few:
-// {{drill: Quer__ café? (asking a friend) = es | A Ana com__ fruta. = e / a / o}}
+// {{drill: ___ café? (querer, asking a friend) = queres / quero / quer | A Ana com__ fruta. = e}}
 // It goes back as
-// {{drill: Quer__ café? (asking a friend) = es: os, wrong, 3.4 s; again: es, right, 1.2 s | ...}}
+// {{drill: ___ café? (querer, asking a friend) = queres: quero, wrong, 3.4 s; again: queres, right, 1.2 s | ...}}
 
 export interface Question {
   ask: string // "17 × 14"
@@ -79,14 +79,15 @@ export function questions(body: string): Question[] {
 export function sentence(ask: string) {
   const [, text, note = ''] = ask.match(/^(.+?)(?:\s*\(([^()]*)\))?$/) ?? ['', ask]
   const gap = text.match(/_{2,}/)
-  return { before: gap ? text.slice(0, gap.index) : text, after: gap ? text.slice(gap.index! + gap[0].length) : '', gap: !!gap, note }
+  return { before: gap ? text.slice(0, gap.index) : text, after: gap ? text.slice(gap.index! + gap[0].length) : '', gap: gap?.[0].length ?? 0, note }
 }
-export const inGap = (answer: string) => (answer === NOTHING ? '' : answer)
+// A word that opens the sentence gets its capital.
+export const inGap = (answer: string, before: string) => (answer === NOTHING ? '' : before.trim() ? answer : answer.charAt(0).toUpperCase() + answer.slice(1))
 // What to hear once the gap is filled. Without a gap we can't tell which side
 // is in the course's language, so there's nothing to play.
 export function spoken(q: Question): string {
   const s = sentence(q.ask)
-  return s.gap ? `${s.before}${inGap(q.answer)}${s.after}`.replace(/\s+/g, ' ').trim() : ''
+  return s.gap ? `${s.before}${inGap(q.answer, s.before)}${s.after}`.replace(/\s+/g, ' ').trim() : ''
 }
 
 const written = (t: Try) =>

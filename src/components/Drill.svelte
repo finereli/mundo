@@ -1,5 +1,5 @@
 <script lang="ts">
-  // {{drill: 17 × 14 | 13 × 18}} or {{drill: Quer__ café? = es | ...}}: a button in the tutor's message that opens
+  // {{drill: 17 × 14 | 13 × 18}} or {{drill: ___ café? = queres / quero | ...}}: a button in the tutor's message that opens
   // a minute of quick questions, one at a time. When it ends, what they
   // answered and how long each took goes to the tutor as their message, and
   // their bubble shows it (`answer`). lib/drill.ts reads and writes both.
@@ -123,7 +123,7 @@
     {#each done as l (l.ask)}
       {#if l.tapped}
         {@const s = sentence(l.ask)}
-        <span class="long">{s.before}{#if s.gap}<b>{l.state === 'left' ? '__' : inGap(l.answer)}</b>{s.after}{:else if l.state !== 'left'}: <b>{l.answer}</b>{/if}</span>
+        <span class="long">{s.before}{#if s.gap}<b>{l.state === 'left' ? '__' : inGap(l.answer, s.before)}</b>{s.after}{:else if l.state !== 'left'}: <b>{l.answer}</b>{/if}</span>
       {:else}
         <span class:off={l.state !== 'right'}>{l.ask} = {l.state === 'left' ? '' : l.answer}</span>
       {/if}
@@ -143,7 +143,7 @@
         <p class="ask">Ready?</p>
       {:else if parts}
         {@const shown = phase === 'missed' ? now.answer : said}
-        <p class="ask sentence" class:right={phase === 'right'}>{parts.before}{#if parts.gap}<span class:slot={phase === 'ask'} class:fix={phase === 'missed'}>{phase === 'ask' ? '\u00a0' : inGap(shown)}</span>{parts.after}{/if}</p>
+        <p class="ask sentence" class:right={phase === 'right'}>{parts.before}{#if parts.gap}<span class:slot={phase === 'ask'} style:min-width="{phase === 'ask' ? parts.gap : 0}ch" class:fix={phase === 'missed'}>{phase === 'ask' ? '\u00a0' : inGap(shown, parts.before)}</span>{parts.after}{/if}</p>
         {#if !parts.gap}<p class="said small" class:right={phase === 'right'} class:missed={phase === 'missed'}>{shown || '\u00a0'}</p>{/if}
         <p class="note">{phase === 'missed' && said ? `You tapped ${said}` : parts.note || '\u00a0'}</p>
         {#if phase === 'missed' && spoken(now) && tutor.course?.kind === 'language'}
@@ -196,7 +196,7 @@
   .ask { font-size: 2.2rem; font-weight: 600; }
   .said { font-size: 2rem; line-height: 1.4; min-width: 3ch; text-align: center; border-bottom: 2px solid var(--accent); }
   .sentence { font-size: 1.6rem; line-height: 1.5; text-align: center; text-wrap: balance; }
-  .slot { display: inline-block; min-width: 1.6ch; border-bottom: 2px solid var(--accent); }
+  .slot { display: inline-block; border-bottom: 2px solid var(--accent); }
   .fix { color: var(--accent); }
   .small { font-size: 1.6rem; }
   .hear { margin-top: 6px; padding: 8px 16px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 0.95rem; }

@@ -160,7 +160,7 @@ const SUMS = {
   memories: 'timed arithmetic',
 }
 const FORMS = {
-  why: 'Here a fact is a form or a word: which ending goes with *tu*, which article a noun takes. Someone who has to stop and go through the endings in the middle of a sentence loses hold of what they wanted to say.',
+  why: 'Here a fact is a form or a word: the *tu* form of *querer*, which article a noun takes. Someone who has to stop and go through the forms in the middle of a sentence loses hold of what they wanted to say.',
   only: " So a drill holds what they've already met and used, never a form you haven't taught, and building sentences of their own is still how they learn to use it. When they miss the same form in different sentences, or mix up the same two, it's the form that needs you, and not each sentence.",
   memories: 'timed tests',
 }

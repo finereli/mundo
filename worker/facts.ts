@@ -40,7 +40,7 @@ function factOf(s: unknown): string {
 }
 
 // A question to tap keeps its answer, since the app can't work it out later:
-// "Quer__ café? (asking a friend) = es".
+// "___ café? (querer, asking a friend) = queres".
 //
 // The answers in a message from a drill. Only the first try counts: when
 // one comes back at the end, they've just been shown the answer.

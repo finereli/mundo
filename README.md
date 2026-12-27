@@ -446,16 +446,20 @@ those ten.
   24 − 9 (December 2026). Answers are whole numbers, zero or more, since
   the keys are digits and the last one sends the answer.
   Any other question comes with its answer, and they tap it among a few:
-  `{{drill: Quer__ café? (asking a friend) = es | A Ana com__ fruta. = e}}`.
+  `{{drill: ___ café? (querer, asking a friend) = queres / quero / quer}}`.
   It began with a learner of Portuguese who understood how the verbs work
-  and still had to go through the endings to find one (December 2026).
+  and still had to go through the forms to find one (December 2026).
   Eli wanted a general tool, a question and the choices, and the tutor to
-  decide what to use it for: verb endings now, genders or words later.
-  Every question offers the answers of the whole drill, on keys that don't
-  move, or the tutor writes the wrong ones after the right one (`= pão /
-  queijo / leite`). We sort the choices, so the right one isn't always
+  decide what to use it for: verb forms now, genders or words later.
+  The tutor writes the wrong answers after the right one, other forms of the
+  same verb. Without them every question offers the answers of the whole
+  drill, on keys that don't move, which suits one verb's forms or a few
+  words; with several verbs it would give the answer away. The gap is
+  usually a whole word: the first version had them tap endings
+  (`com__ = e`), and its examples led the tutor to ask nothing else, but
+  Eli wanted to see the word. We sort the choices, so the right one isn't always
   first. The app marks a tap by the answer the tutor wrote, so a mistake
-  there is marked as right: sums are the only answers we can work out. An
+  there marks a right answer wrong: sums are the only answers we can work out. An
   answer they type would be a truer test of recall, but learners type a lot
   in the lessons already, and a tap leaves the time to measure the learner
   and not their typing. Typed answers can come later if they're missed.
@@ -470,7 +474,7 @@ those ten.
   into drills. 14 × 17 and 17 × 14 are one fact, and 24 ÷ 8 is a different
   one from 3 × 8, since a learner can know one and not the other. A question
   they tapped is kept whole, with its answer, and the tutor sees for itself
-  that the same ending keeps slipping in different sentences. There's no end
+  that the same form keeps slipping in different sentences. There's no end
   of sentences, so it reads the latest hundred. The prompt's KNOWING FACTS BY HEART
   is written as intent, with reasons: it asks the tutor to explain drills
   the first time, and when a learner pushes back, to say lightly why
