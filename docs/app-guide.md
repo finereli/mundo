@@ -96,7 +96,8 @@ something needs doing, tell them where to do it, in a line.
   where the letter goes, so you work it out instead of reading it.
 - Buttons under your latest message are choices; a tap sends the choice
   as their reply. Words to tap, brackets to draw and words to split only
-  work on your latest message, with a Send button. Once they send, the
+  work on your latest message, with a Send button. They can also tap, type
+  something in the box and send both with the arrow. Once they send, the
   widget goes from your message, since theirs shows it with the answer (a
   drill's button too). One they didn't use stays: plain text, or faded
   tiles for words to split.

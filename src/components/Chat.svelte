@@ -186,11 +186,14 @@
     }
   })
 
+  // Taps and filled blanks in the latest reply's widgets, by place in it.
+  const taps = $state<Record<number, string>>({})
+  const tapped = $derived(Object.values(taps).filter(Boolean).join('\n'))
   async function send(given?: string) {
     const written = given ?? (typing ? typed.final(typing) : draft).trim()
     // Spots tapped on a graph go first, as the graph's marker (lib/picked.svelte.ts).
     const spots = given === undefined ? picked.text() : ''
-    const text = [spots, written].filter(Boolean).join('\n')
+    const text = [given === undefined ? tapped : '', spots, written].filter(Boolean).join('\n')
     if (!text || sending || tutor.busy) return
     sending = true
     error = null
@@ -308,9 +311,9 @@
     {#if p.kind === 'text'}{@html p.html}
     {:else if p.kind === 'passage'}<Passage {p} />
     {:else if p.kind === 'problem'}<div class="problem">{@html p.html}</div>
-    {:else if p.kind === 'tool'}<Sentence task={p.task} gone={used.has(k)} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'tool'}<Sentence task={p.task} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'show'}<Sentence show={p.text} />
-    {:else if p.kind === 'blanks'}<Blanks body={p.body} gone={used.has(k)} live={choose} typing={inBlank} onslash={lang?.translit?.off ? undefined : slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'blanks'}<Blanks body={p.body} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} typing={inBlank} onslash={lang?.translit?.off ? undefined : slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'drill'}<Drill body={p.body} gone={used.has(k)} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'plot' && p.widget === 'numberline'}<NumberLine body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if p.kind === 'plot'}<Graph body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
@@ -453,7 +456,7 @@
             <span class="tip" role="tooltip">Math expression <kbd>/</kbd></span>
           </span>
         {/if}
-        <button class="send" onclick={() => send()} disabled={(!draft.trim() && !picked.cur) || tutor.busy} aria-label="Send">
+        <button class="send" onclick={() => send()} disabled={(!draft.trim() && !picked.cur && !tapped) || tutor.busy} aria-label="Send">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </button>
       </div>

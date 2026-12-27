@@ -7,7 +7,7 @@
   import { type Group, type Shown, type Task, encodeBracket, encodeLetters, encodePick, shown, splitAt, words } from '../lib/sentence'
   import { dirOf, letters } from '../lib/hebrew'
 
-  let { task, show, live = false, gone = false, onsend }: { task?: Task; show?: string; live?: boolean; gone?: boolean; onsend?: (text: string) => void } = $props()
+  let { task, show, live = false, gone = false, onsend, onanswer }: { task?: Task; show?: string; live?: boolean; gone?: boolean; onsend?: (text: string) => void; onanswer?: (text: string) => void } = $props()
 
   const ws = $derived(task ? words(task.text) : [])
 
@@ -100,8 +100,8 @@
   const ready = $derived(
     task?.tool === 'bracket' ? groups.length > 0 && !naming : task?.tool === 'letters' ? Object.values(tapped).some(Boolean) : stressing ? Object.values(stress).some((p) => p != null) : true
   )
-  function send() {
-    if (!task || !onsend) return
+  function answer(): string {
+    if (!task) return ''
     const body =
       task.tool === 'pick'
         ? encodePick(ws, picked)
@@ -110,8 +110,16 @@
           : task.tool === 'letters'
             ? letterWords.map((w, i) => encodeLetters(w, lettersOn(i))).join(' ')
             : stressWords.map((ps, i) => ps.map((p, j) => (stress[i] === j ? `^${p}` : p)).join('|')).join(' ')
-    onsend(`{{show: ${body}}}`)
+    return `{{show: ${body}}}`
   }
+  const send = () => onsend?.(answer())
+  // What they've tapped so far goes with a message sent from the box too: the
+  // tutor asks for both at once ("Tap the adverbs, then tell me why").
+  const touched = $derived(picked.size > 0 || (groups.length > 0 && !naming) || Object.values(tapped).some(Boolean) || Object.values(stress).some((p) => p != null) || cuts.some((c) => c.length))
+  $effect(() => {
+    onanswer?.(live && touched ? answer() : '')
+    return () => onanswer?.('')
+  })
 
   const hint = $derived(
     !task

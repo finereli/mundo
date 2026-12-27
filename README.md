@@ -250,7 +250,9 @@ those ten.
   message, since the learner's bubble draws it again with the answer in it:
   a learner called what stayed behind the husk of the widget (December
   2026). One they didn't use stays, because they often typed about it
-  instead (`answers` in `src/lib/markdown.ts`). Graphs and number lines
+  instead (`answers` in `src/lib/markdown.ts`). Taps go with a message
+  sent from the box too: the tutor often asks for both ("Tap the adverbs,
+  then tell me..."), and the box's arrow used to drop the taps. Graphs and number lines
   always stay, since they're there to read and tap later. A new widget is an entry there, a component, and its name in the
   courses that use it: this is how Mundo fits new kinds of content (a
   number line for math, a keyboard for music). The app's own messages

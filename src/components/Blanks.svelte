@@ -8,7 +8,7 @@
   // boxes take typing; one they didn't use shows its sentences with empty gaps.
   // No autocorrect: in a spelling lesson it would answer for them. For
   // Macedonian, `typing` turns Latin letters into Cyrillic, as in the box.
-  let { body, live = false, gone = false, answer = false, onsend, onslash, typing = null }: { body: string; live?: boolean; gone?: boolean; answer?: boolean; onsend?: (text: string) => void; onslash?: (e: KeyboardEvent) => boolean; typing?: Conv | null } = $props()
+  let { body, live = false, gone = false, answer = false, onsend, onanswer, onslash, typing = null }: { body: string; live?: boolean; gone?: boolean; answer?: boolean; onsend?: (text: string) => void; onanswer?: (text: string) => void; onslash?: (e: KeyboardEvent) => boolean; typing?: Conv | null } = $props()
 
   type Bit = { text: string } | { gap: number } | { said: string }
   const lines = $derived(
@@ -38,11 +38,18 @@
 
   // The text next to a blank: a letter there means the word goes on.
   const side = (b?: Bit) => (b && 'text' in b ? b.text : '')
-  function submit() {
-    if (!ready || !onsend) return
-    const filled = bits.map((l) => l.map((b, k) => ('gap' in b ? `*${(typing ? typed[b.gap].final(typing, side(l[k - 1]), side(l[k + 1])) : words[b.gap]).trim()}*` : 'said' in b ? `*${b.said}*` : b.text)).join(''))
-    onsend(`{{blanks: ${filled.join(' | ')}}}`)
+  const said = (gap: number, before?: Bit, after?: Bit) => (words[gap]?.trim() ? `*${(typing ? typed[gap].final(typing, side(before), side(after)) : words[gap]).trim()}*` : '___')
+  function filled(): string {
+    return `{{blanks: ${bits.map((l) => l.map((b, k) => ('gap' in b ? said(b.gap, l[k - 1], l[k + 1]) : 'said' in b ? `*${b.said}*` : b.text)).join('')).join(' | ')}}}`
   }
+  function submit() {
+    if (ready) onsend?.(filled())
+  }
+  // What they've filled in goes with a message sent from the box too.
+  $effect(() => {
+    onanswer?.(live && words.some((w) => w?.trim()) ? filled() : '')
+    return () => onanswer?.('')
+  })
   function key(e: KeyboardEvent, i: number) {
     if (onslash?.(e)) return
     if (e.key !== 'Enter') return
