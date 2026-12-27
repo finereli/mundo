@@ -12,7 +12,7 @@
   // typing numbers had to go back to them each time.
   // On a computer it's all done from the keyboard: a number or / starts math.
   // On a phone nothing they type starts math, only ∑, which takes in the
-  // formula they've just typed (MathDoc.absorb) and opens our own keypad in the keyboard's place (Keypad.svelte).
+  // formula they've just typed (MathDoc.absorb), or a tap on a formula. Both open our own keypad in the keyboard's place (Keypad.svelte).
   // The focus then goes to a third hidden field whose inputmode is none, so
   // the phone puts its keyboard away but the box still has the focus (and a
   // real keyboard still types). The keypad waits for the phone's keyboard to
@@ -330,7 +330,15 @@
     // their words is for the phone's keyboard, once the finger lifts.
     if (typingPad && !d.inMath) {
       if (a ? a.classList.contains('mrun') : d.before?.t === 'math') d.intoMath()
-      else wordsTap = true
+      else lift = toKeyboard
+    }
+    // On a phone a tap on a formula opens the keypad: they're about to change it.
+    if (touch && !typingPad) {
+      if (a?.classList.contains('mrun')) d.intoMath()
+      if (d.inMath) {
+        lift = toPad
+        return show()
+      }
     }
     if (e.pointerType === 'mouse') {
       const again = !e.shiftKey && e.timeStamp - press.at < 500 && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 5
@@ -365,11 +373,11 @@
     focus()
     show()
   }
-  let wordsTap = false
+  let lift: (() => void) | null = null // what a tap does once the finger lifts
   function onpointerup(e: PointerEvent) {
     dragging = false
-    if (wordsTap && e.type === 'pointerup') toKeyboard()
-    wordsTap = false
+    if (e.type === 'pointerup') lift?.()
+    lift = null
   }
   function focus() {
     if (touch && field(document.activeElement)) return

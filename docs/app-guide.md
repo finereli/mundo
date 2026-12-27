@@ -75,7 +75,8 @@ something needs doing, tell them where to do it, in a line.
   and carries on after it, so x² is two taps. After a power, a root or the
   top of a fraction, → moves on. For any other letter, abc brings back the
   phone's keyboard and stays in math. ∑ again goes back to words. A tap on
-  their words brings the phone's keyboard too, and a tap on the chat puts
+  their words brings the phone's keyboard too, a tap on a formula in the box
+  opens the keypad to change it, and a tap on the chat puts
   the keypad away. Return on the phone's keyboard makes a new line.
 - In Math, tapping or clicking in the box moves the cursor there, inside a
   fraction too. Backspace at the start of a fraction or power takes it away

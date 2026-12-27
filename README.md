@@ -432,7 +432,8 @@ those ten.
   keypad, and Eli ran into being in math with no way to write it. ∑ takes in
   what they typed instead: when the last word looks like a formula (7, x, x+,
   3/4), it becomes one (`absorb`). A word like *so* or *2nd* stays, and the
-  capital a phone puts on the first letter of a sentence goes, so X is x. The keypad needs the phone's keyboard
+  capital a phone puts on the first letter of a sentence goes, so X is x. A tap on a
+  formula in the box opens the keypad too, since they're about to change it. The keypad needs the phone's keyboard
   gone while the box keeps the focus, so a third hidden field, with
   `inputmode="none"`, takes it. A phone resizes the page when its keyboard
   comes or goes, and `lib/keyboard.svelte.ts` waits for that to swap the two in
@@ -845,7 +846,7 @@ those ten.
 - Math: a photo of working on paper, read by the tutor; the fraction bar as
   a widget, if fractions need a picture to tap; jumps on the number line
   (3 + 4 as two hops) and lines a learner draws on the graph; the tutor
-  choosing which keys the math row shows for a problem.
+  choosing which keys the keypad shows for a problem.
 - The tutor acting in the app, not only describing it: starting the next
   session, changing a setting, adding a course, as tools like
   `app_guide`, each confirmed by the learner.
