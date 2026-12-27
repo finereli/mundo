@@ -532,6 +532,46 @@ export class MathDoc {
     } else this.cur = { list: this.doc, i: o.j + 1 }
   }
 
+  // For the keypad (components/Keypad.svelte), whose keys are always math:
+  // into the run beside the caret, or a new one.
+  intoMath() {
+    this.collapse(1)
+    this.spaced = false
+    if (this.inMath) return
+    const [b, a] = [this.before, this.after]
+    if (b?.t === 'math') this.enter(b.body, true)
+    else if (a?.t === 'math') this.enter(a.body)
+    else this.toggle()
+  }
+  // Out of a run they opened and left empty.
+  tidy() {
+    if (this.inMath && !this.cur.list.length && !this.inBox) this.toggle()
+  }
+  // A letter from the keypad is that letter: l and then n isn't ln.
+  letter(c: string) {
+    this.remove()
+    this.put(ch(c))
+  }
+  // Squares what's before the caret and stays after it.
+  square() {
+    this.collapse(1)
+    if (this.before?.t !== 'sup') this.put({ t: 'sup', body: [ch('2')] })
+  }
+  // A power, or back into the one just written: x with two powers in a row
+  // means nothing.
+  power() {
+    this.collapse(1)
+    const b = this.before
+    if (b?.t === 'sup') this.enter(b.body, true)
+    else this.box('sup')
+  }
+  // The keypad's →: on to the next place, or out of a power, a root or a
+  // fraction, but never out of the math.
+  step() {
+    const top = this.owner(this.cur.list)?.node.t === 'math'
+    if (this.inMath && !(top && this.cur.i === this.cur.list.length)) this.right()
+  }
+
   // The text as a plain field holds it, one character per atom of the
   // message, with each run of math as one \ufffc. While they type text,
   // the box mirrors it into a real field so the phone's autocorrect and

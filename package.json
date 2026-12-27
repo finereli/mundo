@@ -8,6 +8,8 @@
     "build": "npm run check && vite build",
     "check": "svelte-check --tsconfig ./tsconfig.json && tsc -p worker",
     "deploy": "npm run build && wrangler deploy",
+    "deploy:beta": "npm run build && wrangler deploy --env beta",
+    "db:migrate:beta": "wrangler d1 migrations apply mundo-beta-db --remote --env beta",
     "db:migrate": "wrangler d1 migrations apply mundo-db --remote",
     "db:migrate:local": "wrangler d1 migrations apply mundo-db --local"
   },

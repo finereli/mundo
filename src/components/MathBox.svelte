@@ -12,14 +12,22 @@
   // typing numbers had to go back to them each time. While math is on,
   // a row of keys sits above the box for what a phone's letter keyboard
   // hides.
+  // On a phone ∑ opens our own keypad in the keyboard's place (Keypad.svelte).
+  // The focus then goes to a third hidden field whose inputmode is none, so
+  // the phone puts its keyboard away but the box still has the focus (and a
+  // real keyboard still types). The keypad waits for the phone's keyboard to
+  // be gone before it shows, and stays until that keyboard is back, so one
+  // takes the other's place in a single frame (lib/keyboard.svelte.ts).
   import { MathDoc } from '../lib/mathedit'
+  import { keyboard } from '../lib/keyboard.svelte'
 
   let {
     value = $bindable(''),
     on = $bindable(false),
+    pad = $bindable(false),
     placeholder = '',
     onenter,
-  }: { value?: string; on?: boolean; placeholder?: string; onenter?: () => void } = $props()
+  }: { value?: string; on?: boolean; pad?: boolean; placeholder?: string; onenter?: () => void } = $props()
 
   let d = MathDoc.parse(value)
   let written = value
@@ -28,7 +36,12 @@
   let focused = $state(false)
   let tf = $state<HTMLTextAreaElement>()
   let mf = $state<HTMLInputElement>()
+  let pf = $state<HTMLInputElement>()
   let box = $state<HTMLElement>()
+  // They're typing on the keypad. While the two keyboards change places,
+  // this is ahead of pad, which says whether the keypad is on the screen.
+  let typingPad = false
+  const field = (e: Element | null) => !!e && (e === tf || e === mf || e === pf)
 
   const CARET = '<span class="caret"></span>'
   const SENT = '\u200b\u200b'
@@ -39,8 +52,8 @@
 
   function show(letter = false) {
     html = d.empty ? (focused ? CARET : '') + `<span class="hint">${placeholder}</span>` : d.draw(CARET)
-    on = d.inMath
-    keys = on || d.resting
+    on = d.inMath || typingPad
+    if (typingPad === pad) keys = !pad && (d.inMath || d.resting)
     written = d.toString()
     value = written
     sync(letter)
@@ -50,7 +63,7 @@
       if (!c || !box) return
       const r = c.getBoundingClientRect()
       const b = box.getBoundingClientRect()
-      for (const f of [tf, mf]) {
+      for (const f of [tf, mf, pf]) {
         if (!f) continue
         f.style.left = `${r.left - b.left + box.scrollLeft}px`
         f.style.top = `${r.top - b.top + box.scrollTop}px`
@@ -65,7 +78,7 @@
   // mode until they type a letter, when the keyboard is on its letters
   // anyway. Until then, either field can hold the filler onMath reads.
   function sync(letter = false) {
-    if (!tf || !mf) return
+    if (!tf || !mf || typingPad) return
     const at = document.activeElement
     const had = at === tf || at === mf
     const want = d.inMath ? mf : tf
@@ -103,7 +116,7 @@
   }
   // Leaving a field finishes the word being composed in it.
   function go(f: HTMLInputElement | HTMLTextAreaElement) {
-    if (f === mf) f.value = lastM = SENT
+    if (f !== tf) f.value = lastM = SENT
     moving = true
     f.focus()
     moving = composing = false
@@ -207,7 +220,7 @@
     }
     const dir = e.key === 'ArrowLeft' || e.key === 'Home' ? -1 : e.key === 'ArrowRight' || e.key === 'End' ? 1 : 0
     const mod = e.ctrlKey || e.metaKey
-    const ours = d.inMath || e.target === mf // the text field moves by itself, in text
+    const ours = d.inMath || e.target !== tf // the text field moves by itself, in text
     if (dir) {
       const arrow = e.key.startsWith('Arrow')
       if (!ours) {
@@ -294,7 +307,7 @@
   }
   function onpointerdown(e: PointerEvent) {
     d.slashed = null
-    if (e.target === tf || e.target === mf || e.button) return
+    if (field(e.target as Element) || e.button) return
     e.preventDefault()
     const from = e.shiftKey ? (d.anchor ?? { ...d.cur }) : null
     // A finger often lands beside a small number, not on it: anywhere on a
@@ -307,6 +320,12 @@
     if (a) placeBy(a, e.clientX)
     else d.end()
     d.anchor = from
+    // The keypad stays for a tap on math, or past the end of it. A tap on
+    // their words is for the phone's keyboard, once the finger lifts.
+    if (typingPad && !d.inMath) {
+      if (a ? a.classList.contains('mrun') : d.before?.t === 'math') d.intoMath()
+      else wordsTap = true
+    }
     if (e.pointerType === 'mouse') {
       const again = !e.shiftKey && e.timeStamp - press.at < 500 && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 5
       press = { n: again ? press.n + 1 : 1, at: e.timeStamp, x: e.clientX, y: e.clientY }
@@ -340,10 +359,15 @@
     focus()
     show()
   }
-  const onpointerup = () => (dragging = false)
+  let wordsTap = false
+  function onpointerup(e: PointerEvent) {
+    dragging = false
+    if (wordsTap && e.type === 'pointerup') toKeyboard()
+    wordsTap = false
+  }
   const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
   function focus() {
-    if (touch && (document.activeElement === tf || document.activeElement === mf)) return
+    if (touch && field(document.activeElement)) return
     const f = d.inMath ? mf : tf
     if (f && document.activeElement !== f) go(f)
   }
@@ -355,8 +379,83 @@
     focus()
     show()
   }
+  // On a phone it opens the keypad, and from the keypad it goes back to
+  // their words and the phone's keyboard.
   export function toggle() {
-    act(() => d.toggle())
+    if (!touch) return act(() => d.toggle())
+    if (!typingPad) return toPad()
+    if (d.inMath) d.toggle()
+    toKeyboard()
+  }
+
+  // The keypad and the phone's keyboard change places.
+  let back: { destroy(): void } | null = null
+  function swap() {
+    if (pad === typingPad) return
+    pad = typingPad
+    keys = !pad && (d.inMath || d.resting)
+  }
+  function toPad() {
+    if (!pf) return
+    typingPad = true
+    d.intoMath()
+    const up = keyboard.up
+    go(pf)
+    show()
+    if (up) keyboard.until(false, swap)
+    else swap()
+    // Android's Back puts the keypad away, as it does the keyboard, where
+    // the browser lets us know about it.
+    const Watcher = (window as unknown as { CloseWatcher?: new () => EventTarget & { destroy(): void } }).CloseWatcher
+    if (!Watcher || back) return
+    const w = new Watcher()
+    w.addEventListener('close', () => {
+      back = null
+      if (typingPad) pf?.blur()
+    })
+    back = w
+  }
+  function toKeyboard() {
+    if (!tf || !mf) return
+    typingPad = false
+    go(d.inMath ? mf : tf)
+    show()
+    keyboard.until(true, swap)
+    back?.destroy()
+    back = null
+  }
+  // The focus left the box, so the keypad goes, as a keyboard would.
+  function putAway() {
+    typingPad = false
+    d.tidy()
+    swap()
+    back?.destroy()
+    back = null
+  }
+  $effect(() => () => {
+    back?.destroy()
+    pad = false
+  })
+
+  // A key on the keypad (Keypad.svelte).
+  export function pressKey(key: string) {
+    if (!typingPad) return // the phone's keyboard is on its way
+    d.slashed = null
+    d.spaced = false
+    if (key === 'back') d.back()
+    else if (key === 'next') d.step()
+    else {
+      d.intoMath()
+      if (key === 'abc') return toKeyboard()
+      if (key === 'frac') d.fraction()
+      else if (key === 'square') d.square()
+      else if (key === 'power') d.power()
+      else if (key === 'sqrt') d.box('sqrt')
+      else if (key === 'pi') d.symbol('pi')
+      else if (key.startsWith('letter ')) d.letter(key.slice(7))
+      else d.type(key)
+    }
+    show()
   }
   const keep = (e: Event) => e.preventDefault()
   // The simple ones first: on a phone the row shows seven, and the rest are a
@@ -374,10 +473,13 @@
     ['√', 'Square root', () => d.box('sqrt')],
   ]
   const onfocus = () => ((focused = true), show())
-  // Moving between the two fields blurs one and focuses the other: only a
-  // blur that leaves both is a blur.
+  // Moving between the fields blurs one and focuses the other: only a
+  // blur that leaves them all is a blur.
   const onblur = () => setTimeout(() => {
-    if (document.activeElement !== tf && document.activeElement !== mf) ((focused = false), show())
+    if (field(document.activeElement)) return
+    focused = false
+    if (typingPad) putAway()
+    show()
   })
 </script>
 
@@ -426,6 +528,23 @@
     spellcheck="false"
     aria-hidden="true"
   />
+  <input
+    bind:this={pf}
+    value={SENT}
+    inputmode="none"
+    {oninput}
+    {onkeydown}
+    {oncopy}
+    oncut={oncopy}
+    {onpaste}
+    {onfocus}
+    {onblur}
+    autocomplete="off"
+    autocapitalize="off"
+    autocorrect="off"
+    spellcheck="false"
+    aria-hidden="true"
+  />
   <span class="view">{@html html}</span>
 </div>
 </div>
@@ -446,6 +565,9 @@
     touch-action: manipulation;
   }
   .keys button:active { background: var(--accent-soft); }
+  @media (max-height: 430px) and (orientation: landscape) and (pointer: coarse) {
+    .keys button { height: 30px; }
+  }
   .mbox {
     position: relative;
     flex: 1;

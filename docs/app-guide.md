@@ -65,14 +65,23 @@ something needs doing, tell them where to do it, in a line.
   fraction, ^ starts a power, and a space steps out of either. After an
   operator, like the + in x +, it takes two spaces to go back to text.
   sqrt, pi, sin, cos, tan, log and some Greek letter names become their
-  symbols, and <= becomes ≤. While math is on, a row of keys above the
-  box has brackets, × ÷ − = and π, then a fraction, a power and a square
+  symbols, and <= becomes ≤. While they type math on a keyboard, a row of
+  keys above the box has brackets, × ÷ − = and π, then a fraction, a power and a square
   root (on a phone, swipe the row to reach those). Tapping in the box moves the cursor there, inside a fraction
   too. Backspace at the start of a fraction or power takes it away and
   keeps what was in it. Autocorrect works while they type text, and is
   off while they type math. On a
   computer, Enter sends and Shift+Enter makes a new line; on a phone,
   return makes a new line, and in math it steps out of math first.
+- In Math on a phone, ∑ opens a keypad in the place of the phone's
+  keyboard, with digits, brackets, + − × ÷ =, a fraction (a/b), a square, any
+  power, a root, π and three letters: x, y and a, or the ones in your
+  problem. The square key adds the 2 and carries on after it, so x² is two
+  taps. After a power, a root or the top of a fraction, → moves on. For any
+  other letter, abc brings back the phone's keyboard and stays in math. ∑
+  again goes back to words. A tap on their words brings the phone's
+  keyboard too, and a tap on the chat puts the keypad away. Only ∑ opens
+  it: a number typed in a sentence stays on the phone's keyboard.
 
 ## In the conversation
 

@@ -421,6 +421,22 @@ those ten.
   comes back into the box from its LaTeX. A MathLive panel over the
   keyboard was tried first, and Eli found it clunky: he wanted the math in
   the box itself, and one line, not several.
+- The math keypad (`Keypad.svelte`, December 2026): a phone puts letters,
+  digits and symbols on different screens, and Eli found writing
+  (x − a)(x + a) = x² + ax − ax − a² there terrible. The row of keys over the
+  box had no x, no + and no digits. So on a phone ∑ now opens a keypad in the
+  place of the keyboard, laid out like Desmos's, and that formula takes one
+  tap a character. 1 2 3 are on top, as on a phone and in the drill. The
+  square key steps back out, since most powers are squares. The letters are
+  x, y and a, and one the tutor's problem uses takes the key of one it doesn't
+  (`lib/letters.ts`). Only ∑ opens it: a digit in a sentence starts math too,
+  and changing keyboards in the middle of "I have 10 more" would be worse
+  than having no keypad. Nothing changed on a computer. The keypad needs the phone's keyboard
+  gone while the box keeps the focus, so a third hidden field, with
+  `inputmode="none"`, takes it. A phone resizes the page when its keyboard
+  comes or goes, and `lib/keyboard.svelte.ts` waits for that to swap the two in
+  the same frame. The keypad is as tall as their keyboard was, so the chat
+  hardly moves. Back on Android puts it away, through `CloseWatcher`.
 - A problem in a card: `{{problem}}` and `{{/problem}}`, each on a line
   of its own, put the whole problem between them (the situation and the
   question) in a bordered card, so it stands out from the explanation and
@@ -881,6 +897,13 @@ those ten.
 ## Commands
 
 - `npm run deploy` - check, build and deploy (needs `CLOUDFLARE_API_TOKEN`)
+- `npm run deploy:beta` - the same for mundo-beta.finereli.com, a copy to try
+  things on a phone before they go live (`env.beta` in `wrangler.jsonc`). It
+  has its own database, `mundo-beta-db`, so nothing done there reaches a real
+  lesson, and no cron, so nobody gets a reminder from it. The only secret it
+  has is `ALLOWED_EMAILS`, so the voices and notifications don't work there. A
+  trigger in its database opens Math for whoever signs in
+  (`scripts/beta.sql`). `npm run db:migrate:beta` runs the migrations on it.
 - `npm run db:migrate` - D1 migrations on mundo-db (remote)
 - Local: `npm run build`, `node test/fake-login.mjs`, `.dev.vars` with
   `LOGIN_ISSUER=http://localhost:8790` and `ALLOWED_EMAILS=eli@test.dev`,

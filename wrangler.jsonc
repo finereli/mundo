@@ -24,5 +24,17 @@
   // (worker/record.ts, worker/notify.ts). ALERT_TO is a secret.
   "send_email": [{ "name": "ALERT_EMAIL" }],
   "vars": { "ALERT_FROM": "mundo@finereli.com", "AZURE_SPEECH_REGION": "eastus" },
-  "routes": [{ "pattern": "mundo.finereli.com", "custom_domain": true }]
+  "routes": [{ "pattern": "mundo.finereli.com", "custom_domain": true }],
+  // The beta (npm run deploy:beta): the same app at its own address, with its
+  // own database and no cron, so it can't touch a real lesson or send a
+  // second reminder. ALLOWED_EMAILS is its only secret.
+  "env": {
+    "beta": {
+      "name": "mundo-beta",
+      "d1_databases": [{ "binding": "DB", "database_name": "mundo-beta-db", "database_id": "c7780336-e9ae-4327-a67d-ff16eb92f29b", "migrations_dir": "migrations" }],
+      "triggers": { "crons": [] },
+      "vars": { "ORIGIN": "https://mundo-beta.finereli.com", "AZURE_SPEECH_REGION": "eastus" },
+      "routes": [{ "pattern": "mundo-beta.finereli.com", "custom_domain": true }]
+    }
+  }
 }
