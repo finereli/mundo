@@ -11,7 +11,7 @@
   import { type Question, type Try, inGap, lines, questions, results, sentence, spoken } from '../lib/drill'
   import { tutor } from '../lib/tutor.svelte'
 
-  let { body, live = false, answer = false, onsend }: { body: string; live?: boolean; answer?: boolean; onsend?: (text: string) => void } = $props()
+  let { body, live = false, gone = false, answer = false, onsend }: { body: string; live?: boolean; gone?: boolean; answer?: boolean; onsend?: (text: string) => void } = $props()
 
   const asked = $derived(answer ? [] : questions(body))
   const done = $derived(answer ? lines(body) : [])
@@ -131,6 +131,7 @@
       <span class="time">{l.time}</span>
     {/each}
   </div>
+{:else if gone}<!-- Answered: the results are in their bubble. -->
 {:else if asked.length}
   <button class="start" disabled={!live} onclick={start}>Quick drill · {asked.length} {asked.length === 1 ? 'question' : 'questions'}</button>
 {:else}

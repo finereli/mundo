@@ -2,11 +2,12 @@
   // A sentence to tap (src/lib/sentence.ts): pick words, bracket groups of
   // words and label them, split words into parts, or mark the stressed part
   // of words already split. Only the latest reply's
-  // tool is live; an older one, or a {{show: ...}}, is drawn as it is.
+  // tool is live; an older one they didn't use, or a {{show: ...}}, is drawn
+  // as it is, and an answered one is `gone` (answers in lib/markdown.ts).
   import { type Group, type Shown, type Task, encodeBracket, encodeLetters, encodePick, shown, splitAt, words } from '../lib/sentence'
   import { dirOf, letters } from '../lib/hebrew'
 
-  let { task, show, live = false, onsend }: { task?: Task; show?: string; live?: boolean; onsend?: (text: string) => void } = $props()
+  let { task, show, live = false, gone = false, onsend }: { task?: Task; show?: string; live?: boolean; gone?: boolean; onsend?: (text: string) => void } = $props()
 
   const ws = $derived(task ? words(task.text) : [])
 
@@ -145,12 +146,12 @@
   {/each}
 {/snippet}
 
-<div class="sentence" class:live>
+<div class="sentence" class:live class:gone>
   {#if show}
     <div class="line" {dir}>{@render readOnly(shownItems)}</div>
   {:else if task && !live}
     {#if task.tool === 'split' || task.tool === 'stress' || task.tool === 'letters'}
-      <!-- Once answered, the tiles stay as they were, still. -->
+      <!-- They typed something instead: the tiles stay as they were, still. -->
       <div class="split past" {dir}>
         {#each task.text.split(task.tool === 'split' ? /[\s,]+/ : /\s+/).filter(Boolean) as w, wi (wi)}
           <span class="sw" class:tight={letters(w).length >= 10}>

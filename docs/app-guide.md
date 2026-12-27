@@ -96,8 +96,10 @@ something needs doing, tell them where to do it, in a line.
   where the letter goes, so you work it out instead of reading it.
 - Buttons under your latest message are choices; a tap sends the choice
   as their reply. Words to tap, brackets to draw and words to split only
-  work on your latest message, with a Send button; older ones show as
-  plain text, and words to split stay as faded tiles.
+  work on your latest message, with a Send button. Once they send, the
+  widget goes from your message, since theirs shows it with the answer (a
+  drill's button too). One they didn't use stays: plain text, or faded
+  tiles for words to split.
 - In English spelling and Hebrew, the tutor can ask them to tap letters
   inside a word, like a vowel they barely say or the letters of a root: tap a letter to choose it, again to undo, then Send.
 - The tutor can write sentences with boxes in them. Type the missing word (in Math, usually a number) in each box (Enter moves to the

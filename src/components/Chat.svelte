@@ -7,7 +7,7 @@
   import { tick } from 'svelte'
   import { account, login } from '../lib/account.svelte'
   import { tutor } from '../lib/tutor.svelte'
-  import { closes, esc, loadMath, mine, parts, withMath } from '../lib/markdown'
+  import { answers, closes, esc, loadMath, mine, parts, withMath } from '../lib/markdown'
   import Passage from './Passage.svelte'
   import Sentence from './Sentence.svelte'
   import NumberLine from './NumberLine.svelte'
@@ -301,15 +301,17 @@
   {/each}
 {/snippet}
 
-{#snippet reply(content: string, streaming: boolean, choose: boolean, seq?: number)}
-  {#each parts(content, streaming) as p, k (k)}
+{#snippet reply(content: string, streaming: boolean, choose: boolean, seq?: number, said?: string)}
+  {@const ps = parts(content, streaming)}
+  {@const used = answers(ps, said)}
+  {#each ps as p, k (k)}
     {#if p.kind === 'text'}{@html p.html}
     {:else if p.kind === 'passage'}<Passage {p} />
     {:else if p.kind === 'problem'}<div class="problem">{@html p.html}</div>
-    {:else if p.kind === 'tool'}<Sentence task={p.task} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'tool'}<Sentence task={p.task} gone={used.has(k)} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'show'}<Sentence show={p.text} />
-    {:else if p.kind === 'blanks'}<Blanks body={p.body} live={choose} typing={inBlank} onslash={lang?.translit?.off ? undefined : slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
-    {:else if p.kind === 'drill'}<Drill body={p.body} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'blanks'}<Blanks body={p.body} gone={used.has(k)} live={choose} typing={inBlank} onslash={lang?.translit?.off ? undefined : slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'drill'}<Drill body={p.body} gone={used.has(k)} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'plot' && p.widget === 'numberline'}<NumberLine body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if p.kind === 'plot'}<Graph body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if choose && p.kind === 'choices'}
@@ -362,7 +364,7 @@
       {#if m.role === 'user'}
         <div class="msg user">{@render theirs(m.content)}</div>
       {:else}
-        <div class="msg assistant">{@render reply(m.content, false, live(i), m.seq)}</div>
+        <div class="msg assistant">{@render reply(m.content, false, live(i), m.seq, i === msgs.length - 1 ? pending?.mine : msgs[i + 1].role === 'user' ? msgs[i + 1].content : undefined)}</div>
         {#if ended(i)}<div class="session end"><span>End of session · {sessionLabel(m.created_at)}</span></div>{/if}
       {/if}
     {/each}
@@ -538,6 +540,11 @@
   }
   .msg :global(p) { margin: 0 0 0.6em; }
   .msg :global(p:last-child) { margin-bottom: 0; }
+  /* A widget they've answered: it's in their bubble now. Hidden, not taken out,
+     so their taps are still there if the message doesn't go through. */
+  .msg :global(.gone) { display: none; }
+  .msg :global(:has(+ .gone:last-child)) { margin-bottom: 0; }
+  .msg.assistant:not(:has(> :global(:not(.gone)))) { display: none; }
   .msg :global(ul), .msg :global(ol) { margin: 0 0 0.6em; padding-inline-start: 1.3em; }
   .msg :global(blockquote) { margin: 0 0 0.6em; padding-inline-start: 10px; border-inline-start: 3px solid var(--border); color: var(--text-secondary); }
   .msg :global(pre) { margin: 0 0 0.6em; padding: 8px 10px; border-radius: 8px; background: var(--bg-hover); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.4; overflow-x: auto; white-space: pre; }

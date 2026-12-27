@@ -227,7 +227,7 @@ those ten.
   like *first word* stacked down the screen read oddly. Marked letters are just green (blue is for
   controls), and a marked word is still a word: "the *w* in co[w]", since
   the tutor once wrote "the co[w] is part of the vowel", copying our own
-  example. An answered split stays as faded tiles.
+  example. A split they didn't use stays as faded tiles.
   Why learn it: our first learners came to understand the system under what they
   already do (the grammar stage of a classical education), not to fix a
   spelling problem, so "How it all works" is the first choice in both
@@ -246,7 +246,12 @@ those ten.
   conventions. The pattern for every widget: the tutor writes a marker,
   the app draws it, whatever the learner does comes back as an ordinary
   message, only the latest reply's widget is live, and the app never
-  grades (except in a drill). A new widget is an entry there, a component, and its name in the
+  grades (except in a drill). An answered widget goes from the tutor's
+  message, since the learner's bubble draws it again with the answer in it:
+  a learner called what stayed behind the husk of the widget (December
+  2026). One they didn't use stays, because they often typed about it
+  instead (`answers` in `src/lib/markdown.ts`). Graphs and number lines
+  always stay, since they're there to read and tap later. A new widget is an entry there, a component, and its name in the
   courses that use it: this is how Mundo fits new kinds of content (a
   number line for math, a keyboard for music). The app's own messages
   (Done for today, a {{choose}} tap) match however they're punctuated

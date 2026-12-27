@@ -5,10 +5,10 @@
   // box for each ___, so the learner types only the missing words. Send
   // posts the same marker with their words in stars (I *enjoy* this music.),
   // and their bubble draws it again (`answer`). Only the latest reply's
-  // boxes take typing; an older one shows its sentences with empty gaps.
+  // boxes take typing; one they didn't use shows its sentences with empty gaps.
   // No autocorrect: in a spelling lesson it would answer for them. For
   // Macedonian, `typing` turns Latin letters into Cyrillic, as in the box.
-  let { body, live = false, answer = false, onsend, onslash, typing = null }: { body: string; live?: boolean; answer?: boolean; onsend?: (text: string) => void; onslash?: (e: KeyboardEvent) => boolean; typing?: Conv | null } = $props()
+  let { body, live = false, gone = false, answer = false, onsend, onslash, typing = null }: { body: string; live?: boolean; gone?: boolean; answer?: boolean; onsend?: (text: string) => void; onslash?: (e: KeyboardEvent) => boolean; typing?: Conv | null } = $props()
 
   type Bit = { text: string } | { gap: number } | { said: string }
   const lines = $derived(
@@ -52,7 +52,7 @@
   }
 </script>
 
-<div class="blanks">
+<div class="blanks" class:gone>
   {#each bits as line, li (li)}
     <p dir={dirOf(lines[li])}>{#each line as b, k (k)}{#if 'text' in b}{b.text}{:else if 'said' in b}<span class="said">{b.said}</span>{:else if live}<input bind:this={boxes[b.gap]} value={words[b.gap] ?? ''} oninput={(e) => write(e.currentTarget, b.gap)} size={Math.max(4, (words[b.gap] ?? '').length + 1)} onkeydown={(e) => key(e, b.gap)} autocomplete="off" autocapitalize="off" spellcheck="false" {...{ autocorrect: 'off' }} aria-label="Blank {b.gap + 1}" />{:else}<span class="gap"></span>{/if}{/each}</p>
   {/each}
@@ -60,7 +60,7 @@
 </div>
 
 <style>
-  .blanks { margin: 0.2em 0 0.7em; }
+  .blanks { margin: 0.2em 0 0.7em; white-space: normal; }
   .blanks:last-child { margin-bottom: 0; }
   p { margin: 0 0 6px; line-height: 2; }
   input {
