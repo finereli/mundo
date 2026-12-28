@@ -171,6 +171,7 @@
       if (p) return p.text
     }
   }
+  const newest = $derived(lastEdit())
   // On a computer > at the start of a line does what Edit does, as > quotes in
   // markdown. Anywhere else it's a >, and so it is when there's nothing to copy.
   function quoteKey(e: KeyboardEvent): boolean {
@@ -362,10 +363,10 @@
       <div class="problem edit">
         <div>{@html p.html}</div>
         {#if !streaming}
-          <!-- On a computer, a tip on hover: > does the same from the keyboard. -->
+          <!-- On a computer > copies the latest card, so that one shows the key. -->
           <span class="key-wrap">
-            <button class="edit-btn" onpointerdown={(e) => e.preventDefault()} onclick={() => quote(p.text)}>Edit</button>
-            <span class="tip" role="tooltip">Copy to your answer <kbd>&gt;</kbd></span>
+            <button class="edit-btn" onpointerdown={(e) => e.preventDefault()} onclick={() => quote(p.text)}>Edit{#if p.text === newest} <kbd aria-hidden="true">&gt;</kbd>{/if}</button>
+            <span class="tip" role="tooltip">Copy to your answer{#if p.text === newest} <kbd>&gt;</kbd>{/if}</span>
           </span>
         {/if}
       </div>
@@ -666,7 +667,8 @@
   /* Words to change (edit): the same card, with a button that copies them to the box. */
   .edit { display: flex; align-items: center; gap: 12px; }
   .edit > div { flex: 1; min-width: 0; }
-  .edit-btn { min-height: 36px; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 999px; background: none; color: var(--accent-text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .edit-btn { min-height: 36px; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 999px; background: none; color: var(--text-primary); font: inherit; font-size: 0.9rem; white-space: nowrap; cursor: pointer; }
+  .edit-btn kbd { display: none; font: inherit; font-weight: 600; color: var(--accent); margin-inline-start: 6px; }
   .problem:last-child { margin-bottom: 0; }
   .problem :global(p) { margin: 0 0 0.5em; }
   .problem :global(p:last-child), .problem :global(ul:last-child), .problem :global(ol:last-child) { margin-bottom: 0; }
@@ -725,6 +727,7 @@
   .tip kbd { font: inherit; font-weight: 600; color: var(--accent); margin-inline-start: 2px; }
   @media (hover: hover) and (pointer: fine) {
     .key-wrap:hover .tip { display: block; }
+    .edit-btn kbd { display: inline; }
   }
   .msg :global(.katex) { font-size: 1.08em; }
   .msg :global(.katex-display) { margin: 0.4em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
