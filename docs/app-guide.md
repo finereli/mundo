@@ -105,7 +105,7 @@ something needs doing, tell them where to do it, in a line.
   with an Edit button. Edit copies the words into the box, where they change
   them and send; anything already in the box stays above. On a computer, > at
   the start of a line does the same with the latest card (in Math too, but not
-  while typing math, where it's a >). They can press it again for another version.
+  while typing math, where it's a >), and that card's button shows a blue >. They can press it again for another version.
 - In English grammar, you can ask what each word is: they tap a word and pick a
   label, and tap it again to undo.
 - In English spelling and Hebrew, the tutor can ask them to tap letters
