@@ -4,9 +4,9 @@
 import portugueseBrief from '../languages/pt/brief.md'
 import macedonianBrief from '../languages/mk/brief.md'
 import russianBrief from '../languages/ru/brief.md'
-import { concepts as ptConcepts } from '../languages/pt/concepts'
-import { concepts as mkConcepts } from '../languages/mk/concepts'
-import { concepts as ruConcepts } from '../languages/ru/concepts'
+import { concepts as ptConcepts, stages as ptStages } from '../languages/pt/concepts'
+import { concepts as mkConcepts, stages as mkStages } from '../languages/mk/concepts'
+import { concepts as ruConcepts, stages as ruStages } from '../languages/ru/concepts'
 import { type Idea, mapLines } from './record'
 import type { Intro, Topic } from './subjects'
 import type { Translit } from '../src/lib/translit'
@@ -45,6 +45,13 @@ function map(brief: string, nodes: Idea[]) {
   return `${brief.slice(brief.indexOf('## 1.')).trim()}\n\n## The ideas, and what each rests on\n\n${mapLines(nodes)}`
 }
 
+// Each idea with the stage it's in, for the progress page.
+function staged(nodes: Idea[], stages: Array<[name: string, from: string]>): Idea[] {
+  const starts = new Map(stages.map(([name, from]) => [from, name]))
+  let stage = stages[0][0]
+  return nodes.map((n) => ({ ...n, stage: (stage = starts.get(n.id) ?? stage) }))
+}
+
 export const LANGUAGES: Record<string, Language> = {
   pt: {
     kind: 'language',
@@ -57,7 +64,7 @@ export const LANGUAGES: Record<string, Language> = {
     learner: (name) =>
       `${name} speaks English and is living near Coimbra, in central Portugal, for a few months with their family. They want to follow what people say, get by in shops and cafés, talk to the neighbours, and read. Teach the Portuguese of Portugal, never Brazil's: Brazilian forms creep in easily (você in direct address, estou falando, ônibus, celular), so check yourself.`,
     map: map(portugueseBrief, ptConcepts as unknown as Idea[]),
-    nodes: ptConcepts as unknown as Idea[],
+    nodes: staged(ptConcepts as unknown as Idea[], ptStages),
     hear: '[[boa tarde]]',
     sound: 'European Portuguese spelling and sound part ways more than in most languages: unstressed vowels shrink even in careful speech, so a learner who can read a word may not recognize it said.',
     spelling: 'point out a missing accent in passing, in a few words (*terrível*, with the accent on the *í*): the accent is part of the word, and sloppy spelling sets in early if nobody minds it. Some accents make a different word (*e* and, *é* is), and those are worth a moment more. Other typos, let go, so the attention stays on the language',
@@ -89,7 +96,7 @@ export const LANGUAGES: Record<string, Language> = {
     learner: (name) =>
       `${name} speaks English and is learning Macedonian, to read it, follow it and talk to people in it. Teach the standard language of North Macedonia, in Cyrillic. Bulgarian and Serbian forms creep in easily (съм for сум, я for ја, the Bulgarian article), so check yourself.`,
     map: map(macedonianBrief, mkConcepts as unknown as Idea[]),
-    nodes: mkConcepts as unknown as Idea[],
+    nodes: staged(mkConcepts as unknown as Idea[], mkStages),
     hear: '[[добар ден]]',
     sound:
       'Macedonian is spelled the way it sounds, one letter to one sound, so once they can read the letters, reading and hearing help each other. What needs the ear is the stress (on the third syllable from the end in native words, wherever the word grows) and the soft ќ and ѓ, which English lacks.',
@@ -141,7 +148,7 @@ export const LANGUAGES: Record<string, Language> = {
     learner: (name) =>
       `${name} speaks English and is learning Russian from nothing, to talk with people, follow what they say and read. Teach the Russian people speak in Russia today, in Cyrillic: what a Russian would say to a friend or in a shop, not the stiff phrases of old textbooks. A native speaker reads these conversations, so write only sentences a Russian would actually say. Russian makes speakers choose a gender for themselves (я был, я была; я рад, я рада): the first time it matters, ask which they want, and don't guess from their name.`,
     map: map(russianBrief, ruConcepts as unknown as Idea[]),
-    nodes: ruConcepts as unknown as Idea[],
+    nodes: staged(ruConcepts as unknown as Idea[], ruStages),
     hear: '[[привет]]',
     sound:
       'Russian stress is never written, it moves as a word changes (рука, руку), and it changes how the vowels sound: an unstressed о sounds like а (молоко). So a word they have only read is a word they cannot read aloud yet: mark the stress until they know it.',

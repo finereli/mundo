@@ -251,3 +251,16 @@ export const concepts: Concept[] = [
 ];
 
 export const conceptsById = new Map(concepts.map((c) => [c.id, c]));
+
+// The stages, for the progress page: a name for the learner, and the idea each
+// one starts with.
+export const stages: Array<[name: string, from: string]> = [
+  ['Reading Cyrillic', 'cyrillic-reading'],
+  ['First sentences', 'cognate-ција'],
+  ['Wanting, having, speaking', 'verb-м-first-person'],
+  ['Can, must, and gender', 'verb-е-group'],
+  ['Talking with people', 'final-devoicing'],
+  ['Future and past', 'future-ќе'],
+  ['Questions and joining words', 'што-what'],
+  ['Being polite, and liking', 'вие-polite'],
+];

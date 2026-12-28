@@ -2,7 +2,7 @@ import { Router } from '$shared/lib/router.svelte'
 
 export type Section = 'courses' | 'course' | 'reminder' | 'openrouter' | 'account'
 // A course's chat is /c/<code>; / is the one open last.
-export type Route = { view: 'chat'; course?: string } | { view: 'words' } | { view: 'catalog' } | { view: 'settings'; section?: Section; course?: string }
+export type Route = { view: 'chat'; course?: string } | { view: 'words' } | { view: 'progress' } | { view: 'catalog' } | { view: 'settings'; section?: Section; course?: string }
 
 export const router = new Router<Route>({
   home: '/',
@@ -10,6 +10,7 @@ export const router = new Router<Route>({
     if (path === '/settings') return { view: 'settings' }
     if (path === '/catalog') return { view: 'catalog' }
     if (path === '/words') return { view: 'words' }
+    if (path === '/progress') return { view: 'progress' }
     if (path === '/settings/language' || path === '/settings/tutor') return { view: 'settings', section: 'courses' }
     const one = path.match(/^\/settings\/course\/([\w-]+)$/)
     if (one) return { view: 'settings', section: 'course', course: one[1] }

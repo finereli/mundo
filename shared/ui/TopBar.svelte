@@ -1,4 +1,4 @@
-<!-- pwa-kit: shell/ui/TopBar.svelte v22 -->
+<!-- pwa-kit: shell/ui/TopBar.svelte v23 -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
   // The one bar at the top of every screen. `leading` decides whether it opens
@@ -10,10 +10,12 @@
   // deep bar felt too bright next to the content).
   // `trailing` is an optional action on the far side (a snippet rendering
   // the icon, with `trailingLabel` + `ontrailing`), used sparingly - most
-  // screens have none. Seams: the aria labels.
-  let { leading = 'menu', title = '', onleading, menuLabel = 'Menu', backLabel = 'Back', trailing, trailingLabel = '', ontrailing }: {
+  // screens have none. `extra` is a second one beside it, for the rare
+  // screen with two (Mundo: progress and words). Seams: the aria labels.
+  let { leading = 'menu', title = '', onleading, menuLabel = 'Menu', backLabel = 'Back', trailing, trailingLabel = '', ontrailing, extra, extraLabel = '', onextra }: {
     leading?: 'menu' | 'back'; title?: string; onleading?: () => void; menuLabel?: string; backLabel?: string
     trailing?: Snippet; trailingLabel?: string; ontrailing?: () => void
+    extra?: Snippet; extraLabel?: string; onextra?: () => void
   } = $props()
 </script>
 
@@ -26,7 +28,13 @@
     {/if}
   </button>
 
+  {#if extra}<span class="trail"></span>{/if}
   <h1>{title}</h1>
+  {#if extra}
+    <button class="lead" onclick={onextra} aria-label={extraLabel} title={extraLabel}>
+      {@render extra()}
+    </button>
+  {/if}
 
   {#if trailing}
     <button class="lead" onclick={ontrailing} aria-label={trailingLabel} title={trailingLabel}>

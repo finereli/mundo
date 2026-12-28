@@ -313,3 +313,16 @@ export const concepts: Concept[] = [
 ];
 
 export const conceptsById = new Map(concepts.map((c) => [c.id, c]));
+
+// The stages, for the progress page: a name for the learner, and the idea each
+// one starts with.
+export const stages: Array<[name: string, from: string]> = [
+  ['How it sounds', 'sound-reduced-a'],
+  ['You already speak some', 'é-it-is'],
+  ['Wanting and having', 'queria-polite'],
+  ['More verbs, and going places', 'verb-er-present'],
+  ['Talking with people', 'clitic-enclisis'],
+  ['Me, you, him, her', 'ver-present'],
+  ['The past', 'past-ar'],
+  ['Everyday life', 'numbers-1-10'],
+];

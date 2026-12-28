@@ -10,8 +10,8 @@ import { build, compress, compressIdle, forget, insert, messages, validZone } fr
 import { BOOK, Reader, markerStream, story, type Mark } from './books'
 import { collect, words } from './words'
 import { pushRoutes, sendDue } from './reminders'
-import { Notebook, RECORD_TOOLS, checkRecords, progress, record } from './record'
-import { type Fact, LOG_FACTS, drilled, facts, hasFacts, parseFacts, saveFacts } from './facts'
+import { Notebook, RECORD_TOOLS, checkRecords, progress, record, stages } from './record'
+import { type Fact, LOG_FACTS, drilled, facts, hasFacts, parseFacts, saveFacts, table } from './facts'
 import { type SpeechEnv, audioType, say } from './speech'
 import { guideTool, usedLine } from './guide'
 import { braced } from '../src/lib/widgets'
@@ -270,6 +270,9 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     if (cost) await env.DB.prepare('UPDATE users SET total_cost = total_cost + ? WHERE sub = ?').bind(cost, sub).run()
     return json({ words: await words(env.DB, sub, lang.code) })
   }
+  // How far they've got, for the progress page.
+  if (path === '/progress' && method === 'GET')
+    return json({ stages: await stages(env.DB, sub, lang), table: !isLanguage(lang) && lang.table ? await table(env.DB, sub, lang) : null })
   // The tutor's record of this learner and their facts, as it reads them
   // (worker/record.ts, worker/facts.ts).
   if (path === '/record' && method === 'GET') return json({ ...(await record(env.DB, sub, lang, tz)), facts: await facts(env.DB, sub, lang, tz) })

@@ -9,6 +9,7 @@
   import Settings from './components/Settings.svelte'
   import Catalog from './components/Catalog.svelte'
   import Words from './components/Words.svelte'
+  import Progress from './components/Progress.svelte'
   import InstallBanner from '$shared/ui/InstallBanner.svelte'
   import PushBanner from '$shared/ui/PushBanner.svelte'
   import Toast from '$shared/ui/Toast.svelte'
@@ -92,8 +93,11 @@
     <TopBar leading="back" title="Catalog" onleading={() => router.back('/')} />
   {:else if view === 'words'}
     <TopBar leading="back" title="Words" onleading={() => router.back('/')} />
+  {:else if view === 'progress'}
+    <TopBar leading="back" title="Progress" onleading={() => router.back('/')} />
   {:else}
-    <TopBar leading="menu" title={tutor.course?.short ?? 'Mundo'} onleading={() => (menuOpen = true)} trailing={account.user && tutor.course?.kind !== 'subject' ? wordsIcon : undefined} trailingLabel="Words" ontrailing={() => router.go('/words')} />
+    {@const lang = tutor.course?.kind === 'language'}
+    <TopBar leading="menu" title={tutor.course?.short ?? 'Mundo'} onleading={() => (menuOpen = true)} trailing={account.user && tutor.course ? progressIcon : undefined} trailingLabel="Progress" ontrailing={() => router.go('/progress')} extra={account.user && lang ? wordsIcon : undefined} extraLabel="Words" onextra={() => router.go('/words')} />
   {/if}
   <div class="body">
     {#if view === 'settings'}
@@ -102,12 +106,17 @@
       <div class="scroll"><Catalog /></div>
     {:else if view === 'words'}
       <div class="scroll"><Words /></div>
+    {:else if view === 'progress'}
+      <div class="scroll"><Progress /></div>
     {:else}
       <Chat />
     {/if}
   </div>
 </div>
 
+{#snippet progressIcon()}
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-5M12 20V10M19 20V4" /></svg>
+{/snippet}
 {#snippet wordsIcon()}
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11M4 10h11M4 15h7" /><path d="M17 13v6l2.5-1.5L22 19v-6" /></svg>
 {/snippet}

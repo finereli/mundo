@@ -34,6 +34,10 @@ export interface Course {
   topics: Array<{ label: string; hint: string }>
   intro: { title: string; body: string; small: string }
 }
+export interface Progress {
+  stages: Array<{ name: string; ideas: Array<{ name: string; days: number }> }>
+  table: Array<{ a: number; b: number; how: 'quick' | 'steady' | 'slow' | 'missed'; seconds: number | null }> | null
+}
 interface State {
   connected: boolean
   lang: string // the open course
@@ -152,6 +156,20 @@ class Tutor {
       this.words = (await apiJson<{ words: Word[] }>(`/api/words?c=${this.#c}`)).words
     } catch (e) {
       this.notice = `Couldn't load the words: ${e instanceof Error ? e.message : e}`
+    }
+  }
+
+  // How far they've got, for the progress page. Kept per course while it loads.
+  progress = $state<Progress | null>(null)
+  #progressFor = ''
+  async loadProgress(code: string) {
+    if (this.#progressFor !== code) this.progress = null
+    this.#progressFor = code
+    try {
+      const p = await apiJson<Progress>(`/api/progress?c=${encodeURIComponent(code)}`)
+      if (this.#progressFor === code) this.progress = p
+    } catch (e) {
+      this.notice = `Couldn't load your progress: ${e instanceof Error ? e.message : e}`
     }
   }
 

@@ -48,6 +48,7 @@ export interface Subject {
   example: string // one turn of the method, for the prompt
   widgets: string[] // what the tutor can draw (src/lib/widgets.ts)
   translit?: Translit // Latin letters that turn into the course's own (src/lib/translit.ts)
+  table?: boolean // times tables up to 20 are worth knowing here (the progress page draws them)
   math?: boolean // the learner's box mixes text and math (src/components/MathBox.svelte)
   writing: string // this course's conventions: when to use which widget, how to set words out
   map: string
@@ -66,7 +67,7 @@ function map(brief: string, g: Graph) {
   const stages = g.stages.map((s, i) => `### Stage ${i + 1}: ${s.name}\n${s.about}\n${s.concepts.map((c) => `- ${c.id}: ${c.name}${c.requires.length ? ` (needs ${c.requires.join(', ')})` : ''}. ${c.note}`).join('\n')}`)
   return `${brief.trim()}\n\n## The map, in order\n\n${stages.join('\n\n')}`
 }
-const nodes = (g: Graph): Idea[] => g.stages.flatMap((s) => s.concepts.map((c) => ({ id: c.id, kind: 'concept', name: c.name, requires: c.requires })))
+const nodes = (g: Graph): Idea[] => g.stages.flatMap((s) => s.concepts.map((c) => ({ id: c.id, kind: 'concept', name: c.name, requires: c.requires, stage: s.name })))
 
 const NATIVE = (name: string) =>
   `${name} speaks English as their first language and reads well. They may be young or an adult; the conversation will tell you, and their notes may say.`
@@ -216,6 +217,7 @@ They can type Hebrew with a Hebrew keyboard, which is a setting on their phone o
     example:
       'Tutor: "Two omelets, three people, everyone gets the same amount. How much does each person get?" They say less than a whole one, maybe a half. Tutor: "Try it: cut each omelet into three. How many pieces is that, and how many does each person get?" They say six pieces, two each, so two thirds. Tutor: "So 2 shared by 3 is \\(\\frac{2}{3}\\). What do 3 pizzas shared by 4 people give each?"',
     widgets: ['math', 'numberline', 'graph', 'picture', 'problem', 'edit', 'blanks', 'drill', 'choose', 'end'],
+    table: true,
     math: true,
     writing: `Write plain arithmetic as plain text when it reads easily (17 × 6), and use \\( \\) for fractions, powers, roots and anything with a letter in it. When you want them to look at a whole calculation, set it out with \\[ \\], one step to a line. Ask for answers in the head often, and say when you want working instead.`,
     map: map(mathBrief, mathGraph as Graph),

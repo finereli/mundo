@@ -24,6 +24,7 @@ export interface Idea {
   requires: string[]
   kind?: string // "word" in the languages' graphs: the tutor knows words, so they're left off the map
   note?: string // how they meet it: examples, then the idea, then new cases
+  stage?: string // the part of the course it's in, for the progress page
 }
 
 const WHAT = ['met', 'explained', 'used', 'missed'] as const
@@ -148,6 +149,25 @@ export async function progress(db: D1Database, sub: string, courses: { [lang: st
     out[lang] = { used: used.results.filter((r) => r.lang === lang && map.has(r.idea)).length, of: map.size }
   }
   return out
+}
+
+// The progress page: every idea on their map, by stage, with how many days
+// they've used it on. It only counts, like the rest: days say more than times,
+// since an idea used on several days has held overnight.
+export interface Stage {
+  name: string
+  ideas: Array<{ name: string; days: number }>
+}
+export async function stages(db: D1Database, sub: string, c: Course): Promise<Stage[]> {
+  const [rows, changes] = await Promise.all([rowsOf(db, sub, c.code), changesOf(db, sub, c.code)])
+  const days = new Map([...byIdea(rows.filter((r) => r.what === 'used'))].map(([idea, r]) => [idea, new Set(r.map((x) => x.day)).size]))
+  const change = new Map(changes.map((ch) => [ch.idea, ch]))
+  const out = new Map<string, Stage['ideas']>()
+  const add = (stage: string, id: string, name: string) => out.set(stage, [...(out.get(stage) ?? []), { name, days: days.get(id) ?? 0 }])
+  for (const n of c.nodes) if (n.kind !== 'word' && !change.get(n.id)?.removed) add(n.stage ?? c.name, n.id, change.get(n.id)?.name ?? n.name)
+  const on = new Set(c.nodes.map((n) => n.id))
+  for (const ch of changes) if (!on.has(ch.idea) && !ch.removed && ch.name) add('Added for you', ch.idea, ch.name)
+  return [...out].map(([name, ideas]) => ({ name, ideas }))
 }
 
 // -------------------------------------------------------------- the tools

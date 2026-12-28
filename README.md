@@ -784,6 +784,18 @@ those ten.
   reading the old conversations a day at a time
   (`scripts/replay/record.mts`); Haiku's were thin, and missed the verbs.
   The judge's old `evidence` rows are still in the database.
+- The progress page (`Progress.svelte`, `/progress`, December 2026): Eli
+  finished a math lesson wanting to see how far he'd got, a check mark or a
+  picture, and asking the tutor got him a paragraph. The bars at the top right
+  open it: a circle for every idea on the learner's map, by stage, full once
+  they've used it on two days or more and half full after one (`stages` in
+  `worker/record.ts`). It counts what the tutor logged and judges nothing,
+  like the record. An empty circle can also be something they know that
+  hasn't come up, and the page says so. An idea the tutor logged under an id
+  of its own isn't on it, unless it's on the map (`change_map`). The
+  languages' stages are named at the end of their `concepts.ts`. Under it Math
+  has the times tables up to 20 (`table` in `worker/facts.ts`), each square
+  colored by how quickly the answer came the last time.
 - Sessions: a pause of 30 minutes draws a dated separator, and the tutor
   gets `<session minutes=...>` after the latest message. For that count a
   session lasts until it's closed (Done for today or `{{end}}`) or until
@@ -835,7 +847,7 @@ those ten.
   toast says where to find it (the browser's menu, Settings): on a
   computer the install card kept coming back every session (December
   2026).
-- The word list (icon at the top right): every `[[...]]` the tutor wrote,
+- The word list (the second icon at the top right, in the languages): every `[[...]]` the tutor wrote,
   in the order it first came up, by day, with English that Haiku writes in
   batches from the message each came from (`worker/words.ts`, table
   `words`, filled after each reply and when the list opens).

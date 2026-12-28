@@ -118,6 +118,30 @@ export async function facts(db: D1Database, sub: string, c: Course, tz: string, 
   }
 }
 
+// The times table, for the progress page: how each product came the last time.
+// The drill says how quickly, so it goes first; a lesson counts where there's
+// no drill yet, or when they've missed the fact since.
+export interface Product {
+  a: number
+  b: number
+  how: 'quick' | 'steady' | 'slow' | 'missed'
+  seconds: number | null
+}
+const QUICK = 4 // seconds, typing the answer included
+const STEADY = 8
+export async function table(db: D1Database, sub: string, c: Course): Promise<Product[]> {
+  const rows = (await db.prepare("SELECT fact, source, what, seconds FROM facts WHERE user_sub = ? AND lang = ? AND fact LIKE '% × %' ORDER BY created_at, id").bind(sub, c.code).all<Row>()).results
+  const last = new Map<string, Row>()
+  for (const r of rows) if (r.source === 'drill' || r.what === 'missed' || last.get(r.fact)?.source !== 'drill') last.set(r.fact, r)
+  return [...last].flatMap(([fact, r]) => {
+    const m = fact.match(/^(\d+) × (\d+)$/)
+    if (!m) return []
+    const s = r.seconds
+    const how = r.what === 'missed' ? 'missed' : r.what === 'recalled' ? 'quick' : r.what === 'worked_out' || (s !== null && s >= STEADY) ? 'slow' : s !== null && s < QUICK ? 'quick' : 'steady'
+    return [{ a: Number(m[1]), b: Number(m[2]), how, seconds: r.what === 'right' ? s : null } as Product]
+  })
+}
+
 // --------------------------------------------------------------- the tool
 
 export const LOG_FACTS: Tool['definition'] = {

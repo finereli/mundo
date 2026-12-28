@@ -22,7 +22,15 @@ something needs doing, tell them where to do it, in a line.
 - At the bottom of the side menu are their name (tap it to sign
   out), a button for light or dark, a reload button that lights up when a
   new version of the app is waiting, and the app's version.
-- In a language course, the icon at the top right opens their word list:
+- The bars icon at the top right opens Progress: a circle for every idea on
+  their map, by stage. It's full once they've used the idea on two days or
+  more, half full after one day, and empty until then, which can also mean
+  they know it and it hasn't come up. A tap on a stage shows its ideas by
+  name. It's drawn from your record (used), so what you log is what they see.
+  In Math the times tables up to 20 are under it, with each square colored by
+  how it went the last time: under 4 seconds, 4 to 8, slower or worked out,
+  or missed.
+- In a language course, the icon beside it opens their word list:
   every word you put in [[...]], by day, with English. Subjects have no
   word list.
 - They type in the box at the bottom and send with the arrow button (on a
