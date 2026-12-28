@@ -312,13 +312,15 @@ export function mine(src: string): Array<{ kind: 'plain' | 'show' | 'blanks' | '
 // the widget goes. One they didn't use stays, since what they typed instead is
 // often about it.
 const letters = (s: string) => s.replace(/\]\([^)]*\)/g, '').replace(/[^\p{L}\p{M}\p{N}]/gu, '')
+// Moved words are the same letters in another order.
+const sorted = (s: string) => [...letters(s).toLowerCase()].sort().join('')
 export function answers(ps: Part[], said = ''): Set<number> {
   const out = new Set<number>()
   for (const a of mine(said)) {
     const kind = a.kind === 'show' ? 'tool' : a.kind
     if (kind !== 'tool' && kind !== 'blanks' && kind !== 'drill') continue
     const same = (p: Part) =>
-      p.kind === 'tool' ? letters(p.task.text) === letters(a.text)
+      p.kind === 'tool' ? (p.task.tool === 'move' ? sorted(p.task.text) === sorted(a.text) : letters(p.task.text) === letters(a.text))
       : p.kind === 'blanks' ? letters(p.body) === letters(a.text.replace(/\*[^*]+\*/g, ''))
       : p.kind === 'drill' && a.text.includes(p.body.split(/[|=]/)[0].trim())
     const all = ps.flatMap((p, i) => (p.kind === kind && !out.has(i) ? [i] : []))

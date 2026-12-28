@@ -101,6 +101,11 @@ something needs doing, tell them where to do it, in a line.
   widget goes from your message, since theirs shows it with the answer (a
   drill's button too). One they didn't use stays: plain text, or faded
   tiles for words to split.
+- In English grammar, you can ask them to move words: they tap a word, then
+  the bar where it goes. + , adds a comma (tap a comma to take it out),
+  Keep saves a version so they can make another, Start over puts
+  the sentence back, and Send sends every version. You can also ask what each
+  word is: they tap a word and pick a label, and tap it again to undo.
 - In English spelling and Hebrew, the tutor can ask them to tap letters
   inside a word, like a vowel they barely say or the letters of a root: tap a letter to choose it, again to undo, then Send.
 - The tutor can write sentences with boxes in them. Type the missing word (in Math, usually a number) in each box (Enter moves to the

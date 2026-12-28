@@ -291,7 +291,17 @@ those ten.
   tutor reads the answer like anything typed. In tests the tutor used them
   unprompted (*rabbit* against *robot* to split) and handled a wrong pick
   well (one word off, one missing, a test to run, the sentence again).
-  Brackets don't nest yet, and there's no mode for labelling every word.
+  Brackets don't nest yet.
+  `{{label: how, when, where | He often shouts here.}}` has them tap a word
+  and pick what it is, and `{{move: Turn it into a question | the old dog is
+  barking?}}` (`Move.svelte`, `src/lib/move.ts`) has them tap a word and then
+  the place it goes. Two learners had typed whole sentences again, ten times
+  between them, just to move a word: a question, two clauses the other way
+  around, *loudly* in every place it can go (December 2026). They can keep a
+  version and try another. Words in brackets move as one, but the tutor leaves
+  the brackets out when finding the group is the point. The app looks after the
+  capital, and they place the comma themselves, since that's often the
+  question. Writing sentences of their own stays typed: that's the thinking.
   `{{blanks: I ___ this music. | It was an ___ concert.}}` (`Blanks.svelte`)
   puts a box in each gap, so a learner types only the missing words: in a
   spelling lesson (December 2026) the tutor wrote gaps as underscores and
@@ -876,8 +886,7 @@ those ten.
 - The tutor acting in the app, not only describing it: starting the next
   session, changing a setting, adding a course, as tools like
   `app_guide`, each confirmed by the learner.
-- More sentence tools: a tag mode (a label for every word, from a palette
-  the tutor offers), brackets inside brackets for clauses, and sentence
+- More sentence tools: brackets inside brackets for clauses, and sentence
   diagrams drawn from the brackets.
 - Threads: several conversations for one learner and language, each on
   its own topic (the café in one, a story in another), for variety. They

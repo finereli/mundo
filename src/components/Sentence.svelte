@@ -24,11 +24,17 @@
   let start = $state<number | null>(null)
   let naming = $state<Group | null>(null) // a new group waiting for its label
   const groupAt = (i: number) => groups.find((g) => i >= g.from && i <= g.to)
+  // To label words, one tap opens the labels for that word.
+  const labelling = $derived(task?.tool === 'label')
   function tapBracket(i: number) {
-    if (naming) return
+    if (naming && !labelling) return
     const g = groupAt(i)
     if (g) {
       groups = groups.filter((x) => x !== g)
+      return
+    }
+    if (labelling) {
+      naming = { from: i, to: i, label: '' }
       return
     }
     if (start === null) {
@@ -98,14 +104,14 @@
   // ---- sending
   const stressing = $derived(task?.tool === 'stress' || (wizard && step === 'stress'))
   const ready = $derived(
-    task?.tool === 'bracket' ? groups.length > 0 && !naming : task?.tool === 'letters' ? Object.values(tapped).some(Boolean) : stressing ? Object.values(stress).some((p) => p != null) : true
+    task?.tool === 'bracket' || labelling ? groups.length > 0 && !naming : task?.tool === 'letters' ? Object.values(tapped).some(Boolean) : stressing ? Object.values(stress).some((p) => p != null) : true
   )
   function answer(): string {
     if (!task) return ''
     const body =
       task.tool === 'pick'
         ? encodePick(ws, picked)
-        : task.tool === 'bracket'
+        : task.tool === 'bracket' || task.tool === 'label'
           ? encodeBracket(ws, groups)
           : task.tool === 'letters'
             ? letterWords.map((w, i) => encodeLetters(w, lettersOn(i))).join(' ')
@@ -126,6 +132,10 @@
       ? ''
       : task.tool === 'pick' || task.tool === 'letters'
         ? `Tap the ${task.labels.join(' and ') || (task.tool === 'letters' ? 'letters' : 'words')}`
+        : task.tool === 'label'
+          ? naming
+            ? `What is ${ws[naming.from].core}?`
+            : `Tap a word, then say what it is${groups.length ? ' (tap it again to undo)' : ''}`
         : task.tool === 'bracket'
           ? naming
             ? 'What is it?'
@@ -177,7 +187,7 @@
         <span class="w">{w.pre}<button class="tap" class:on={picked.has(i)} aria-pressed={picked.has(i)} onclick={() => pick(i)}>{w.core}</button>{w.post}</span>
       {/each}
     </div>
-  {:else if task?.tool === 'bracket'}
+  {:else if task?.tool === 'bracket' || task?.tool === 'label'}
     <p class="hint">{hint}</p>
     <div class="line" {dir}>
       {#each segments as s, k (k)}

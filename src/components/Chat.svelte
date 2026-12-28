@@ -13,6 +13,7 @@
   import NumberLine from './NumberLine.svelte'
   import Graph from './Graph.svelte'
   import Blanks from './Blanks.svelte'
+  import Move from './Move.svelte'
   import Drill from './Drill.svelte'
   import { same } from '../lib/widgets'
   import { dirOf, dress } from '../lib/hebrew'
@@ -229,6 +230,11 @@
     }
   }
 
+  // A widget's own Send does what the arrow does. The taps stay in the widget
+  // if it fails, so only what they typed goes back in the box. One sent with
+  // nothing tapped (no word fits) isn't in `taps`, so it goes by itself.
+  const sendTaps = (t: string) => (tapped.includes(t) ? send() : send(draft.trim() ? `${t}\n${draft.trim()}` : t))
+
   function onKey(e: KeyboardEvent) {
     if (slash(e)) return
     if (e.key !== 'Enter' || e.isComposing || touch || e.shiftKey || e.altKey) return
@@ -311,9 +317,10 @@
     {#if p.kind === 'text'}{@html p.html}
     {:else if p.kind === 'passage'}<Passage {p} />
     {:else if p.kind === 'problem'}<div class="problem">{@html p.html}</div>
-    {:else if p.kind === 'tool'}<Sentence task={p.task} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'tool' && p.task.tool === 'move'}<Move task={p.task} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} onsend={sendTaps} />
+    {:else if p.kind === 'tool'}<Sentence task={p.task} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} onsend={sendTaps} />
     {:else if p.kind === 'show'}<Sentence show={p.text} />
-    {:else if p.kind === 'blanks'}<Blanks body={p.body} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} typing={inBlank} onslash={lang?.translit?.off ? undefined : slash} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
+    {:else if p.kind === 'blanks'}<Blanks body={p.body} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} typing={inBlank} onslash={lang?.translit?.off ? undefined : slash} onsend={sendTaps} />
     {:else if p.kind === 'drill'}<Drill body={p.body} gone={used.has(k)} live={choose} onsend={(t) => send(draft.trim() ? `${t}\n${draft.trim()}` : t)} />
     {:else if p.kind === 'plot' && p.widget === 'numberline'}<NumberLine body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if p.kind === 'plot'}<Graph body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />

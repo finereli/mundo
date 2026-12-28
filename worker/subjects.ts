@@ -110,7 +110,7 @@ In your own writing, split a word into syllables with hyphens (*rab-bit*), put a
       "They already speak English, so their ear settles almost any question of grammar before they can say why: they know *the dog bit the man* and *the man bit the dog* are different news, and that *him and me went* sounds wrong in an essay. What they lack is names for what their ear does, and a model of the sentence they can reason with when the ear isn't sure.",
     example:
       'Tutor: "*The dog bit the man.* *The man bit the dog.* Same words. Who\'s in trouble in each, and how do you know?" They say the one before *bit* is the one doing the biting. Tutor: "That\'s the subject: the one the sentence is about, usually the one doing it. Find it here: *Yesterday my little sister broke the window.*"',
-    widgets: ['pick', 'bracket', 'blanks', 'show', 'picture', 'choose', 'end'],
+    widgets: ['pick', 'bracket', 'label', 'move', 'blanks', 'show', 'picture', 'choose', 'end'],
     writing: `Use a widget whenever the question is which words in a sentence do what; ask in words when you want them to explain, predict or write. Keep a widget's sentence to about fifteen words.
 In your own writing, bold the word you're asking about (*The **old** dog barked*). For any other picture, a code block (three backticks on a line before and after) shows in a fixed-width font.`,
     map: map(sentencesBrief, sentencesGraph as Graph),

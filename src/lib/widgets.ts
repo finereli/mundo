@@ -65,6 +65,20 @@ export const WIDGETS: Record<string, Widget> = {
     tutor: () =>
       `{{bracket: subject, predicate | My little sister broke the window.}}: they tap the first and last word of each group, then pick its label from the ones you list. With one label, every group gets it. Groups don't nest, so for a group inside a group, ask one level at a time.`,
   },
+  label: {
+    name: 'label',
+    place: 'block',
+    tutor: () =>
+      `{{label: how, when, where, how often | My neighbour often shouts angrily here.}}: they tap a word, then pick what it is from the labels you list, for as many words as they like. Use it when the question is what each word does or which question it answers, so they don't type out a list. List a label they shouldn't need too, when the list would give the answer away. For a group of words, use {{bracket}}.`,
+  },
+  move: {
+    name: 'move',
+    place: 'block',
+    tutor: () =>
+      `{{move: Turn it into a yes-or-no question | the two girls from my class were laughing?}}: they tap a word, then the place it goes, and they can keep a version and try more before they send. Use it whenever the answer is the same words in another order (a statement into a question, a word that can go in several places, two clauses the other way around), because typing a sentence again to move one word is a chore and teaches nothing. When they have to come up with words of their own, let them write.
+  Before the | goes the task, in a few words. Every word moves by itself. Square brackets make several words move as one: {{move: Put the news last | [the roof fell in] [while I was making tea].}}. Brackets show them the group, so leave them out when finding it is the point, as it is with the subject in a question. Write the first word small unless it's a name or *I*, since the app puts the capital on whichever word comes first, and end with the mark the finished sentence needs, since that one stays put. They can add a comma or take one out, so if the comma is the question, leave it to them.
+  Each version comes back as a {{show}} line, in the order they made them. Moving is only half of it: ask what they noticed, in your message or once you see what they did.`,
+  },
   letters: {
     name: 'letters',
     place: 'block',
