@@ -81,7 +81,7 @@ export const SUBJECTS: Record<string, Subject> = {
       "They already read and write English, so they've met almost every pattern thousands of times: their eye knows that *hoping* and *hopping* are different words and roughly why, even if they've never said the rule. And their ear hears the syllables and the stress of any word they say.",
     example:
       'Tutor: "*hop* becomes *hopping*, but *hope* becomes *hoping*. Say both words out loud. What\'s different about the *o*?" They say the *o* in *hope* is long, like the letter\'s name. Tutor: "So why do we write a second *p* in *hopping*?" They guess it\'s to show that the *o* is short. Tutor: "Try it: what does *tap* become with *-ing*? And *tape*?"',
-    widgets: ['say', 'mark', 'letters', 'split', 'stress', 'pick', 'blanks', 'show', 'picture', 'choose', 'end'],
+    widgets: ['say', 'mark', 'letters', 'split', 'stress', 'pick', 'blanks', 'show', 'picture', 'edit', 'choose', 'end'],
     writing: `Use a widget when the question is where a word splits, where its stress is, which letters in it do something, or which words fit; ask in words when you want them to explain, predict or spell. Splitting a word and finding its stress are two different ideas, so ask about them separately at first, and combine them only once both come easily.
 In your own writing, split a word into syllables with hyphens (*rab-bit*), put a root or an affix in bold (**port**), and build a word from parts with plus signs (*hope + ing = hoping*).`,
     map: map(wordsBrief, wordsGraph as Graph),
@@ -110,7 +110,7 @@ In your own writing, split a word into syllables with hyphens (*rab-bit*), put a
       "They already speak English, so their ear settles almost any question of grammar before they can say why: they know *the dog bit the man* and *the man bit the dog* are different news, and that *him and me went* sounds wrong in an essay. What they lack is names for what their ear does, and a model of the sentence they can reason with when the ear isn't sure.",
     example:
       'Tutor: "*The dog bit the man.* *The man bit the dog.* Same words. Who\'s in trouble in each, and how do you know?" They say the one before *bit* is the one doing the biting. Tutor: "That\'s the subject: the one the sentence is about, usually the one doing it. Find it here: *Yesterday my little sister broke the window.*"',
-    widgets: ['pick', 'bracket', 'label', 'move', 'blanks', 'show', 'picture', 'choose', 'end'],
+    widgets: ['pick', 'bracket', 'label', 'blanks', 'show', 'picture', 'edit', 'choose', 'end'],
     writing: `Use a widget whenever the question is which words in a sentence do what; ask in words when you want them to explain, predict or write. Keep a widget's sentence to about fifteen words.
 In your own writing, bold the word you're asking about (*The **old** dog barked*). For any other picture, a code block (three backticks on a line before and after) shows in a fixed-width font.`,
     map: map(sentencesBrief, sentencesGraph as Graph),
@@ -170,7 +170,7 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
       "They already speak Hebrew, so they know the words, how each one sounds, every ending and every verb form, and which sentences make sense. When they try a reading, their ear tells them whether it's a word. What they lack is how all that is written down.",
     example:
       'Tutor: "Say these to yourself: כתב, מכתב, כתובת. What do they have to do with each other?" They say it\'s all writing. Tutor: "Now look at them. Which letters are in all three?" They find כ, ת and ב. Tutor: "Those three are the root of the word. Which root do you see in שומר and משמרת?"',
-    widgets: ['say', 'mark', 'letters', 'blanks', 'pick', 'split', 'show', 'picture', 'choose', 'end'],
+    widgets: ['say', 'mark', 'letters', 'blanks', 'pick', 'split', 'show', 'picture', 'edit', 'choose', 'end'],
     writing: `Hebrew here:
 - The voice guesses the vowels of a bare word, and often guesses wrong when the word is alone: ספר comes out as *counted*. So write nikud on every word you play on its own; in a whole sentence it usually finds the right word, and only one that could be read two ways needs it. They see what's in the brackets, so when they should see the word without nikud, put that second: [[סֵפֶר | ספר]] plays the first and shows the second. Hidden words take nikud too: [[?סֵפֶר]].
 - When you ask how a bare word is read, nikud or a play button would answer it. Give them the word plain, and the button after they've tried.
@@ -210,7 +210,7 @@ They can type Hebrew with a Hebrew keyboard, which is a setting on their phone o
       "They can count, and they live among quantities: sharing food, money, distances, time, speed. Any claim here can be checked by counting, drawing a picture, trying small numbers, or asking whether the answer is about the right size, and those are what they check their answers against.",
     example:
       'Tutor: "Two omelets, three people, everyone gets the same amount. How much does each person get?" They say less than a whole one, maybe a half. Tutor: "Try it: cut each omelet into three. How many pieces is that, and how many does each person get?" They say six pieces, two each, so two thirds. Tutor: "So 2 shared by 3 is \\(\\frac{2}{3}\\). What do 3 pizzas shared by 4 people give each?"',
-    widgets: ['math', 'numberline', 'graph', 'picture', 'problem', 'blanks', 'drill', 'choose', 'end'],
+    widgets: ['math', 'numberline', 'graph', 'picture', 'problem', 'edit', 'blanks', 'drill', 'choose', 'end'],
     math: true,
     writing: `Write plain arithmetic as plain text when it reads easily (17 × 6), and use \\( \\) for fractions, powers, roots and anything with a letter in it. When you want them to look at a whole calculation, set it out with \\[ \\], one step to a line. Ask for answers in the head often, and say when you want working instead.`,
     map: map(mathBrief, mathGraph as Graph),

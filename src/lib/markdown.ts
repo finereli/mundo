@@ -196,6 +196,7 @@ export type Part =
   | { kind: 'blanks'; body: string }
   | { kind: 'drill'; body: string }
   | { kind: 'problem'; html: string }
+  | { kind: 'edit'; html: string; text: string }
 
 // The pictures of numbers (lib/plot.ts), from the registry.
 export type Plot = 'numberline' | 'graph'
@@ -208,9 +209,23 @@ export const END = /^\{\{\s*end\s*\}\}\s*$/gm
 export const closes = (s: string) => /^\{\{\s*end\s*\}\}\s*$/m.test(s)
 
 const PASSAGE = /<passage ([^>]*)>\n?([\s\S]*?)\n?<\/passage>/g
-// A problem in a card (widgets.ts, problem): two lines of their own around
-// it, since its math has braces the one-line markers can't hold.
-const PROBLEM = /^\{\{\s*problem\s*\}\}\s*$([\s\S]*?)^\{\{\s*\/problem\s*\}\}\s*$/gm
+// A problem in a card, or words to edit (widgets.ts, problem and edit): two
+// lines of their own around it, since math has braces the one-line markers
+// can't hold.
+const CARD = /^\{\{\s*(problem|edit)\s*\}\}\s*$([\s\S]*?)^\{\{\s*\/\1\s*\}\}\s*$/gm
+// The other markers are {{name: ...}}, so the tutor may write this one that way too.
+const ONE_LINE = /^\{\{\s*edit:\s*(.*?)\s*\}\}[ \t]*$/gm
+
+// The words of an edit card as they'd type them, for the box.
+const typedText = (s: string) =>
+  s
+    .replace(/\{\{\s*mark:\s*([^}\n]*)\}\}/g, (_, w: string) => w.replace(/[[\]]/g, ''))
+    .replace(/\[\[\??([^\]|]+)(?:\|[^\]]*)?\]\]/g, (_, w: string) => w.trim())
+    .replace(/\\\[([\s\S]*?)\\\]/g, (_, m: string) => `\\(${m.trim()}\\)`)
+    .split(/(\\\([\s\S]*?\\\))/)
+    .map((t, i) => (i % 2 ? t : t.replace(/(\*{1,2})(?=\S)([^*\n]+?)\1/g, '$2').replace(/^> ?/gm, '')))
+    .join('')
+    .trim()
 // The block widgets, from the registry (lib/widgets.ts).
 const MARKER = new RegExp(`^\\{\\{\\s*(${BLOCKS.join('|')}):\\s*([^}]*)\\}\\}\\s*$`, 'gm')
 
@@ -236,12 +251,13 @@ function sentences(line: string): string[] {
 }
 
 export function parts(src: string, streaming = false): Part[] {
-  src = braced(src)
+  src = braced(src).replace(ONE_LINE, '{{edit}}\n$1\n{{/edit}}')
   // While a reply streams, a marker can be half-written: hide it until it's
-  // whole. A problem still being written shows in its card as it comes.
+  // whole. A card still being written fills as it comes.
   if (streaming) {
     src = src.replace(/\{\{[^}]*\}?$/, '')
-    if (/^\{\{\s*problem\s*\}\}\s*$/m.test(src) && !/^\{\{\s*\/problem\s*\}\}\s*$/m.test(src.slice(src.lastIndexOf('{{problem')))) src += '\n{{/problem}}'
+    const card = [...src.matchAll(/^\{\{\s*(\/?)(problem|edit)\s*\}\}\s*$/gm)].at(-1)
+    if (card && !card[1]) src += `\n{{/${card[2]}}}`
   }
   // A note that the tutor read a tool (worker/index.ts), for its own history.
   src = src.replace(/^<used [^>]*\/>\n?/gm, '')
@@ -267,26 +283,26 @@ export function parts(src: string, streaming = false): Part[] {
   const pushText = (t: string) => {
     if (t.trim()) out.push({ kind: 'text', html: markdown(t) })
   }
-  const textAndProblems = (t: string) => {
+  const textAndCards = (t: string) => {
     let last = 0
-    for (const m of t.matchAll(PROBLEM)) {
+    for (const m of t.matchAll(CARD)) {
       text(t.slice(last, m.index))
       // A widget the tutor put inside the card is drawn right under it.
-      const said = m[1].replace(MARKER, '').trim()
-      if (said) out.push({ kind: 'problem', html: markdown(said) })
-      text((m[1].match(MARKER) ?? []).join('\n'))
+      const said = m[2].replace(MARKER, '').trim()
+      if (said) out.push(m[1] === 'edit' ? { kind: 'edit', html: markdown(said), text: typedText(said) } : { kind: 'problem', html: markdown(said) })
+      text((m[2].match(MARKER) ?? []).join('\n'))
       last = m.index! + m[0].length
     }
     text(t.slice(last))
   }
   let last = 0
   for (const m of src.matchAll(PASSAGE)) {
-    textAndProblems(src.slice(last, m.index))
+    textAndCards(src.slice(last, m.index))
     const a = attrs(m[1])
     out.push({ kind: 'passage', story: a.story, n: Number(a.n), of: Number(a.of), title: a.title, en: a.en, lines: m[2].split('\n').filter((l) => l.trim()).map(sentences) })
     last = m.index! + m[0].length
   }
-  textAndProblems(src.slice(last))
+  textAndCards(src.slice(last))
   return out
 }
 
@@ -312,15 +328,13 @@ export function mine(src: string): Array<{ kind: 'plain' | 'show' | 'blanks' | '
 // the widget goes. One they didn't use stays, since what they typed instead is
 // often about it.
 const letters = (s: string) => s.replace(/\]\([^)]*\)/g, '').replace(/[^\p{L}\p{M}\p{N}]/gu, '')
-// Moved words are the same letters in another order.
-const sorted = (s: string) => [...letters(s).toLowerCase()].sort().join('')
 export function answers(ps: Part[], said = ''): Set<number> {
   const out = new Set<number>()
   for (const a of mine(said)) {
     const kind = a.kind === 'show' ? 'tool' : a.kind
     if (kind !== 'tool' && kind !== 'blanks' && kind !== 'drill') continue
     const same = (p: Part) =>
-      p.kind === 'tool' ? (p.task.tool === 'move' ? sorted(p.task.text) === sorted(a.text) : letters(p.task.text) === letters(a.text))
+      p.kind === 'tool' ? letters(p.task.text) === letters(a.text)
       : p.kind === 'blanks' ? letters(p.body) === letters(a.text.replace(/\*[^*]+\*/g, ''))
       : p.kind === 'drill' && a.text.includes(p.body.split(/[|=]/)[0].trim())
     const all = ps.flatMap((p, i) => (p.kind === kind && !out.has(i) ? [i] : []))

@@ -4,7 +4,6 @@
 //   {{pick: adjectives | The old dog barked at the mailman.}}
 //   {{bracket: subject, predicate | My little sister broke the window.}}
 //   {{label: how, when, where | He often shouts here.}}
-//   {{move: Turn it into a question | the old dog is barking?}}   (lib/move.ts)
 //   {{split: syllables | rabbit napkin elephant}}
 //   {{stress: e|con|o|my his|tor|i|cal}}     already split: tap one part
 //   {{letters: root letters | מכתב}}          tap letters inside the words
@@ -20,7 +19,7 @@
 
 import { letters, wholeLetters } from './hebrew'
 
-export type Tool = 'pick' | 'bracket' | 'split' | 'stress' | 'letters' | 'label' | 'move'
+export type Tool = 'pick' | 'bracket' | 'split' | 'stress' | 'letters' | 'label'
 export interface Task {
   tool: Tool
   labels: string[] // what to pick, the labels for groups, or what to split into
@@ -48,8 +47,6 @@ export function task(tool: Tool, body: string): Task {
   if (tool === 'stress') return { tool, labels: [], text: body.trim() }
   const i = body.indexOf('|')
   const head = i < 0 ? '' : body.slice(0, i)
-  // A move's head is the task, which can have commas in it.
-  if (tool === 'move') return { tool, labels: [head.trim()].filter(Boolean), text: (i < 0 ? body : body.slice(i + 1)).trim() }
   return { tool, labels: head.split(',').map((l) => l.trim()).filter(Boolean), text: (i < 0 ? body : body.slice(i + 1)).trim() }
 }
 

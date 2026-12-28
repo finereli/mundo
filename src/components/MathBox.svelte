@@ -27,8 +27,9 @@
     pad = $bindable(false),
     placeholder = '',
     letters = [],
+    quoted,
     onenter,
-  }: { value?: string; on?: boolean; pad?: boolean; placeholder?: string; letters?: string[]; onenter?: () => void } = $props()
+  }: { value?: string; on?: boolean; pad?: boolean; placeholder?: string; letters?: string[]; quoted?: () => string | undefined; onenter?: () => void } = $props()
 
   const touch = matchMedia('(hover: none) and (pointer: coarse)').matches
   function read(text: string) {
@@ -218,6 +219,18 @@
         show()
         return
       }
+      // > at the start of a line copies the tutor's words to change into the
+      // box (Chat.svelte, quoteKey). In math it's a >.
+      const b = d.before
+      if (e.key === '>' && !d.inMath && !d.sel && (!b || (b.t === 'tx' && b.c === '\n'))) {
+        const text = quoted?.()
+        if (text) {
+          e.preventDefault()
+          d.paste(text)
+          show()
+          return
+        }
+      }
       if (e.key === '/' && d.slash()) {
         e.preventDefault()
         show()
@@ -391,6 +404,17 @@
     f()
     focus()
     show()
+  }
+  // Words from a card, on a line of their own under anything there already.
+  export function add(text: string) {
+    act(() => {
+      d.tidy() // a formula they opened and left empty
+      d.end()
+      const at = d.doc.length
+      d.replace(at, at, at ? '\n' : '')
+      d.paste(text)
+    })
+    if (typingPad) toKeyboard()
   }
   // On a phone it opens the keypad, and from the keypad it goes back to
   // their words and the phone's keyboard.

@@ -13,7 +13,6 @@
   import NumberLine from './NumberLine.svelte'
   import Graph from './Graph.svelte'
   import Blanks from './Blanks.svelte'
-  import Move from './Move.svelte'
   import Drill from './Drill.svelte'
   import { same } from '../lib/widgets'
   import { dirOf, dress } from '../lib/hebrew'
@@ -144,6 +143,48 @@
     return true
   }
 
+  // Edit on a card ({{edit}}) copies its words into the box, on a line of
+  // their own under anything there already, or at the caret (> below).
+  function quote(text: string, at = draft.length) {
+    if (math) return mbox?.add(text)
+    const ta = box?.querySelector('textarea')
+    if (!ta) return
+    const now = typing ? typed.final(typing) : draft
+    if (at >= draft.length) at = now.length
+    const before = now.slice(0, at)
+    const head = before && !before.endsWith('\n') ? `${before}\n${text}` : before + text
+    const all = head + now.slice(at)
+    // These letters are as they should be: only what they type is converted.
+    typed.load(all)
+    draft = all
+    ta.focus() // now, or an iPhone won't open its keyboard
+    tick().then(() => {
+      ta.setSelectionRange(head.length, head.length)
+      ta.scrollTop = ta.scrollHeight
+    })
+  }
+  // The last words the tutor gave them to change.
+  function lastEdit(): string | undefined {
+    for (let i = msgs.length - 1; i >= 0; i--) {
+      if (msgs[i].role !== 'assistant' || !/\bedit\b/.test(msgs[i].content)) continue
+      const p = parts(msgs[i].content).findLast((p) => p.kind === 'edit')
+      if (p) return p.text
+    }
+  }
+  // On a computer > at the start of a line does what Edit does, as > quotes in
+  // markdown. Anywhere else it's a >, and so it is when there's nothing to copy.
+  function quoteKey(e: KeyboardEvent): boolean {
+    if (touch || e.key !== '>' || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return false
+    const el = e.target as HTMLTextAreaElement
+    const at = el.selectionStart
+    if (at !== el.selectionEnd || (at && el.value[at - 1] !== '\n')) return false
+    const text = lastEdit()
+    if (!text) return false
+    e.preventDefault()
+    quote(text, at)
+    return true
+  }
+
   // Follow the reply as it streams, unless they've scrolled up to read.
   function nearBottom() {
     return !list || list.scrollHeight - list.scrollTop - list.clientHeight < 120
@@ -236,7 +277,7 @@
   const sendTaps = (t: string) => (tapped.includes(t) ? send() : send(draft.trim() ? `${t}\n${draft.trim()}` : t))
 
   function onKey(e: KeyboardEvent) {
-    if (slash(e)) return
+    if (slash(e) || quoteKey(e)) return
     if (e.key !== 'Enter' || e.isComposing || touch || e.shiftKey || e.altKey) return
     e.preventDefault()
     send()
@@ -317,7 +358,17 @@
     {#if p.kind === 'text'}{@html p.html}
     {:else if p.kind === 'passage'}<Passage {p} />
     {:else if p.kind === 'problem'}<div class="problem">{@html p.html}</div>
-    {:else if p.kind === 'tool' && p.task.tool === 'move'}<Move task={p.task} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} onsend={sendTaps} />
+    {:else if p.kind === 'edit'}
+      <div class="problem edit">
+        <div>{@html p.html}</div>
+        {#if !streaming}
+          <!-- On a computer, a tip on hover: > does the same from the keyboard. -->
+          <span class="key-wrap">
+            <button class="edit-btn" onpointerdown={(e) => e.preventDefault()} onclick={() => quote(p.text)}>Edit</button>
+            <span class="tip" role="tooltip">Copy to your answer <kbd>&gt;</kbd></span>
+          </span>
+        {/if}
+      </div>
     {:else if p.kind === 'tool'}<Sentence task={p.task} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} onsend={sendTaps} />
     {:else if p.kind === 'show'}<Sentence show={p.text} />
     {:else if p.kind === 'blanks'}<Blanks body={p.body} gone={used.has(k)} live={choose} onanswer={(t) => (taps[k] = t)} typing={inBlank} onslash={lang?.translit?.off ? undefined : slash} onsend={sendTaps} />
@@ -414,7 +465,7 @@
         {#if math}
         <!-- Leaving for another course, the box writes its text once more as it
              closes; by then the draft is the other course's. -->
-        <MathBox bind:this={mbox} bind:value={() => draft, (v) => math && (draft = v)} bind:on={mathOn} bind:pad letters={padLetters} placeholder="Your answer…" onenter={() => !touch && send()} />
+        <MathBox bind:this={mbox} bind:value={() => draft, (v) => math && (draft = v)} bind:on={mathOn} bind:pad letters={padLetters} placeholder="Your answer…" quoted={lastEdit} onenter={() => !touch && send()} />
         {:else}
         <AutoTextarea
           bind:value={draft}
@@ -612,6 +663,10 @@
   .msg :global(.passage) { max-width: 100%; }
   /* A problem to work out, in a card that stands out from the talk (widgets.ts, problem). */
   .problem { margin: 0.5em 0 0.7em; padding: 10px 14px; border: 1.5px solid color-mix(in srgb, var(--text-secondary) 45%, transparent); border-radius: 10px; background: var(--bg-surface); font-size: 1.06em; }
+  /* Words to change (edit): the same card, with a button that copies them to the box. */
+  .edit { display: flex; align-items: center; gap: 12px; }
+  .edit > div { flex: 1; min-width: 0; }
+  .edit-btn { min-height: 36px; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 999px; background: none; color: var(--accent-text); font: inherit; font-size: 0.9rem; cursor: pointer; }
   .problem:last-child { margin-bottom: 0; }
   .problem :global(p) { margin: 0 0 0.5em; }
   .problem :global(p:last-child), .problem :global(ul:last-child), .problem :global(ol:last-child) { margin-bottom: 0; }

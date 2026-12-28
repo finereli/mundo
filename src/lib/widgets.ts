@@ -10,6 +10,10 @@
 // reply's widget is live; the app never grades. The one exception is a drill,
 // where the app marks each answer, since they need to know at once.
 //
+// Learners answer in two ways, by pointing (words, letters, labels, spots on a
+// graph) or by writing (the box, blanks, a text to edit). Before adding a
+// widget, see whether one of those already does it.
+//
 // A new widget: an entry here, a component that draws it (see Chat.svelte's
 // reply snippet), and its name in the courses that use it. One that needs more
 // room than a message has puts a button there and opens in a Popup.svelte.
@@ -70,14 +74,6 @@ export const WIDGETS: Record<string, Widget> = {
     place: 'block',
     tutor: () =>
       `{{label: how, when, where, how often | My neighbour often shouts angrily here.}}: they tap a word, then pick what it is from the labels you list, for as many words as they like. Use it when the question is what each word does or which question it answers, so they don't type out a list. List a label they shouldn't need too, when the list would give the answer away. For a group of words, use {{bracket}}.`,
-  },
-  move: {
-    name: 'move',
-    place: 'block',
-    tutor: () =>
-      `{{move: Turn it into a yes-or-no question | the two girls from my class were laughing?}}: they tap a word, then the place it goes, and they can keep a version and try more before they send. Use it whenever the answer is the same words in another order (a statement into a question, a word that can go in several places, two clauses the other way around), because typing a sentence again to move one word is a chore and teaches nothing. When they have to come up with words of their own, let them write.
-  Before the | goes the task, in a few words. Every word moves by itself. Square brackets make several words move as one: {{move: Put the news last | [the roof fell in] [while I was making tea].}}. Brackets show them the group, so leave them out when finding it is the point, as it is with the subject in a question. Write the first word small unless it's a name or *I*, since the app puts the capital on whichever word comes first, and end with the mark the finished sentence needs, since that one stays put. They can add a comma or take one out, so if the comma is the question, leave it to them.
-  Each version comes back as a {{show}} line, in the order they made them. Moving is only half of it: ask what they noticed, in your message or once you see what they did.`,
   },
   letters: {
     name: 'letters',
@@ -140,6 +136,13 @@ ${STYLE.replace(/^/gm, '    ')}
     place: 'around',
     tutor: () =>
       `{{problem}} and {{/problem}}, each on a line of its own, put the problem between them in a bordered card, so it stands out from the talk around it: the whole problem, the situation and the question ("Two omelets, three people. How much does each get?"), with math, lists and new lines as anywhere else. Use it for a problem they're to work out, one card at a time; keep explanations, hints and praise outside it. They answer in the box as usual.`,
+  },
+  edit: {
+    name: 'edit',
+    place: 'around',
+    tutor: () =>
+      `{{edit}} and {{/edit}}, each on a line of its own, put a sentence or a few lines between them in a bordered card with an Edit button, which copies the words into their box, so they change them there instead of typing them all again. Use it for anything they're to change: a statement to turn into a question, a word that can go in several places, clauses to swap, a verb to put in another tense, punctuation to add, a clumsy sentence to improve. Typing a sentence again to change one word of it is a chore and teaches nothing. When the words are the point (a sentence they build, or say again whole after a mistake), leave it out and let them write.
+  Only the words to change go inside, plain, with nothing highlighted; say what to do with them outside the card. Whatever they send comes back as an ordinary message, and they can press Edit again for another version.`,
   },
   drill: {
     name: 'drill',
@@ -205,5 +208,5 @@ export const same = (a: string, b: string) => {
 // [[choose: a | b]]: the app drew it as a word to hear, and a learner's first
 // lesson ended at a word they couldn't split. A widget's name and a colon
 // alone on a line is never a phrase to hear, so it's read as the widget.
-const SQUARE = new RegExp(`^\\[\\[\\s*((?:${[...BLOCKS, 'show'].join('|')}):[^\\[\\]\\n]*|/?problem|end)\\s*\\]\\][ \\t]*$`, 'gm')
+const SQUARE = new RegExp(`^\\[\\[\\s*((?:${[...BLOCKS, 'show', 'edit'].join('|')}):[^\\[\\]\\n]*|/?(?:problem|edit)|end)\\s*\\]\\][ \\t]*$`, 'gm')
 export const braced = (s: string) => s.replace(SQUARE, '{{$1}}')

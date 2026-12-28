@@ -293,15 +293,7 @@ those ten.
   well (one word off, one missing, a test to run, the sentence again).
   Brackets don't nest yet.
   `{{label: how, when, where | He often shouts here.}}` has them tap a word
-  and pick what it is, and `{{move: Turn it into a question | the old dog is
-  barking?}}` (`Move.svelte`, `src/lib/move.ts`) has them tap a word and then
-  the place it goes. Two learners had typed whole sentences again, ten times
-  between them, just to move a word: a question, two clauses the other way
-  around, *loudly* in every place it can go (December 2026). They can keep a
-  version and try another. Words in brackets move as one, but the tutor leaves
-  the brackets out when finding the group is the point. The app looks after the
-  capital, and they place the comma themselves, since that's often the
-  question. Writing sentences of their own stays typed: that's the thinking.
+  and pick what it is.
   `{{blanks: I ___ this music. | It was an ___ concert.}}` (`Blanks.svelte`)
   puts a box in each gap, so a learner types only the missing words: in a
   spelling lesson (December 2026) the tutor wrote gaps as underscores and
@@ -456,6 +448,23 @@ those ten.
   comes or goes, and `lib/keyboard.svelte.ts` waits for that to swap the two in
   the same frame. The keypad is as tall as their keyboard was, so the chat
   hardly moves. Back on Android puts it away, through `CloseWatcher`.
+- Words to change: `{{edit}}` and `{{/edit}}` put a sentence in the same card
+  as a math problem (below), with an Edit button that copies it into the box.
+  Two learners had typed whole sentences again, ten times between them, just
+  to move a word: a question, two clauses the other way around, *loudly* in
+  every place it can go (December 2026). The first answer was a widget for
+  moving words, with a comma button of its own. It was gone the next day: it couldn't
+  turn *The dog barked* into *Did the dog bark?*, and Eli saw a bottomless pit
+  of widgets, each for one exercise. Learners answer by pointing (words,
+  letters, labels, spots on a graph) or by writing (the box, blanks, a sentence
+  to edit), and moving words is writing with most of the words already there.
+  So before a new widget, see whether pointing or writing already does it, and
+  whether the need came up in several lessons. The tutor can't build one on the
+  fly either: a picture is only looked at, but anything they touch has to be
+  designed and tried. On a computer > at the start of a line copies the
+  latest card, as > quotes in markdown; while typing math it's a >. Every
+  course has it. A sentence they build, or say again after a mistake, stays
+  typed.
 - A problem in a card: `{{problem}}` and `{{/problem}}`, each on a line
   of its own, put the whole problem between them (the situation and the
   question) in a bordered card, so it stands out from the explanation and
