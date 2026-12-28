@@ -1,6 +1,6 @@
 // Replays a learner's conversation in a subject with different briefs, to
 // see what each tutor would have said at the turns that went wrong. It
-// builds the tutor's real request (subjectPrompt, reminder), without the
+// builds the tutor's real request (tutorPrompt, reminder), without the
 // <map> notes and timestamps, and reads the replies side by side.
 //
 // Bundle, then run (OR_KEY is an OpenRouter key):
@@ -11,7 +11,7 @@
 // "select seq, role, content from messages where user_sub = '...' and lang = '...' order by seq"`.
 // Each seq is a learner's message; the replay answers it. name=- runs with no brief.
 import { SUBJECTS } from '../../worker/subjects'
-import { subjectPrompt, reminder } from '../../worker/prompt'
+import { tutorPrompt, reminder } from '../../worker/prompt'
 import { readFileSync, writeFileSync } from 'node:fs'
 import briefs from './briefs'
 
@@ -44,7 +44,7 @@ for (const at of ats) {
       fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${process.env.OR_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'anthropic/claude-sonnet-5.6', max_tokens: 2000, messages: [{ role: 'system', content: subjectPrompt({ ...s, map }, 'the learner', '') }, ...turns] }),
+        body: JSON.stringify({ model: 'anthropic/claude-sonnet-5.6', max_tokens: 2000, messages: [{ role: 'system', content: tutorPrompt({ ...s, map }, 'the learner', '') }, ...turns] }),
       })
         .then((r) => r.json())
         .then((d: any) => void (results[`${at} ${name}`] = d.choices?.[0]?.message?.content ?? JSON.stringify(d).slice(0, 300)))

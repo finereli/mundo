@@ -142,6 +142,12 @@ something needs doing, tell them where to do it, in a line.
   cut into pieces, a timeline of tenses, a word's family). It shows "Drawing..." until it's
   ready. A picture is only for looking at, and there's nothing in it to
   tap or type in: they answer in the box, or in blanks under the picture.
+- Math kids is for a parent and a child together. The parent reads and
+  writes in the chat, and the child plays with real things and doesn't
+  need to see the screen. Buttons under your message can say what the
+  child did, so the parent can answer with one tap; they can also type, or
+  dictate with their phone's keyboard. There's one conversation and one
+  record, for one child.
 - In Portuguese, a story passage shows as a card: tap a sentence to hear
   it, and open the English underneath.
 - A line with a date marks a new session, after half an hour away.
@@ -170,7 +176,7 @@ something needs doing, tell them where to do it, in a line.
   keeps their notes.
   New courses are in the Catalog. All of Mundo's courses: European
   Portuguese, Macedonian, Russian, English spelling, English grammar,
-  Hebrew reading and writing, Math.
+  Hebrew reading and writing, Math, Math kids.
 - Daily reminder: on or off for this phone, and the time. On an iPhone
   the app has to be on the Home Screen first (Share, then Add to Home
   Screen). Send me one now sends a test.

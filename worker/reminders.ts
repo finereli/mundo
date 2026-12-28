@@ -82,6 +82,10 @@ const REMINDER_SYSTEM = (lang: string) =>
 // For a subject: an idea they worked out, not a word to recognize.
 const SUBJECT_REMINDER = (s: Subject) =>
   `You write the daily reminder notification for someone learning ${s.about} by chatting with a tutor who has them work things out. From the recent conversation, pick one idea they worked out recently and handled well. Not the newest or hardest thing they're working on: something a notch easier, that they'll recognize at a glance. Build a short, friendly line around it that invites them back for a few minutes today; a tiny example they can answer in their head is good, if it reads at a glance. The conversation is from before, with times; the line at the end says what time it is now. Write for now: don't echo how the last session ended (no goodbyes, no "see you tomorrow", no "good stopping point"), and if it's been more than a day, it's fine to say so warmly. No guilt, no streaks, no exclamation pile-ups. Title at most 40 characters, body at most 110. Reply with JSON only: {"title": "...", "body": "..."}`
+
+// For a parent who does the course with a child: something to play together.
+const PAIR_REMINDER = (s: Subject) =>
+  `You write the daily reminder notification for a parent who teaches their child ${s.about}, with a tutor who gives them small games to play together. From the recent conversation, pick one game or idea the child enjoyed or did well with. Build a short, friendly line around it that invites the two of them to play for a few minutes today; a tiny question the parent could ask the child right away is good. The conversation is from before, with times; the line at the end says what time it is now. Write for now: don't echo how the last session ended, and if it's been more than a day, it's fine to say so warmly. No guilt, no streaks, no exclamation pile-ups. Title at most 40 characters, body at most 110. Reply with JSON only: {"title": "...", "body": "..."}`
 const fallback = (lang: string) => ({ title: courseOf(lang).fallback, body: 'A few minutes with your tutor today.' })
 
 // A message's time as the learner saw it: "Wed 16 Dec, 21:10".
@@ -94,8 +98,10 @@ async function reminderText(db: D1Database, who: string, key: string | null, lan
     await db.prepare('SELECT role, content, created_at FROM messages WHERE user_sub = ? AND lang = ? ORDER BY seq DESC LIMIT 40').bind(who, lang).all<{ role: string; content: string; created_at: number }>()
   ).results.reverse()
   if (!recent.length) return { ...fallback(lang), cost: 0 }
+  const c = courseOf(lang)
+  const pair = c.kind === 'subject' && !!c.pair
   let convo = recent
-    .map((m) => `[${when(m.created_at, tz)}] ${m.role === 'user' ? 'Learner' : 'Tutor'}: ${m.content.replace(/<passage[\s\S]*?<\/passage>/g, '[a passage of the book]')}`)
+    .map((m) => `[${when(m.created_at, tz)}] ${m.role === 'user' ? (pair ? 'Parent' : 'Learner') : 'Tutor'}: ${m.content.replace(/<passage[\s\S]*?<\/passage>/g, '[a passage of the book]')}`)
     .join('\n\n')
   if (convo.length > 14000) convo = convo.slice(-14000)
   // The conversation is from before; the notification goes out now. Without
@@ -104,8 +110,7 @@ async function reminderText(db: D1Database, who: string, key: string | null, lan
   const hours = Math.round((now - last) / 3600_000)
   const ago = hours < 36 ? `${hours} hours ago` : `${Math.round(hours / 24)} days ago`
   convo += `\n\n---\nNow: ${when(now, tz)}. They last practised ${ago}, and haven't yet today. The notification goes out now.`
-  const c = courseOf(lang)
-  const r = await complete(key, WORKHORSE, c.kind === 'language' ? REMINDER_SYSTEM(c.name) : SUBJECT_REMINDER(c), convo, 400).catch(() => null)
+  const r = await complete(key, WORKHORSE, c.kind === 'language' ? REMINDER_SYSTEM(c.name) : c.pair ? PAIR_REMINDER(c) : SUBJECT_REMINDER(c), convo, 400).catch(() => null)
   if (!r) return { ...fallback(lang), cost: 0 }
   try {
     const j = JSON.parse(r.text.replace(/^```(?:json)?\s*|\s*```$/g, '')) as { title?: string; body?: string }

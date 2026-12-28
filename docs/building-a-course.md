@@ -40,6 +40,10 @@ knows every word by ear and none by eye: that's the Hebrew course
 (`subjects/he-read/`), which runs as a subject, since their ear has the
 answers. Write down what they have and what they lack before anything else.
 
+The one who writes in the chat isn't always the one who learns. In Math
+kids (`subjects/math-kids/`) a parent writes and a small child learns, so the
+tutor has its own prompt (`pairPrompt`), and the record is about the child.
+
 You don't need to test a learner before you build. We started the Hebrew
 course with a list of questions about one learner, and dropped it: the map
 starts from the beginning, the tutor finds out where someone is, and someone

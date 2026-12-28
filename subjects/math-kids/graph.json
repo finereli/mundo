@@ -1,0 +1,360 @@
+{
+  "stages": [
+    {
+      "name": "Numbers up to ten",
+      "about": "What it means to count, and seeing amounts without counting. Many children have most of this, and a game or two shows it.",
+      "concepts": [
+        {
+          "id": "count-things",
+          "name": "Counting things, one number for each",
+          "requires": [],
+          "note": "A handful of beans, a finger on each. Then \"so how many are there?\" A child who counts them all again hasn't yet seen that the last number they said is the answer. Then mix the beans around: how many now?"
+        },
+        {
+          "id": "see-small",
+          "name": "Seeing up to five without counting",
+          "requires": [
+            "count-things"
+          ],
+          "note": "Show three beans for a second and cover them. How many? Then four, then five, in a line, in a square, as on dice."
+        },
+        {
+          "id": "five-and-more",
+          "name": "Six to ten as five and some more",
+          "requires": [
+            "see-small"
+          ],
+          "note": "Fingers do this by themselves: a whole hand and two is 7. Show me 8 without counting. Then two rows of five beans."
+        },
+        {
+          "id": "neighbors",
+          "name": "What comes just after and just before",
+          "requires": [
+            "count-things"
+          ],
+          "note": "After 6? Before 6? Going back is much harder. If they run up from 1 under their breath, let them, and play it often. Stairs and board games are good for it."
+        },
+        {
+          "id": "count-from",
+          "name": "Starting to count in the middle",
+          "requires": [
+            "neighbors"
+          ],
+          "note": "Take turns: you say 4, I say 5. Then you stop and they go on alone. Up to ten first; later the same game goes past twenty."
+        },
+        {
+          "id": "write-digits",
+          "name": "Writing 0 to 9",
+          "requires": [
+            "count-things"
+          ],
+          "note": "Backwards digits are ordinary at this age. Zero is worth a moment: how many elephants are in this room?"
+        }
+      ]
+    },
+    {
+      "name": "What numbers are made of",
+      "about": "The heart of the course. The child splits numbers up to ten into parts and puts them back, until adding and taking away are two ways to look at one picture.",
+      "concepts": [
+        {
+          "id": "parts",
+          "name": "A number can be split and it's still the same number",
+          "requires": [
+            "five-and-more"
+          ],
+          "note": "Seven beans in two piles, any way they like. How many different ways can they find? Is it still seven? They should be the one who says so."
+        },
+        {
+          "id": "missing-part",
+          "name": "Finding the hidden part",
+          "requires": [
+            "parts"
+          ],
+          "note": "The hiding game: they count five beans, you hide some under a cup, they see the rest. How many are under it? Then they hide some from you. Go up a number when it's easy. It shows better than anything else which numbers they know and which they work out."
+        },
+        {
+          "id": "pairs-of-ten",
+          "name": "The pairs that make ten",
+          "requires": [
+            "missing-part",
+            "five-and-more"
+          ],
+          "note": "Ten fingers: fold down three, how many are up? These few pairs are worth knowing by heart, since adding past ten rests on them. Go fish for tens with cards, or a drawing of who each number's friend is."
+        },
+        {
+          "id": "joining",
+          "name": "Adding as putting together",
+          "requires": [
+            "parts"
+          ],
+          "note": "A story first: four ducks, and two more come. Then the same with beans, and only then 4 + 2 on paper, as a short way to write the story down. Have them tell a story for 3 + 5."
+        },
+        {
+          "id": "taking-away",
+          "name": "Taking away as finding what's left",
+          "requires": [
+            "missing-part",
+            "joining"
+          ],
+          "note": "The same beans the other way: six ducks, two fly off. A child who knows the hidden part already knows this. Write it after the story."
+        },
+        {
+          "id": "undoing-adding",
+          "name": "Adding and taking away undo each other",
+          "requires": [
+            "taking-away"
+          ],
+          "note": "Five, put two in, take two out. What will be there? Have them say before they look. Then one picture, 5 and 2 and 7, and every story they can tell about it."
+        },
+        {
+          "id": "any-order",
+          "name": "Adding in any order",
+          "requires": [
+            "joining"
+          ],
+          "note": "Two and then seven, or seven and then two? Turn the plate around. This is why they can start from the bigger number later."
+        },
+        {
+          "id": "same-as",
+          "name": "What = means",
+          "requires": [
+            "joining"
+          ],
+          "note": "Many children read = as \"the answer comes now\". Two plates: 5 here, 2 and 3 there, the same. Then 4 + 1 and 3 + 2, and 7 = 5 + 2."
+        }
+      ]
+    },
+    {
+      "name": "Ten as one thing",
+      "about": "Ten things can be held as one ten. The teens come from that, with their names and how we write them, which are the confusing part.",
+      "concepts": [
+        {
+          "id": "one-ten",
+          "name": "Ten things are one ten",
+          "requires": [
+            "pairs-of-ten"
+          ],
+          "note": "Ten sticks with a rubber band around them, made by the child. Is it ten or is it one? Both: ten sticks, one bundle. Let them open one and count when they doubt it, as often as they like."
+        },
+        {
+          "id": "teens",
+          "name": "Teens are a ten and some more",
+          "requires": [
+            "one-ten"
+          ],
+          "note": "A bundle and four sticks. Call it ten-four for now. Which is more, ten-three or ten-six? How many more to get to two bundles?"
+        },
+        {
+          "id": "teen-names",
+          "name": "The names of the teens",
+          "requires": [
+            "teens"
+          ],
+          "note": "Nobody can work these out, so just tell them: fourteen is ten-four said the wrong way around, and eleven and twelve are old words with funny names. Then a game: one says ten-six, the other says sixteen. Thirteen and fifteen are the odd ones, and thirteen and thirty sound alike."
+        },
+        {
+          "id": "write-teens",
+          "name": "Writing the teens",
+          "requires": [
+            "teen-names",
+            "write-digits"
+          ],
+          "note": "A card with 10 and small cards for 1 to 9: put the 4 over the zero and it's 14, with the ten hiding underneath. Then ask which sticks the 1 in 14 is about. If they point at one stick, go back to the bundle. A child who writes 41 is writing what they hear."
+        }
+      ]
+    },
+    {
+      "name": "Up to a hundred",
+      "about": "Tens and ones all the way up. Counting from anywhere comes from knowing how the numbers are built, more than from saying the list again.",
+      "concepts": [
+        {
+          "id": "count-tens",
+          "name": "Counting in tens",
+          "requires": [
+            "one-ten"
+          ],
+          "note": "Three bundles is three tens, thirty. Say three-ty and five-ty first if it helps, then the real names."
+        },
+        {
+          "id": "tens-and-ones",
+          "name": "Any number is some tens and some ones",
+          "requires": [
+            "count-tens",
+            "teens"
+          ],
+          "note": "Three bundles and five: 35. They build one for you to name, then the other way around. How many bundles are in 62?"
+        },
+        {
+          "id": "write-two-digits",
+          "name": "Writing two-digit numbers",
+          "requires": [
+            "tens-and-ones",
+            "write-teens"
+          ],
+          "note": "The cards again, 30 with 5 over the zero. Then 53 next to 35: same digits, so what's different? Build both."
+        },
+        {
+          "id": "count-anywhere",
+          "name": "Counting from any number up to a hundred",
+          "requires": [
+            "count-from",
+            "tens-and-ones"
+          ],
+          "note": "After 6, after 26, after 76: what stays the same? The hard spot is 29 or 59, so do it with sticks: one more makes a new bundle. Then backwards."
+        },
+        {
+          "id": "bigger-number",
+          "name": "Which number is bigger",
+          "requires": [
+            "write-two-digits"
+          ],
+          "note": "39 or 41? Why isn't the one with the 9 bigger? One of you thinks of a number and the other asks \"is it more than 50?\""
+        },
+        {
+          "id": "ten-more",
+          "name": "Ten more and ten less",
+          "requires": [
+            "tens-and-ones"
+          ],
+          "note": "34 and another bundle. What changed and what didn't? They can color it on a hundred chart they made."
+        }
+      ]
+    },
+    {
+      "name": "Adding and taking away in the head",
+      "about": "Ways to work it out, each from the parts they know. Quick recall comes later, from using them.",
+      "concepts": [
+        {
+          "id": "count-on",
+          "name": "Counting on from the bigger number",
+          "requires": [
+            "count-from",
+            "any-order"
+          ],
+          "note": "6 + 3 with six under a cup, so they can't count them. They know there are six. What's next? Then 2 + 7: which would they rather start from?"
+        },
+        {
+          "id": "doubles",
+          "name": "Doubles and almost doubles",
+          "requires": [
+            "joining"
+          ],
+          "note": "Dice, legs, two hands: 4 + 4. Children learn these early and like them. Then 4 + 5: what do you know that's close?"
+        },
+        {
+          "id": "through-ten",
+          "name": "Adding past ten by filling the ten",
+          "requires": [
+            "pairs-of-ten",
+            "teens"
+          ],
+          "note": "8 + 5: two rows of five boxes with 8 filled in. How many of the five does it need? What's left over? Ten and three. The parts, the pairs and the teens meet here, so it only goes well when those are there."
+        },
+        {
+          "id": "back-through-ten",
+          "name": "Taking away past ten",
+          "requires": [
+            "through-ten",
+            "taking-away"
+          ],
+          "note": "13 - 5: take three to get to ten, then two more. Some prefer to open the ten and take five from it. Either is good, so ask which they did."
+        },
+        {
+          "id": "how-many-more",
+          "name": "How many more: the difference",
+          "requires": [
+            "missing-part"
+          ],
+          "note": "You have 9, I have 6. How many more do you have? Line them up. No one took anything, and it's still 9 - 6. Counting up from 6 is often the easy way."
+        },
+        {
+          "id": "two-digit-adding",
+          "name": "Adding and taking away with tens and ones",
+          "requires": [
+            "ten-more",
+            "through-ten",
+            "back-through-ten"
+          ],
+          "note": "20 + 30 first, then 34 + 20, then 34 + 25, then 38 + 5, where a new bundle gets made. In the head or with sticks, not in columns. Then the same backwards, opening a bundle."
+        }
+      ]
+    },
+    {
+      "name": "Groups and sharing",
+      "about": "Multiplying and dividing with things in the hand, and the first fractions. After this a child is ready for the start of Math.",
+      "concepts": [
+        {
+          "id": "groups-as-things",
+          "name": "Counting in twos, fives and tens",
+          "requires": [
+            "one-ten",
+            "count-tens"
+          ],
+          "note": "Pairs of socks, hands, bundles. It's the same idea as the ten: a group is one thing, and there are still so many in it."
+        },
+        {
+          "id": "times",
+          "name": "Times as groups of the same size",
+          "requires": [
+            "groups-as-things",
+            "joining"
+          ],
+          "note": "Three plates with four strawberries each. How many? 4 + 4 + 4, and then 3 × 4 as the short way to write it."
+        },
+        {
+          "id": "rows",
+          "name": "Rows and columns: 3 × 4 is 4 × 3",
+          "requires": [
+            "times",
+            "any-order"
+          ],
+          "note": "Set beans in rows, or look at an egg carton. Then walk around to the other side of the table: how many rows now? Has anything changed?"
+        },
+        {
+          "id": "sharing",
+          "name": "Sharing out equally",
+          "requires": [
+            "times"
+          ],
+          "note": "Twelve crackers for three people. Then thirteen: what do we do with the last one?"
+        },
+        {
+          "id": "how-many-groups",
+          "name": "How many groups fit",
+          "requires": [
+            "sharing"
+          ],
+          "note": "Twelve crackers, four in each bag. How many bags? A different question from sharing, and the same 12 ÷ 4. Give both with the same numbers and ask what's alike."
+        },
+        {
+          "id": "undoing-times",
+          "name": "Times and sharing undo each other",
+          "requires": [
+            "rows",
+            "how-many-groups",
+            "undoing-adding"
+          ],
+          "note": "One picture, 3 rows of 4, and every story they can tell about it. Where have they seen this before, with adding?"
+        },
+        {
+          "id": "table-facts",
+          "name": "Working out times tables from ones they know",
+          "requires": [
+            "rows",
+            "doubles",
+            "ten-more"
+          ],
+          "note": "5 × 7 is half of 10 × 7. 6 × 7 is one more 7. 4 × 7 is double and double again. Which do they know already? It's most of the table."
+        },
+        {
+          "id": "half-quarter",
+          "name": "Halves and quarters as fair shares",
+          "requires": [
+            "sharing"
+          ],
+          "note": "Cut a sandwich in two. Are these halves if one is bigger? Then half of eight beans, and which is more, a half or a quarter? Many say the quarter, since 4 is more than 2."
+        }
+      ]
+    }
+  ]
+}

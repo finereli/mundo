@@ -8,8 +8,8 @@ from the very beginning), the experiment in `docs/ideas.md`, built in
 December 2026 after the Portuguese course app (since retired) felt like it wasn't making
 Eli think. Since then it also teaches subjects that aren't languages,
 anything a learner can work out by thinking and that we can lay out as a
-graph of concepts: English spelling, English grammar, math, and reading
-and writing Hebrew so far.
+graph of concepts: English spelling, English grammar, math, first math
+for a parent and a child together, and reading and writing Hebrew so far.
 
 Svelte 5 PWA on the pwa kit (shell, login, settings, updates in
 `shared/`, copied from Slow Reader with their `pwa-kit` headers), and a
@@ -367,7 +367,7 @@ those ten.
 - Math (`math`, 69 concepts in ten stages, `subjects/math/`): from
   fractions to algebra, functions and logarithms, for learners who know
   the four operations. Earlier math comes alongside learning to read, and
-  a chat doesn't suit it. Geometry and trigonometry rest on other ideas
+  a chat with the child doesn't suit it, so that's Math kids (below), with a parent. Geometry and trigonometry rest on other ideas
   and will be a course of their own. The brief's choices, from Eli: every
   rule is derived from a situation (two omelets for three people before
   \(\frac{2}{3}\), "how many halves fit in 3?" before dividing
@@ -428,6 +428,28 @@ those ten.
   comes back into the box from its LaTeX. A MathLive panel over the
   keyboard was tried first, and Eli found it clunky: he wanted the math in
   the box itself, and one line, not several.
+- Math kids (`math-kids`, 38 concepts in six stages, `subjects/math-kids/`,
+  December 2026): first math, from counting to the four operations, where
+  Math starts. It's for a parent and a child together, which is a new kind
+  of course (`pair` in `worker/subjects.ts`, `pairPrompt` in
+  `worker/prompt.ts`). The child can't read yet, and Eli didn't want a
+  small child alone with an app: studying is when a child has a parent's
+  whole attention, and that's worth more to them than the math. So the
+  tutor talks to the parent and gives one thing to do at a time, enough for
+  a few minutes with the phone down, and the parent says what the child
+  did. What the other tutors hide (the answer) is in the open here. What
+  the tutor has to protect instead is the parent's attention, so the
+  reminder after each message is about being read at a glance. The
+  parent often has their hands full, so `{{choose}}` buttons may answer the
+  tutor's question here, worded as what a parent would see (*Counted from
+  1*, *Just knew*), which also tells them what to look for. The record is
+  the child's: explaining an idea to the parent doesn't count as explained.
+  The summaries and the reminder know that the one who writes isn't the one
+  who learns. The map puts what numbers are made of before sums, and
+  bundles of ten before the names of the teens, since a child can count to
+  a hundred as a song and not know that 14 is a ten and four. One
+  conversation is one child, so a family with two would need more. Opus wrote the map, and nobody has
+  reviewed it.
 - The math keypad (`Keypad.svelte`, December 2026): a phone puts letters,
   digits and symbols on different screens, and Eli found writing
   (x − a)(x + a) = x² + ax − ax − a² there terrible. The row of keys over the

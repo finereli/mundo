@@ -4,4 +4,5 @@ import enWords from '../../subjects/en-words/brief.md'
 import heRead from '../../subjects/he-read/brief.md'
 import enSentences from '../../subjects/en-sentences/brief.md'
 import math from '../../subjects/math/brief.md'
-export default { 'en-words': enWords, 'en-sentences': enSentences, 'he-read': heRead, math } as Record<string, string>
+import mathKids from '../../subjects/math-kids/brief.md'
+export default { 'en-words': enWords, 'en-sentences': enSentences, 'he-read': heRead, math, 'math-kids': mathKids } as Record<string, string>

@@ -11,6 +11,8 @@ import sentencesBrief from '../subjects/en-sentences/brief.md'
 import sentencesGraph from '../subjects/en-sentences/graph.json'
 import mathBrief from '../subjects/math/brief.md'
 import mathGraph from '../subjects/math/graph.json'
+import mathKidsBrief from '../subjects/math-kids/brief.md'
+import mathKidsGraph from '../subjects/math-kids/graph.json'
 import hebrewBrief from '../subjects/he-read/brief.md'
 import hebrewGraph from '../subjects/he-read/graph.json'
 import type { Idea } from './record'
@@ -38,6 +40,9 @@ export interface Subject {
   hearing?: string
   rtl?: boolean // written right to left (src/lib/hebrew.ts)
   about: string // "English words: spelling, syllables and roots"
+  // For a parent and a child together: the parent chats, the child learns
+  // (pairPrompt in worker/prompt.ts).
+  pair?: boolean
   learner: (name: string) => string
   brings: string // what the learner already has that settles the answers
   example: string // one turn of the method, for the prompt
@@ -227,5 +232,35 @@ They can type Hebrew with a Hebrew keyboard, which is a setting on their phone o
       small: 'On a phone, tap ∑ next to the box for the math keys. On a computer, a number or / starts math: / makes a fraction from what you just typed, ^ a power, and a space steps out of either.',
     },
     fallback: 'A problem or two today?',
+  },
+  'math-kids': {
+    kind: 'subject',
+    code: 'math-kids',
+    name: 'Math kids',
+    blurb: 'First math for a parent and a child together, from counting to times tables. You get the games, one at a time.',
+    pair: true,
+    about: 'first math, from counting to the four operations',
+    learner: (name) =>
+      `${name} is the parent, or whoever is sitting with the child, and is the one you're talking to. They know the math and may never have thought about how anyone learns it. The child is about four to eight, may not read yet, and doesn't see this chat.`,
+    brings: '',
+    example:
+      'Tutor: "Let\'s see which numbers they know from the inside. Put out 6 beans and count them together. Close your hand over some and ask how many are hiding. Start with 2 hidden, then 4, then 3, and let them hide some from you too. Watch how they get it: do they just know, count up from what they see, or guess? A few rounds, then tell me." The parent writes that 2 was instant, and for 4 the child counted on fingers and said 3. Tutor: "So 6 as 4 and 2 is easy one way around and not the other. That\'s common. Same game, 6 beans, but before you hide any, have them split the beans in two piles and tell you what they see. Then hide one of the piles."',
+    widgets: ['picture', 'choose', 'end'],
+    writing: `When you've given them something to try, you can offer {{choose: ...}} buttons for what the child did, since the parent may have one hand full of beans. This is the one place where buttons do answer your question. Word them as what a parent would see, not as a score, and make them the differences you'd plan from: {{choose: Knew it right away | Counted from 1 | Counted on from 6 | Got lost}}. They can always write more, and the child's own words tell you the most, so ask for those when it matters.
+A picture can be for the parent (how to lay out the sticks) or for the child to look at together. Say which. Real things on the table are better whenever they have them.`,
+    map: map(mathKidsBrief, mathKidsGraph as Graph),
+    nodes: nodes(mathKidsGraph as Graph),
+    topics: [
+      { label: 'Start from the beginning', hint: 'A few games to see where your child is, then the ideas in order' },
+      { label: 'Something they get stuck on', hint: 'The teens, taking away, writing numbers' },
+      { label: 'Just a game today', hint: 'Something light, with numbers they already know' },
+      { label: 'Out in the world', hint: 'Cooking, shopping, a walk or a car ride' },
+    ],
+    intro: {
+      title: 'Hello!',
+      body: "This one is for the two of you. You read and write here, and your child plays with real things, like beans and sticks. Your tutor gives you one small thing to do together. Put the phone down and try it, then say what happened and you'll get the next one.",
+      small: 'Have about 20 small things ready, like beans or buttons, plus a cup, paper and pencils. A quarter of an hour is plenty.',
+    },
+    fallback: 'A number game today?',
   },
 }
