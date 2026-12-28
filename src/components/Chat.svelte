@@ -287,8 +287,33 @@
   // A tap on a word to hear.
   function onClick(e: MouseEvent) {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button.say')
-    if (b?.dataset.say) tutor.say(b.dataset.say)
+    if (b?.dataset.say) return tutor.say(b.dataset.say)
+    const r = (e.target as HTMLElement).closest<HTMLButtonElement>('button.remind')
+    if (r) remind(r)
   }
+
+  // The name of an idea opens its reminder in a small card next to it, so the
+  // question stays in sight ({{remind}} in lib/widgets.ts). The browser closes
+  // it on a tap anywhere else, the name included, or on Escape.
+  let card = $state<HTMLDivElement>()
+  let about = $state('')
+  let closed: { by: HTMLElement | null; at: number } = { by: null, at: 0 }
+  let opener: HTMLElement | null = null
+  async function remind(r: HTMLButtonElement) {
+    if (closed.by === r && Date.now() - closed.at < 400) return
+    about = r.dataset.remind ?? ''
+    opener = r
+    await tick()
+    if (!card) return
+    card.showPopover()
+    const at = r.getClientRects()[0]
+    const { offsetWidth: w, offsetHeight: h } = card
+    card.style.left = `${Math.max(12, Math.min(at.left, innerWidth - w - 12))}px`
+    card.style.top = `${at.bottom + 6 + h < innerHeight - 12 ? at.bottom + 6 : Math.max(12, at.top - h - 6)}px`
+  }
+  // Tapping a name in a message shouldn't close the phone's keyboard, which
+  // would move the message out from under the card.
+  const keepFocus = (e: PointerEvent) => (e.target as HTMLElement).closest('button.remind') && e.preventDefault()
 
   // Sessions: Done for today asks the tutor for a short recap and draws the
   // session's end; coming back, a button starts the next one. The tutor knows
@@ -390,8 +415,11 @@
   </Popup>
 {/if}
 
+<!-- Named by the tutor's own words, in the message it opens from. -->
+<div class="msg reminder" popover="auto" bind:this={card} role="dialog" tabindex="-1" aria-label="Reminder" onclick={onClick} onkeydown={() => {}} onbeforetoggle={(e) => e.newState === 'closed' && (closed = { by: opener, at: Date.now() })}>{@html about}</div>
+
 <div class="chat">
-  <div class="list" bind:this={list} onclick={onClick} role="presentation">
+  <div class="list" bind:this={list} onclick={onClick} onpointerdown={keepFocus} onscroll={() => card?.matches(':popover-open') && card.hidePopover()} role="presentation">
     {#if !account.user}
       <div class="intro">
         <h2>Learn by working it out.</h2>
@@ -650,6 +678,36 @@
   /* Numbered words sit on one line, so each gets room for a thumb. */
   .msg :global(button.say.num) { font-style: normal; text-decoration: none; padding: 6px 10px; margin: 2px 6px 2px 0; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 8px; }
   .msg :global(button.say:active) { background: color-mix(in srgb, #1f8a4c 15%, transparent); }
+  /* An idea with a reminder behind it: blue, since it's a control. */
+  .msg :global(button.remind) {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    color: var(--accent-text);
+    font: inherit;
+    text-align: start;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    user-select: text;
+  }
+  .reminder {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(360px, calc(100vw - 24px));
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+  }
+  .reminder:focus { outline: none; }
   .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
   .choice {
     padding: 8px 14px;

@@ -487,6 +487,16 @@ those ten.
   latest card, as > quotes in markdown; while typing math it's a >. Every
   course has it. A sentence they build, or say again after a mistake, stays
   typed.
+- Reminders: `{{remind: tag test | ...}}` in the middle of a sentence shows
+  the name of an idea, and a tap opens a small card next to it with the tutor's
+  reminder. In grammar the tutor kept saying "your tag test" and "try your two
+  tests", days after they came up, and Eli couldn't tell which ones it meant
+  (December 2026). Explaining the idea again in the message would do the
+  remembering for them; this way they try first and look only if they need to.
+  The tutor writes the reminder there and then, so it can use an example the
+  learner has seen, and we don't keep definitions. "Your rule" came from our
+  own prompt, which says that what they work out is theirs, so HOW YOU WRITE
+  now says to call an idea by its name. Every course has it but Math kids.
 - A problem in a card: `{{problem}}` and `{{/problem}}`, each on a line
   of its own, put the whole problem between them (the situation and the
   question) in a bordered card, so it stands out from the explanation and

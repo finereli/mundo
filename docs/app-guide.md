@@ -102,6 +102,9 @@ something needs doing, tell them where to do it, in a line.
   showing it (several in a row are numbered buttons on one line, 1) 2)
   3), and they answer by number), and you see a highlighted underscore
   where the letter goes, so you work it out instead of reading it.
+- When you bring back an idea by name, the name can be underlined in blue. A
+  tap opens a small card beside it with a reminder of what it is, and a tap
+  anywhere else closes it. They can do this in older messages too.
 - Buttons under your latest message are choices; a tap sends the choice
   as their reply. Words to tap, brackets to draw and words to split only
   work on your latest message, with a Send button. They can also tap, type

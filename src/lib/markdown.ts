@@ -46,7 +46,21 @@ const way = (s: string) => {
   return dirOf(seen) ? ' dir="rtl"' : ''
 }
 
+// The name of an idea with a reminder behind it, {{remind: tag test | ...}}
+// (widgets.ts). The reminder can have marked letters in it. The page opens it
+// from the button (Chat.svelte), so it's kept there as HTML.
+const REMIND = /\{\{\s*remind:\s*([^|{}\n]{1,80})\|((?:[^{}\n]|\{\{[^{}\n]*\}\})+)\}\}/g
+
 function inline(s: string): string {
+  const reminders: string[] = []
+  s = s
+    .replace(REMIND, (_, name: string, about: string) => {
+      reminders.push(`<button type="button" class="remind" aria-haspopup="dialog" data-remind="${esc(inline(about.trim()))}">${inline(name.trim())}</button>`)
+      return `\u0006${reminders.length - 1}\u0006`
+    })
+    // One still being written, or with no reminder, is only the name.
+    .replace(/\{\{\s*remind:\s*([^|{}\n]*)\}\}/g, '$1')
+    .replace(/\{\{\s*remind:\s*([^|}\n]*)(?:[|}].*)?$/, '$1')
   // The words to hear come out first, so emphasis inside them can't break the button.
   const says: string[] = []
   s = s.replace(/\[\[([^\[\]\n]{1,300})\]\]/g, (_, t: string) => {
@@ -95,7 +109,7 @@ function inline(s: string): string {
       ? `<button type="button" class="say hidden" data-say="${t}">${esc(label || 'the word')}${SPEAKER}</button>`
       : `<button type="button" class="say" data-say="${t}"${way(shown)}>${esc(shown)}${SPEAKER}</button>`
   })
-  return putMath(dress(h))
+  return putMath(dress(h)).replace(/\u0006(\d+)\u0006/g, (_, i: string) => reminders[Number(i)])
 }
 
 // A paragraph; one that mixes Hebrew lines and English lines is split where
@@ -255,7 +269,7 @@ export function parts(src: string, streaming = false): Part[] {
   // While a reply streams, a marker can be half-written: hide it until it's
   // whole. A card still being written fills as it comes.
   if (streaming) {
-    src = src.replace(/\{\{[^}]*\}?$/, '')
+    src = src.replace(/\{\{(?!\s*remind:)[^}]*\}?$/, '')
     const card = [...src.matchAll(/^\{\{\s*(\/?)(problem|edit)\s*\}\}\s*$/gm)].at(-1)
     if (card && !card[1]) src += `\n{{/${card[2]}}}`
   }

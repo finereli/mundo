@@ -51,6 +51,12 @@ export const WIDGETS: Record<string, Widget> = {
     tutor: () =>
       `{{mark: ec[o]nomy}}: the word with the letters in square brackets highlighted, in the middle of a sentence. It's still the word, so the sentence has to read right without the highlight: name the letter too, as in "the *o* in {{mark: ec[o]nomy}}", never "the {{mark: ec[o]nomy}}" for the letter. Use it whenever you talk about particular letters, so they never have to count to find "the second o". {{mark: [e]c[o]nomy}} highlights both. When you ask which letter goes somewhere, highlighting it would give the answer, so put a blank there instead: {{mark: hum[_]n}}.`,
   },
+  remind: {
+    name: 'remind',
+    place: 'inline',
+    tutor: () =>
+      `the {{remind: tag test | Finish the sentence with a little question and see who it asks about. *The old dog is barking, isn't it?* The *it* is the dog, so *the old dog* is the subject.}}: the name of an idea they've met, in the middle of a sentence, with a reminder behind it. They see only the name, underlined, and a tap opens the reminder. Use it the first time in a sitting that a question rests on a rule, a test or a term from before. You have the whole conversation in front of you and they don't, so "the test" or "the two tests" leaves them wondering which. With the name and a reminder behind it, they get to try first, and look only if they need to. After that the name alone will do. Write the reminder the way you'd say it to them: a sentence or two on one line, then an example, if you can one they've already seen. It's about the idea, so don't let it answer what you're asking now. No | in it.`,
+  },
   choose: {
     name: 'choose',
     place: 'block',
@@ -209,4 +215,5 @@ export const same = (a: string, b: string) => {
 // lesson ended at a word they couldn't split. A widget's name and a colon
 // alone on a line is never a phrase to hear, so it's read as the widget.
 const SQUARE = new RegExp(`^\\[\\[\\s*((?:${[...BLOCKS, 'show', 'edit'].join('|')}):[^\\[\\]\\n]*|/?(?:problem|edit)|end)\\s*\\]\\][ \\t]*$`, 'gm')
-export const braced = (s: string) => s.replace(SQUARE, '{{$1}}')
+const REMIND = /\[\[\s*(remind:[^[\]\n]*)\]\]/g
+export const braced = (s: string) => s.replace(SQUARE, '{{$1}}').replace(REMIND, '{{$1}}')
