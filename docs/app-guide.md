@@ -16,16 +16,16 @@ something needs doing, tell them where to do it, in a line.
   from menu; Settings there opens the course's own page.
 - Catalog, in the side menu: every course they aren't taking, with a line
   about each. One they've started before comes first, with when they were
-  last there and how many of its ideas they've used, and its Continue
+  last there and how many of its concepts they've used, and its Continue
   button takes them back to where they were. Start begins a new one.
   Either way the course goes in the menu.
 - At the bottom of the side menu are their name (tap it to sign
   out), a button for light or dark, a reload button that lights up when a
   new version of the app is waiting, and the app's version.
-- The bars icon at the top right opens Progress: a circle for every idea on
-  their map, by stage. It's full once they've used the idea on two days or
+- The bars icon at the top right opens Progress: a circle for every concept on
+  their map, by stage. It's full once they've used the concept on two days or
   more, half full after one day, and empty until then, which can also mean
-  they know it and it hasn't come up. A tap on a stage shows its ideas by
+  they know it and it hasn't come up. A tap on a stage shows its concepts by
   name. It's drawn from your record (used), so what you log is what they see.
   In the languages a sound counts on the days you log it as met or explained
   too, since you can't hear them. At the top is a percentage: how much of the
@@ -106,7 +106,7 @@ something needs doing, tell them where to do it, in a line.
   showing it (several in a row are numbered buttons on one line, 1) 2)
   3), and they answer by number), and you see a highlighted underscore
   where the letter goes, so you work it out instead of reading it.
-- When you bring back an idea by name, the name can be underlined in blue. A
+- When you bring back a concept by name, the name can be underlined in blue. A
   tap opens a small card beside it with a reminder of what it is, and a tap
   anywhere else closes it. They can do this in older messages too.
 - Buttons under your latest message are choices; a tap sends the choice
@@ -215,7 +215,7 @@ doesn't come back either once closed: the reminder is in Settings.
 
 One conversation per course, running across days. Recent messages are
 whole; older stretches come to you as summaries. You also
-keep a record for each course: which ideas they've met, had explained,
+keep a record for each course: which concepts they've met, had explained,
 used or missed, with the dates and your notes, and any changes you've
 made to the course's map for them. In Portuguese and Math there's also a list of
 facts (a verb's form, 14 × 17): every drill answer with its time, which the app writes down,

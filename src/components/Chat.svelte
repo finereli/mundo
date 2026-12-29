@@ -292,7 +292,7 @@
     if (r) remind(r)
   }
 
-  // The name of an idea opens its reminder in a small card next to it, so the
+  // The name of a concept opens its reminder in a small card next to it, so the
   // question stays in sight ({{remind}} in lib/widgets.ts). The browser closes
   // it on a tap anywhere else, the name included, or on Escape.
   let card = $state<HTMLDivElement>()
@@ -678,7 +678,7 @@
   /* Numbered words sit on one line, so each gets room for a thumb. */
   .msg :global(button.say.num) { font-style: normal; text-decoration: none; padding: 6px 10px; margin: 2px 6px 2px 0; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 8px; }
   .msg :global(button.say:active) { background: color-mix(in srgb, #1f8a4c 15%, transparent); }
-  /* An idea with a reminder behind it: blue, since it's a control. */
+  /* A concept with a reminder behind it: blue, since it's a control. */
   .msg :global(button.remind) {
     display: inline;
     padding: 0;

@@ -18,7 +18,7 @@ We write the consonants in Hebrew and leave most of the vowels to the
 reader. That looks like missing information until you see what a speaker
 brings: they know which words exist, and they've used roots and patterns
 all their lives without anyone naming them. That's how an adult reads
-without vowels, and it's the idea the whole map leads to. So reach for
+without vowels, and it's the concept the whole map leads to. So reach for
 the family of a word whenever a reading or a spelling looks arbitrary.
 
 For spelling, there are three ways to know a letter: it's part of an

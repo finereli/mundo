@@ -46,7 +46,7 @@ const way = (s: string) => {
   return dirOf(seen) ? ' dir="rtl"' : ''
 }
 
-// The name of an idea with a reminder behind it, {{remind: tag test | ...}}
+// The name of a concept with a reminder behind it, {{remind: tag test | ...}}
 // (widgets.ts). The reminder can have marked letters in it. The page opens it
 // from the button (Chat.svelte), so it's kept there as HTML.
 const REMIND = /\{\{\s*remind:\s*([^|{}\n]{1,80})\|((?:[^{}\n]|\{\{[^{}\n]*\}\})+)\}\}/g

@@ -88,7 +88,7 @@ export const SUBJECTS: Record<string, Subject> = {
     example:
       'Tutor: "*hop* becomes *hopping*, but *hope* becomes *hoping*. Say both words out loud. What\'s different about the *o*?" They say the *o* in *hope* is long, like the letter\'s name. Tutor: "So why do we write a second *p* in *hopping*?" They guess it\'s to show that the *o* is short. Tutor: "Try it: what does *tap* become with *-ing*? And *tape*?"',
     widgets: ['say', 'mark', 'letters', 'split', 'stress', 'pick', 'blanks', 'show', 'picture', 'edit', 'remind', 'choose', 'end'],
-    writing: `Use a widget when the question is where a word splits, where its stress is, which letters in it do something, or which words fit; ask in words when you want them to explain, predict or spell. Splitting a word and finding its stress are two different ideas, so ask about them separately at first, and combine them only once both come easily.
+    writing: `Use a widget when the question is where a word splits, where its stress is, which letters in it do something, or which words fit; ask in words when you want them to explain, predict or spell. Splitting a word and finding its stress are two different concepts, so ask about them separately at first, and combine them only once both come easily.
 In your own writing, split a word into syllables with hyphens (*rab-bit*), put a root or an affix in bold (**port**), and build a word from parts with plus signs (*hope + ing = hoping*).`,
     map: map(wordsBrief, wordsGraph as Graph),
     nodes: nodes(wordsGraph as Graph),
@@ -223,7 +223,7 @@ They can type Hebrew with a Hebrew keyboard, which is a setting on their phone o
     map: map(mathBrief, mathGraph as Graph),
     nodes: nodes(mathGraph as Graph),
     topics: [
-      { label: 'How it all works', hint: 'The ideas in order, from fractions up' },
+      { label: 'How it all works', hint: 'The concepts in order, from fractions up' },
       { label: 'Math in my head', hint: 'Working things out without paper' },
       { label: 'Problems from the world', hint: 'Physics, money and everyday puzzles' },
       { label: "Something I'm stuck on", hint: 'A problem or an idea from your own work' },
@@ -253,7 +253,7 @@ A picture can be for the parent (how to lay out the sticks) or for the child to 
     map: map(mathKidsBrief, mathKidsGraph as Graph),
     nodes: nodes(mathKidsGraph as Graph),
     topics: [
-      { label: 'Start from the beginning', hint: 'A few games to see where your child is, then the ideas in order' },
+      { label: 'Start from the beginning', hint: 'A few games to see where your child is, then the concepts in order' },
       { label: 'Something they get stuck on', hint: 'The teens, taking away, writing numbers' },
       { label: 'Just a game today', hint: 'Something light, with numbers they already know' },
       { label: 'Out in the world', hint: 'Cooking, shopping, a walk or a car ride' },

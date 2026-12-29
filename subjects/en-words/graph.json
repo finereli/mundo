@@ -31,7 +31,7 @@
         { "id": "tch-dge", "name": "tch and dge", "requires": ["ck-k"], "note": "catch, fetch, badge, bridge against coach, bench, cage, huge. They can predict it from ck: after a single short vowel, the longer spelling." },
         { "id": "floss-rule", "name": "Doubled f, l, s and z", "requires": ["closed-syllable"], "note": "off, bell, miss, buzz: in a short word with a short vowel, we double a final f, l, s or z. Have them find the exceptions they know (bus, if, gas, yes)." },
         { "id": "word-endings", "name": "Letters English words don't end in", "requires": ["e-other-jobs"], "note": "Why day, boy, blue, have, judge? We rarely end an English word in i, u, v or j. Have them work out what we're avoiding with each ending, and find exceptions (taxi, menu, ski: mostly borrowed words)." },
-        { "id": "vowel-teams", "name": "Vowel pairs and where they go", "requires": ["word-endings"], "note": "rain and day, boil and boy, out and cow: ai, oi and ou in the middle, ay, oy and ow at the end. They can predict it from the word-endings idea." }
+        { "id": "vowel-teams", "name": "Vowel pairs and where they go", "requires": ["word-endings"], "note": "rain and day, boil and boy, out and cow: ai, oi and ou in the middle, ay, oy and ow at the end. They can predict it from the word-endings concept." }
       ]
     },
     {

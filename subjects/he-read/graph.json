@@ -2,7 +2,7 @@
   "stages": [
     {
       "name": "The letters",
-      "about": "Every letter arrives in words they say every day, so they have the sound before they see the shape. Someone who knows the letters can show it by reading one line, and then only the ideas here are worth stopping for.",
+      "about": "Every letter arrives in words they say every day, so they have the sound before they see the shape. Someone who knows the letters can show it by reading one line, and then only the concepts here are worth stopping for.",
       "concepts": [
         {"id": "first-letters", "name": "The first letters: ג ד ז ל מ נ ר", "requires": [], "note": "Three or four at a time, in words they can work out as soon as they have them: גמל, דגל, גדר, נמר, זמר. Tell them what each new letter sounds like, then let them read. We read from right to left."},
         {"id": "more-letters", "name": "More letters: ס צ ק ט ת י ו", "requires": ["first-letters"], "note": "סל, דלת, קיר, צל, ילד, טיל, ורד for the new ones, a few at a time. Then mix them with the first ones: תיק, קצת, צמיד. The ו and the י also stand for vowels, which they can wait to talk about."},

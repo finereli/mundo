@@ -2,7 +2,7 @@
   "stages": [
     {
       "name": "The core of a sentence",
-      "about": "What makes a sentence, and its two halves. They'll need to find the subject and the verb for every later idea.",
+      "about": "What makes a sentence, and its two halves. They'll need to find the subject and the verb for every later concept.",
       "concepts": [
         { "id": "sentence", "name": "What makes a sentence", "requires": [], "note": "Mix whole sentences with pieces (The dog barked. / Under the table. / Because it was late.) and ask which could stand on their own as something someone says. Let them say what the pieces are missing." },
         { "id": "subject-predicate", "name": "Subject and predicate", "requires": ["sentence"], "note": "The dog bit the man; the man bit the dog. Who's in trouble, and how do they know? Then split sentences into who or what it's about, and what's said about it." },
@@ -78,7 +78,7 @@
     },
     {
       "name": "Verb forms doing other jobs",
-      "about": "Verbs with -ing, -ed and to can act as nouns, adjectives and adverbs. The learner uses the word-jobs idea again here.",
+      "about": "Verbs with -ing, -ed and to can act as nouns, adjectives and adverbs. The learner uses the word-jobs concept again here.",
       "concepts": [
         { "id": "participle", "name": "Verb forms as adjectives (participles)", "requires": ["adjective", "perfect"], "note": "the broken window, the running water, a bored student and a boring teacher. What are broken and running here? Have them work out the difference between bored and boring." },
         { "id": "participial-phrase", "name": "Participle phrases", "requires": ["participle", "clause", "group-one-job"], "note": "Running down the hill, she tripped. Who was running? Have them build their own by joining two sentences: She ran down the hill. She tripped." },

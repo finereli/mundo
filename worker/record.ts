@@ -16,14 +16,14 @@ import type { Course } from './courses'
 import type { Tool } from './model'
 import { type NotifyEnv, notify } from './notify'
 
-// An idea on a course's map. What counts as one differs from course to
+// A concept on a course's map. What counts as one differs from course to
 // course, and the map shows it by example.
 export interface Idea {
   id: string
   name: string
   requires: string[]
   kind?: string // "word" in the languages' graphs: the tutor knows words, so they're left off the map
-  note?: string // how they meet it: examples, then the idea, then new cases
+  note?: string // how they meet it: examples, then the concept, then new cases
   stage?: string // the part of the course it's in, for the progress page
   sound?: boolean // heard, not typed: it counts on the days it came up
 }
@@ -54,7 +54,7 @@ export const line = (s: unknown, max: number) => (typeof s === 'string' && s.tri
 // ------------------------------------------------------------- the prompt
 
 const ideaLine = (id: string, name: string, needs: string[]) => `- ${id}: ${name}${needs.length ? ` (needs ${needs.join(', ')})` : ''}`
-// A course's map, for the prompt. A note can follow an idea: the examples
+// A course's map, for the prompt. A note can follow a concept: the examples
 // that lead to it, and the cases to try it on.
 export const mapLines = (ideas: Idea[]) => {
   const on = new Set(ideas.filter((i) => i.kind !== 'word').map((i) => i.id))
@@ -70,7 +70,7 @@ export const daysAgo = (day: string, today: string) => {
   return n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`
 }
 
-// One idea's entries, counted: "met on 3 days, never explained, used 14
+// One concept's entries, counted: "met on 3 days, never explained, used 14
 // times on 3 days, missed twice; first 12 days ago, last yesterday".
 function counted(rows: Row[], today: string): string {
   const of = (w: What) => rows.filter((r) => r.what === w)
@@ -92,7 +92,7 @@ const byIdea = (rows: Row[]) => {
   for (const r of rows) m.set(r.idea, [...(m.get(r.idea) ?? []), r])
   return m
 }
-const NOTES = 2 // the latest notes shown with an idea; idea_history has the rest
+const NOTES = 2 // the latest notes shown with a concept; idea_history has the rest
 
 export interface Record {
   before: string // up to yesterday, with the changes to the map: in the cached part of the prompt
@@ -133,10 +133,10 @@ const rowsOf = async (db: D1Database, sub: string, lang: string) =>
 const changesOf = async (db: D1Database, sub: string, lang: string) =>
   (await db.prepare('SELECT idea, name, needs, removed, why FROM map_changes WHERE user_sub = ? AND lang = ? ORDER BY created_at').bind(sub, lang).all<Change>()).results
 
-// Which entries count as progress: using an idea, or any time a sound came up.
+// Which entries count as progress: using a concept, or any time a sound came up.
 const COUNTS = (sound: boolean | undefined, what: What) => what === 'used' || (!!sound && what !== 'missed')
 
-// How far they've got in each course: the ideas on their map they've used at
+// How far they've got in each course: the concepts on their map they've used at
 // least once, of all of them. For the catalog, so it's rough on purpose:
 // someone who knew half the course already looks further back than they are.
 // The courses come as an argument, since they import this file.
@@ -156,9 +156,9 @@ export async function progress(db: D1Database, sub: string, courses: { [lang: st
   return out
 }
 
-// The progress page: every idea on their map, by stage, with how many days
+// The progress page: every concept on their map, by stage, with how many days
 // they've used it on. It only counts, like the rest: days say more than times,
-// since an idea used on several days has held overnight. A sound counts on the
+// since a concept used on several days has held overnight. A sound counts on the
 // days it came up: the tutor can't hear them, so it seldom logs one as used,
 // and most of the sounds would have stayed empty however well they read.
 export interface Stage {
@@ -187,7 +187,7 @@ export const LOG: Tool['definition'] = {
   function: {
     name: 'log_ideas',
     description:
-      "Write in this learner's record. The conversation gets summarized as it grows, so the record is what you'll plan from next week: which ideas they've met, which they understand, which they can use, and what got in the way. Log what you'd want to know then, whenever a message shows you something about an idea; the app adds up the days and the times. The map shows the size of an idea here. One that isn't on it can go in under an id of your own. They don't see it, so there's no need to mention it. Write your reply first and call this after it, in the same turn, so they aren't kept waiting.",
+      "Write in this learner's record. The conversation gets summarized as it grows, so the record is what you'll plan from next week: which concepts they've met, which they understand, which they can use, and what got in the way. Log what you'd want to know then, whenever a message shows you something about a concept; the app adds up the days and the times. The map shows the size of a concept here. One that isn't on it can go in under an id of your own. They don't see it, so there's no need to mention it. Write your reply first and call this after it, in the same turn, so they aren't kept waiting.",
     parameters: {
       type: 'object',
       properties: {
@@ -196,12 +196,12 @@ export const LOG: Tool['definition'] = {
           items: {
             type: 'object',
             properties: {
-              idea: { type: 'string', description: "The idea's id on the map." },
+              idea: { type: 'string', description: "The concept's id on the map." },
               what: {
                 type: 'string',
                 enum: [...WHAT],
                 description:
-                  'met: it was in something they read or said, and nobody has pointed at it yet. explained: the idea itself was put into words, by you or by them. used: they did it themselves, beyond saying back what you had just shown. missed: they reached for it and got it wrong, or needed it and could not.',
+                  'met: it was in something they read or said, and nobody has pointed at it yet. explained: the concept itself was put into words, by you or by them. used: they did it themselves, beyond saying back what you had just shown. missed: they reached for it and got it wrong, or needed it and could not.',
               },
               note: { type: 'string', description: "What a count can't say, in a line, when there is something: what confused them, what they said about it, how they worked it out." },
             },
@@ -218,7 +218,7 @@ const CHANGE: Tool['definition'] = {
   function: {
     name: 'change_map',
     description:
-      "Change this learner's own copy of the map; nobody else's changes. The map is our best guess at the ideas and what rests on what, and teaching someone shows where it's off for them: an idea that's really two, one we left out, one that rests on something they didn't have. Give an existing id to change it, or a new one to add it. They don't see this. As with the record, write your reply first.",
+      "Change this learner's own copy of the map; nobody else's changes. The map is our best guess at the concepts and what rests on what, and teaching someone shows where it's off for them: a concept that's really two, one we left out, one that rests on something they didn't have. Give an existing id to change it, or a new one to add it. They don't see this. As with the record, write your reply first.",
     parameters: {
       type: 'object',
       properties: {
@@ -236,7 +236,7 @@ const HISTORY: Tool['definition'] = {
   type: 'function',
   function: {
     name: 'idea_history',
-    description: 'Every entry in the record for one idea, with its date and note. The record you already have shows the counts and the latest notes; this is for when you want the whole story of one idea.',
+    description: 'Every entry in the record for one concept, with its date and note. The record you already have shows the counts and the latest notes; this is for when you want the whole story of one concept.',
     parameters: { type: 'object', properties: { idea: { type: 'string' } }, required: ['idea'] },
   },
 }
@@ -271,7 +271,7 @@ export class Notebook {
         quiet: true,
         run: (a) => {
           const idea = slug(a.idea)
-          if (!idea) return 'Which idea?'
+          if (!idea) return 'Which concept?'
           this.changes.push({ idea, name: line(a.name, 120), needs: Array.isArray(a.needs) ? a.needs.map(slug).filter(Boolean) : null, removed: a.remove === true, why: line(a.why, 300) })
           return 'Changed.'
         },

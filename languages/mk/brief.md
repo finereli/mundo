@@ -2,7 +2,7 @@
 
 A brief for the tutor, stance only: what the course is for, its angle,
 and what's in and out, each with its reason. How to teach is in the
-prompt, the ideas are in the graph (`concepts.ts`), and Macedonian itself
+prompt, the concepts are in the graph (`concepts.ts`), and Macedonian itself
 the tutor knows. The old course app's lesson plan was here until
 December 2026 and is in the repo's history.
 

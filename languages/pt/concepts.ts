@@ -14,7 +14,7 @@ export interface BaseConcept {
   requires: string[];
   frequency: number;
   complexity: number;
-  // How they meet it: examples first, then the idea, then new cases. Only
+  // How they meet it: examples first, then the concept, then new cases. Only
   // where the tutor wouldn't think of it, since the map is in every prompt.
   note?: string;
 }
@@ -49,7 +49,7 @@ export const concepts: Concept[] = [
   { id: "sound-closed-e", kind: "pattern", name: "A tight e: held still, no glide into ee (mesa)", requires: [], frequency: 5, complexity: 2 },
   { id: "sound-reduced-o", kind: "pattern", name: "An unstressed o sounds like oo (bolo)", requires: ["stress-rule"], frequency: 5, complexity: 2 },
   { id: "sound-vanishing-e", kind: "pattern", name: "We barely say an unstressed e (sete, telefone)", requires: ["stress-rule"], frequency: 5, complexity: 2 },
-  { id: "sound-quiet-vowels", kind: "pattern", name: "We shorten the vowels we don't stress (telefone, bonito)", requires: ["sound-reduced-a", "sound-reduced-o", "sound-vanishing-e"], frequency: 4, complexity: 2, note: "They've met the quiet a, o and e separately. Once two of them have been a surprise, tell them it's one idea, then let them guess how a new word sounds and play it." },
+  { id: "sound-quiet-vowels", kind: "pattern", name: "We shorten the vowels we don't stress (telefone, bonito)", requires: ["sound-reduced-a", "sound-reduced-o", "sound-vanishing-e"], frequency: 4, complexity: 2, note: "They've met the quiet a, o and e separately. Once two of them have been a surprise, tell them it's one concept, then let them guess how a new word sounds and play it." },
   { id: "sound-s-sh", kind: "pattern", name: "s sounds like sh at the end of a word and before most consonants", requires: [], frequency: 5, complexity: 2 },
   { id: "sound-s-z", kind: "pattern", name: "s between two vowels sounds like z", requires: [], frequency: 5, complexity: 1 },
   { id: "sound-tap-r", kind: "pattern", name: "One r between vowels is a quick tap", requires: [], frequency: 5, complexity: 1 },
@@ -154,6 +154,29 @@ export const concepts: Concept[] = [
   { id: "que-that", kind: "function-word", name: "que - that (acho que...)", words: ["que"], requires: [], frequency: 5, complexity: 1 },
   { id: "saber-present", kind: "grammar", name: "saber - present (sei, sabes, sabe, sabemos, sabem)", requires: ["verb-er-present"], frequency: 4, complexity: 2 },
   { id: "weather-estar", kind: "pattern", name: "Weather with estar (está frio, está a chover)", requires: ["estar-a-progressive"], frequency: 4, complexity: 1 },
+  { id: "numbers-past-10", kind: "grammar", name: "Numbers past ten (onze, vinte e dois, cem)", requires: ["numbers-1-10", "e-and"], frequency: 5, complexity: 2, note: "onze to quinze are words to learn. Then give them dezasseis and dezassete, and vinte e um and trinta e dois, and let them build the rest." },
+  { id: "days-of-week", kind: "grammar", name: "Days of the week, counted from Sunday (segunda-feira, na terça)", requires: ["contraction-em"], frequency: 5, complexity: 2, note: "Tell them that segunda means second and terça comes from third, with Sunday as the first day. Then they can work out which day quinta is." },
+  { id: "clock-time", kind: "grammar", name: "Clock times (são três horas, às três e meia)", requires: ["numbers-1-10", "ser-present", "contraction-a"], frequency: 5, complexity: 2 },
+  { id: "ter-de", kind: "grammar", name: "ter de + infinitive: having to (tenho de ir)", requires: ["ter-present", "infinitive-no-to"], frequency: 5, complexity: 1 },
+  { id: "precisar-de", kind: "grammar", name: "precisar de: needing something, or to do something (preciso de pão, preciso de ir)", requires: ["verb-ar-present", "contraction-de", "infinitive-no-to"], frequency: 4, complexity: 1, note: "They know gostar de. Put gosto de pão and preciso de pão side by side." },
+  { id: "este-esse-aquele", kind: "grammar", name: "este, esse, aquele: this one by me, that one by you, that one over there", requires: ["noun-gender"], frequency: 5, complexity: 2 },
+  { id: "isto-isso-aquilo", kind: "grammar", name: "isto, isso, aquilo: this and that, for something we don't name", requires: ["este-esse-aquele"], frequency: 5, complexity: 1, note: "They may have O que é isto? as a phrase from early on." },
+  { id: "comparing", kind: "grammar", name: "Comparing: mais ... do que, menos ... do que (mais barato do que)", requires: ["adj-gender"], frequency: 5, complexity: 2 },
+  { id: "comparing-odd", kind: "grammar", name: "melhor, pior, maior: the comparisons with a word of their own", requires: ["comparing"], frequency: 4, complexity: 1, note: "They'll probably say mais bom once. In English we don't say *more good* either." },
+  { id: "double-negative", kind: "grammar", name: "nada, ninguém, nunca: não stays when they come after the verb (não vi nada)", requires: ["não-negation"], frequency: 5, complexity: 2, note: "English teachers forbid *I didn't see nothing*. Here it's the correct way to say it." },
+  { id: "reflexive-routine", kind: "grammar", name: "Daily routine verbs with me, te, se (levanto-me, deito-me)", requires: ["clitic-enclisis"], frequency: 4, complexity: 2, note: "They've had chamo-me since the first days. Go from there to levanto-me." },
+  { id: "asking-to-do", kind: "grammar", name: "Asking a friend to do something: the he or she form (espera, come, abre)", requires: ["verb-ir-present", "address-forms"], frequency: 5, complexity: 2, note: "olha and ajuda-me are examples they may already use. It's only for tu, and only to ask for something: to ask politely they can say pode esperar?, and não esperes is outside this course." },
+  { id: "diminutive-inho", kind: "pattern", name: "-inho, -inha: small, or said with affection (cafezinho, obrigadinho)", requires: ["noun-gender"], frequency: 4, complexity: 1 },
+  { id: "keeping-it-going", kind: "pattern", name: "Keeping a conversation going: asking back (E tu?), asking for a word (Como se diz...?), asking someone to repeat", requires: ["small-talk", "como-how"], frequency: 5, complexity: 1, note: "Give them these early in the first conversations, when they get stuck and need one." },
+
+  // === Telling a story ===
+  { id: "story-order", kind: "function-word", name: "Putting events in order: primeiro, depois, a seguir, no fim", words: ["primeiro", "depois", "a seguir", "no fim"], requires: ["past-ar"], frequency: 4, complexity: 1 },
+  { id: "quando-when", kind: "function-word", name: "quando - when, joining two events (quando cheguei...)", words: ["quando"], requires: ["past-er-ir"], frequency: 5, complexity: 1, note: "Keep it to the past and to habits. About the future it takes a form that's outside this course (quando for), so give that as a phrase if they need it." },
+  { id: "antes-depois-de", kind: "grammar", name: "antes de, depois de + infinitive (depois de comer)", requires: ["infinitive-no-to", "de-from"], frequency: 4, complexity: 1 },
+  { id: "enquanto-while", kind: "function-word", name: "enquanto - while, with what was going on (enquanto chovia)", words: ["enquanto"], requires: ["imperfect", "quando-when"], frequency: 3, complexity: 2 },
+  { id: "relative-que", kind: "grammar", name: "que - who, which, that (o homem que mora aqui)", requires: ["que-that"], frequency: 5, complexity: 2, note: "Give them two short sentences about the same person and ask for one: O homem mora aqui. O homem fala inglês. In English we can leave *that* out (*the book I read*); que always stays." },
+  { id: "disse-que", kind: "grammar", name: "Telling what someone said or asked: disse que, perguntou se", requires: ["past-irregular", "que-that"], frequency: 4, complexity: 2 },
+  { id: "past-before-past", kind: "grammar", name: "What had already happened: tinha + -ado, -ido (tinha comido)", requires: ["imperfect", "past-er-ir"], frequency: 3, complexity: 3, note: "It works like English *had eaten*, so they can build it from tinha and one example. It's only with tinha: tenho comido doesn't mean *I have eaten*." },
 
   // === Words, by the lesson that introduces them ===
   { id: "pão", kind: "word", name: "pão - bread", pos: "noun", gender: "m", lesson: "m1l6", requires: [], frequency: 4, complexity: 1, forms: {"base": ["pão"], "plural-s": ["pães"]} },
@@ -314,7 +337,7 @@ export const concepts: Concept[] = [
 
 export const conceptsById = new Map(concepts.map((c) => [c.id, c]));
 
-// The stages, for the progress page: a name for the learner, and the idea each
+// The stages, for the progress page: a name for the learner, and the concept each
 // one starts with.
 export const stages: Array<[name: string, from: string]> = [
   ['How it sounds', 'sound-reduced-a'],
@@ -325,4 +348,5 @@ export const stages: Array<[name: string, from: string]> = [
   ['Me, you, him, her', 'ver-present'],
   ['The past', 'past-ar'],
   ['Everyday life', 'numbers-1-10'],
+  ['Telling a story', 'story-order'],
 ];

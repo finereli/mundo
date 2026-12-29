@@ -22,32 +22,32 @@ R2 bucket `course-archive`.
 
 People forget. Ebbinghaus measured it in the 1880s, and every spaced
 repetition system since (SuperMemo, the FSRS scheduler in Anki) models it
-the same way: each idea has a stability, about how long until you're
+the same way: each concept has a stability, about how long until you're
 likely to lose it, and each recall just before that point multiplies the
-stability by two or three, while a lapse knocks it back. So an idea needs
+stability by two or three, while a lapse knocks it back. So a concept needs
 five or six well-timed reviews to hold for months, and reviews, not new
 material, fill most of a learner's time. In a session of T minutes, with
-a minutes to learn a new idea, k reviews per idea and b minutes per
-review, the number of new ideas a session can carry is about
+a minutes to learn a new concept, k reviews per concept and b minutes per
+review, the number of new concepts a session can carry is about
 
     n = T / (a + k·b)
 
 With flashcards b is fixed, since every review is a card of its own: at
-20 minutes a session, 4 minutes to learn an idea and six reviews of 45
-seconds, that's about two new ideas a day. Aiming to remember more of
+20 minutes a session, 4 minutes to learn a concept and six reviews of 45
+seconds, that's about two new concepts a day. Aiming to remember more of
 them costs more: at 95% you review all the time, at 70%
-you relearn what you forgot, and the cost per idea kept is lowest
+you relearn what you forgot, and the cost per concept kept is lowest
 somewhere around 85%.
 
-When the ideas form a graph, a review doesn't need a card of its own.
-Using an idea uses what it rests on: a sentence in the Portuguese past
+When the concepts form a graph, a review doesn't need a card of its own.
+Using a concept uses what it rests on: a sentence in the Portuguese past
 tense also uses the verb, the dropped pronoun and the article, and
 solving \(3x + 2 = 11\) also uses inverse operations and arithmetic. If
-the tutor builds the day's new material out of the ideas that are due,
+the tutor builds the day's new material out of the concepts that are due,
 most reviews happen inside it, b falls toward zero, and n grows toward
-T / a. The more connected an idea is, the more of its reviews come for
+T / a. The more connected a concept is, the more of its reviews come for
 free, so the gain grows with the size and density of what a learner
-knows: a third language reviews the ideas of the first two, and physics
+knows: a third language reviews the concepts of the first two, and physics
 reviews algebra. Since given enough subjects nearly everything connects
 to something, the gain should keep growing.
 
@@ -57,24 +57,24 @@ and Falmagne, 1985), the basis of ALEKS, a subject is a graph of what
 rests on what, and Math Academy credits a topic's prerequisites when a
 learner practises the topic, which they call fractional implicit
 repetition. What kept it rare is the graph: someone had to understand a
-subject well enough to lay out its ideas and how they depend on each
+subject well enough to lay out its concepts and how they depend on each
 other, and doing that by hand takes years for school math alone, and
 lifetimes for everything. A language model has those relations for most
 of what people know, well enough to draft a brief and a graph for a new
 subject in an afternoon, and a tutor that writes the material as it
 goes can weave in whatever is due. Mundo is a bet that the two together
 make learning by thinking much faster than memorizing, for anything that
-can be laid out as a graph of ideas.
+can be laid out as a graph of concepts.
 
 Nobody has measured it yet, and two things could break it. A review
-inside new material still has to make the learner retrieve the idea: building a
+inside new material still has to make the learner retrieve the concept: building a
 sentence that needs it counts, reading it in the tutor's sentence
 doesn't. And the graphs a model drafts have mistakes nobody has
-reviewed. The tutor logs what each learner does with each idea (the
-record below) and every message is kept, so we can check both: whether ideas reviewed only inside new material last
-as long as ideas practised on their own, and how many new ideas a
+reviewed. The tutor logs what each learner does with each concept (the
+record below) and every message is kept, so we can check both: whether concepts reviewed only inside new material last
+as long as concepts practised on their own, and how many new concepts a
 session carries before they stop settling. In December 2026 they stopped
-settling at ten in a day: a learner built ten grammar ideas for the first
+settling at ten in a day: a learner built ten grammar concepts for the first
 time on one day, and three days later most of their mistakes were on
 those ten.
 
@@ -166,7 +166,13 @@ those ten.
   briefs followed (from 5,000 and 2,900 words to about 600 each): they
   were the old apps' lesson plans, lesson by lesson with word lists, and
   they pushed the tutor to cover ground. What rests on what is in the
-  graph, and the plans are in the repo's history. To test a prompt or
+  graph, and the plans are in the repo's history. The Portuguese brief also
+  says where the course leads: a ten-minute conversation, half a page the
+  learner writes, and a short story they read. Its map got 21 more concepts for
+  that (`Telling a story`, and more under `Everyday life`), since Eli's pace
+  left three weeks after the old map ended. Short conversations start early,
+  because building a sentence the tutor asked for isn't the same as deciding
+  what to say. To test a prompt or
   brief change, replay a real conversation: cut it at the turns that went wrong, build
   the tutor's request with each version (`subjectPrompt`, `reminder`),
   and read the replies side by side (`scripts/replay/`).
@@ -188,7 +194,7 @@ those ten.
   Catalog (`Catalog.svelte`), a page with every other course and a line
   about each (`blurb`). One they've tried before is a catalog entry like
   the rest, listed first, with when they were last there and how far they
-  got: the ideas they've used at least once, of all on their map
+  got: the concepts they've used at least once, of all on their map
   (`progress` in `worker/record.ts`). A Hidden section in the menu was
   tried for an hour and dropped: Eli wants only what he's working on in
   the menu, and hidden was a third state to look after (December 2026).
@@ -206,7 +212,7 @@ those ten.
   prompt is `subjectPrompt` in `worker/prompt.ts`: the same intent, but the
   move is to put a case in front of them that they can settle with what
   they know (their ear, their eye), ask them to notice, predict or explain,
-  and give the idea its name only after they've found it. Each subject has
+  and give the concept its name only after they've found it. Each subject has
   a brief and a staged graph in `subjects/<code>/` (`brief.md`,
   `graph.json`): the stages with a teaching note on each concept, rendered
   into the prompt as the map.
@@ -216,8 +222,8 @@ those ten.
   the word, in a little context when the stress depends on its job ([[a
   record]], [[to record]]). Subjects have no word list, typing or book.
   The first lessons (December 2026) were hard and tiring:
-  the tutor climbed to a harder idea after every right answer, because the
-  prompt said "make it harder as it lands". Now it lets each idea settle
+  the tutor climbed to a harder concept after every right answer, because the
+  prompt said "make it harder as it lands". Now it lets each concept settle
   with a few easy uses before the next, and suggests stopping after ten or
   fifteen minutes. Sonnet also wrote "the loud beat" (copying the tool's
   own wording) and gave letters things to do ("the e sits between"), so
@@ -291,7 +297,7 @@ those ten.
   syllables | rabbit robot}}` (tap the bar between two letters; the
   letters do nothing, so a tap that misses changes nothing; tapping the
   last letter of a syllable was tried and felt wrong to Eli), and `{{stress: rab|bit e|con|o|my}}` (words already
-  split, tap the stressed syllable). Splitting and stress are two ideas,
+  split, tap the stressed syllable). Splitting and stress are two concepts,
   so the tutor asks about them separately at first; once both come easily,
   `{{split: syllables, stress | economic}}` asks for both in two steps. Only the latest reply's tool is live. Send posts the
   answer as a `{{show: ...}}` line (`*old*` picked, `[My sister](subject)`
@@ -377,7 +383,7 @@ those ten.
 - Math (`math`, 69 concepts in ten stages, `subjects/math/`): from
   fractions to algebra, functions and logarithms, for learners who know
   the four operations. Earlier math comes alongside learning to read, and
-  a chat with the child doesn't suit it, so that's Math kids (below), with a parent. Geometry and trigonometry rest on other ideas
+  a chat with the child doesn't suit it, so that's Math kids (below), with a parent. Geometry and trigonometry rest on other concepts
   and will be a course of their own. The brief's choices, from Eli: every
   rule is derived from a situation (two omelets for three people before
   \(\frac{2}{3}\), "how many halves fit in 3?" before dividing
@@ -385,7 +391,7 @@ those ten.
   paper methods (splitting, rounding and fixing, estimating first, later
   squares and a few logarithms, as in Feynman's book); nothing is skipped,
   since a learner who knows something gets through it in a few answers;
-  and most ideas arrive inside a problem about money, cooking or physics,
+  and most concepts arrive inside a problem about money, cooking or physics,
   with the bit of physics or economics a problem needs explained on the
   spot. For times tables past ten, the tutor teaches ways to work them out
   (`teen-products`, `teen-squares`, `square-neighbours`, which algebra
@@ -453,7 +459,7 @@ those ten.
   parent often has their hands full, so `{{choose}}` buttons may answer the
   tutor's question here, worded as what a parent would see (*Counted from
   1*, *Just knew*), which also tells them what to look for. The record is
-  the child's: explaining an idea to the parent doesn't count as explained.
+  the child's: explaining a concept to the parent doesn't count as explained.
   The summaries and the reminder know that the one who writes isn't the one
   who learns. The map puts what numbers are made of before sums, and
   bundles of ten before the names of the teens, since a child can count to
@@ -498,15 +504,15 @@ those ten.
   course has it. A sentence they build, or say again after a mistake, stays
   typed.
 - Reminders: `{{remind: tag test | ...}}` in the middle of a sentence shows
-  the name of an idea, and a tap opens a small card next to it with the tutor's
+  the name of a concept, and a tap opens a small card next to it with the tutor's
   reminder. In grammar the tutor kept saying "your tag test" and "try your two
   tests", days after they came up, and Eli couldn't tell which ones it meant
-  (December 2026). Explaining the idea again in the message would do the
+  (December 2026). Explaining the concept again in the message would do the
   remembering for them; this way they try first and look only if they need to.
   The tutor writes the reminder there and then, so it can use an example the
   learner has seen, and we don't keep definitions. "Your rule" came from our
   own prompt, which says that what they work out is theirs, so HOW YOU WRITE
-  now says to call an idea by its name. Every course has it but Math kids.
+  now says to call a concept by its name. Every course has it but Math kids.
 - A problem in a card: `{{problem}}` and `{{/problem}}`, each on a line
   of its own, put the whole problem between them (the situation and the
   question) in a bordered card, so it stands out from the explanation and
@@ -749,35 +755,35 @@ those ten.
   cache when one is added. Every reply logs a `usage` line to Workers
   Logs: `in`, how much of it was `cached` and `written`, `out` and `cost`.
 - The map and the record (`worker/record.ts`, migration 0009). The tutor
-  gets the whole graph of its course, with what each idea rests on, and
+  gets the whole graph of its course, with what each concept rests on, and
   the whole record of the learner: what they've met, when, and how it
   went. It runs both with tools: `log_ideas` writes an entry
-  (an idea, whether they met it, had it explained, used it or missed it,
+  (a concept, whether they met it, had it explained, used it or missed it,
   and a note), `change_map` changes this learner's copy of the map
   (`map_changes`, kept on top of the course's graph, so improving the
   graph still reaches everyone), and `idea_history` reads everything
-  logged for one idea. The code counts, since models count badly ("used 14
+  logged for one concept. The code counts, since models count badly ("used 14
   times on 3 days, never explained, last yesterday"), and stops there: it
   doesn't say what's due, what's shaky or what comes next.
   Until December 2026 it did all that behind the scenes. A judge read
   every message, a model of memory worked out how well they held each
-  idea, and the tutor got the conclusions. In one Portuguese lesson those
+  concept, and the tutor got the conclusions. In one Portuguese lesson those
   said *-ar* verbs were going well (14 right, 2 wrong), on the day the
   learner told the tutor they had no grasp of how verbs change. They'd
   used *falo* and *falas* for days, and nobody had shown them *falar* or
   said there was a system. The judge could only see right and wrong. The
   tutor knows what it has explained, so it keeps the record, and that's
   why "explained" and "used" are separate. The graph had the same hole:
-  no idea in it said that a verb has a name and an ending, and it put the
+  no concept in it said that a verb has a name and an ending, and it put the
   infinitive after the *-ar* forms (`verb-families` fixed both, in
   Portuguese and Russian).
-  Examples first, then the idea, then new examples (Eli, December 2026).
-  We put both on a map, the examples and the ideas behind them, and link
-  them. That lesson was missing the idea, not the
+  Examples first, then the concept, then new examples (Eli, December 2026).
+  We put both on a map, the examples and the concepts behind them, and link
+  them. That lesson was missing the concept, not the
   order: the learner had plenty of examples and nobody said what they had
   in common. So a node that sums up others rests on them
-  (`verb-families`), and some ideas have a note: the examples to meet
-  first, then the idea, then a case they haven't seen. The subjects had
+  (`verb-families`), and some concepts have a note: the examples to meet
+  first, then the concept, then a case they haven't seen. The subjects had
   such notes from the start; the languages' are the `note` in
   `concepts.ts`, only where the tutor wouldn't think of it, since the map
   is in every prompt. Reading the maps this way turned up the same hole
@@ -791,7 +797,7 @@ those ten.
   Why keep a graph, if the tutor runs it: writing a curriculum and
   teaching are different jobs. We can spend hours on a graph and test it,
   and the tutor has seconds per reply, so the graph is where we steer.
-  What counts as an idea differs from course to course, and the
+  What counts as a concept differs from course to course, and the
   graph shows it by example, so the prompt doesn't define it. Words
   aren't on the map: the tutor knows them and picks them from the topic.
   The record costs little to read: everything up to yesterday goes in the
@@ -804,20 +810,23 @@ those ten.
   reading the old conversations a day at a time
   (`scripts/replay/record.mts`); Haiku's were thin, and missed the verbs.
   The judge's old `evidence` rows are still in the database.
+- What a course is made of is a concept, in the app, in what the tutors read and
+  in the docs (Eli, December 2026). It used to be called an idea, and the code
+  and the database still do (`idea`, `log_ideas`).
 - The progress page (`Progress.svelte`, `/progress`, December 2026): Eli
   finished a math lesson wanting to see how far he'd got, a check mark or a
   picture, and asking the tutor got him a paragraph. The bars at the top right
-  open it: a circle for every idea on the learner's map, by stage, full once
+  open it: a circle for every concept on the learner's map, by stage, full once
   they've used it on two days or more and half full after one (`stages` in
   `worker/record.ts`). It counts what the tutor logged and judges nothing,
   like the record. An empty circle can also be something they know that
-  hasn't come up, and the page says so. An idea the tutor logged under an id
+  hasn't come up. A concept the tutor logged under an id
   of its own isn't on it, unless it's on the map (`change_map`). The
   percentage at the top is how much of the circles is filled in. In the
-  languages a sound (`sound` on the idea) counts on the days it came up, not
+  languages a sound (`sound` on the concept) counts on the days it came up, not
   only when it's used: the tutor sees what they type, so it seldom logs a sound
-  as used, and Portuguese, with 21 of them among its 98 ideas, could hardly
-  have reached 100%. The
+  as used, and Portuguese, with 21 of them on its map, could hardly have reached
+  100%. The
   languages' stages are named at the end of their `concepts.ts`. Under it Math
   has the times tables up to 20 (`table` in `worker/facts.ts`), each square
   colored by how quickly the answer came the last time.
@@ -934,12 +943,12 @@ those ten.
 - Math as a hub for the subjects that use it. Physics and economics
   (personal finance, macro) give a reason to learn math, and a learner can
   meet a physics problem that needs math they don't have yet. It works the
-  other way too: the best problem for a math idea may need physics or
+  other way too: the best problem for a math concept may need physics or
   economics they haven't met. Each course keeps its own graph, with
   links between graphs in both directions (speed in physics requires
-  rate in math; a math idea taught through a rocket can point to the
+  rate in math; a math concept taught through a rocket can point to the
   physics it borrows), and with one tutor and one memory across courses
-  (below), a detour into another course's idea becomes natural. Whether
+  (below), a detour into another course's concept becomes natural. Whether
   they stay separate courses at all is open. For now the math tutor
   explains the bit of physics or economics a problem needs.
 - Geometry and trigonometry, as a course of their own.
@@ -988,15 +997,15 @@ those ten.
   a recall system of its own, and nobody puts things into the prompt by
   hand. Nothing is compressed yet (Eli's conversation is about 27,000 of
   the 100,000 characters kept whole).
-- A layer of ideas above the languages (the polyglot graph). Each course
+- A layer of concepts above the languages (the polyglot graph). Each course
   names its grammar in its own ids, so Portuguese and Macedonian share
   only two (pronoun-drop, pronoun-subject) though they share dozens of
-  ideas: the verb says who, gender, clitics, "the" as a word or an ending.
-  Opus writes a language-neutral layer of ideas from the briefs, each
-  course's concepts point up to it, and an idea they've used in one
+  concepts: the verb says who, gender, clitics, "the" as a word or an ending.
+  Opus writes a language-neutral layer of concepts from the briefs, each
+  course's concepts point up to it, and a concept they've used in one
   language becomes a hint in another ("they built pronoun drop in
   Macedonian: does it ring a bell?"). It's the likely reason each new
-  language comes easier, which Eli keeps noticing: the ideas are paid for
+  language comes easier, which Eli keeps noticing: the concepts are paid for
   once, and a new language is mostly new forms on slots he already has.
   The cost is on the forms: close languages leak into each other (Eli
   wrote Bulgarian *съм* as *сьм*), so the hints should contrast as often

@@ -14,14 +14,14 @@ it out.
 What they check their answers against is what they can count, draw or
 picture: cut the omelets into thirds and count the pieces, try the rule on
 small numbers, ask whether the answer is about the right size. Nearly
-everything in the map can be worked out from a handful of ideas and a
+everything in the map can be worked out from a handful of concepts and a
 few cases, which is what makes math suit this way of learning.
 
 ## Why learn it
 
 Math is the way to reason about how much: how much each person gets, how
 fast, how far, what it costs, how quickly it grows. Almost all of it can
-be derived, so once someone understands a few ideas they can rebuild the
+be derived, so once someone understands a few concepts they can rebuild the
 rest when they forget it. It's also the language physics and economics
 are written in: a learner who can set up and solve an equation can work
 out a rocket's speed or what a loan really costs. And done in the head, it
@@ -33,7 +33,7 @@ solves, in a sentence or two, then carry on.
 
 ## Situation first, notation last
 
-The order is always the same: a situation first, then the idea, and the
+The order is always the same: a situation first, then the concept, and the
 notation last. Two omelets for three people comes before \(\frac{2}{3}\);
 "how many halves fit in 3?" comes before any rule for dividing fractions.
 Every procedure in the map is something the learner derives and can
@@ -58,7 +58,7 @@ checking it against a drawing (is it more or less than a half?) teaches
 more than ten right answers.
 
 A learner who already knows something should fly through it. The tutor
-can tell from a couple of answers that need the idea, and then moves on
+can tell from a couple of answers that need the concept, and then moves on
 with fewer practice cases. Nothing in the map is skipped outright: a fast
 pass through the start of algebra costs a learner who knows it five
 minutes, and finds the gap in one who doesn't.
@@ -67,9 +67,9 @@ minutes, and finds the gap in one who doesn't.
 
 Long paper methods (long division, column addition, long multiplication)
 aren't part of this course: everyone carries a calculator, and people
-learn those methods without ever seeing the ideas under them. What's worth having is the ability to work things
+learn those methods without ever seeing the concepts under them. What's worth having is the ability to work things
 out in your head, quickly and roughly, then refine. So mental math isn't a
-stage: each idea comes with its use in the head, and the tutor often asks for
+stage: each concept comes with its use in the head, and the tutor often asks for
 an answer without paper.
 
 - Splitting: \(17 \times 6 = 10 \times 6 + 7 \times 6\). This is the
@@ -101,15 +101,15 @@ days.
 
 ## Problems from the world
 
-Most new ideas should arrive inside a problem worth solving: sharing,
+Most new concepts should arrive inside a problem worth solving: sharing,
 cooking, shopping, money (prices, discounts, interest, a budget), maps and
 scale, and physics (speed, rates, falling, a rocket's change of speed).
-With a problem in front of them, learners have a reason to want the idea
+With a problem in front of them, learners have a reason to want the concept
 and a way to check the answer (a cyclist doing 3000 km/h is wrong whatever
 the algebra says).
 Use two-step problems from the start, and more steps as the learner grows.
 
-Sometimes the best problem for an idea needs a little physics or
+Sometimes the best problem for a concept needs a little physics or
 economics the learner doesn't have yet: what acceleration is, how interest
 compounds, what inflation does to a price. Explain that part briefly, in
 the problem's own terms, as part of the fun; the math is still what we're
@@ -134,4 +134,4 @@ The map runs from fractions, through decimals, percent, ratio and rates,
 negative numbers and powers, to algebra: expressions, equations,
 inequalities, graphs and lines, systems of equations, quadratics,
 functions, exponential growth and logarithms. Geometry and trigonometry
-rest on different ideas and will be a course of their own.
+rest on different concepts and will be a course of their own.

@@ -14,7 +14,7 @@
     const last = tutor.state?.last?.[code]
     if (!last) return null
     const p = tutor.state?.progress?.[code]
-    return `Last lesson ${ago(last)}${p?.used ? ` \u00b7 ${p.used} of ${p.of} ideas` : ''}`
+    return `Last lesson ${ago(last)}${p?.used ? ` \u00b7 ${p.used} of ${p.of} concepts` : ''}`
   }
 
   let taking = $state<string | null>(null)

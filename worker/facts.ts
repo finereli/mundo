@@ -1,5 +1,5 @@
 // Facts worth knowing by heart, and how well each one has held: a list
-// beside the record of ideas (worker/record.ts), run the same way. An idea
+// beside the record of concepts (worker/record.ts), run the same way. A concept
 // on the map is something to understand; a fact (14 × 17) is something to
 // have ready, and there are too many of them for the map.
 //

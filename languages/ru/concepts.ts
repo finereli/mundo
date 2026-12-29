@@ -12,7 +12,7 @@ export interface BaseConcept {
   requires: string[];
   frequency: number;
   complexity: number;
-  // How they meet it: examples first, then the idea, then new cases. Only
+  // How they meet it: examples first, then the concept, then new cases. Only
   // where the tutor wouldn't think of it, since the map is in every prompt.
   note?: string;
 }
@@ -252,7 +252,7 @@ export const concepts: Concept[] = [
 
 export const conceptsById = new Map(concepts.map((c) => [c.id, c]));
 
-// The stages, for the progress page: a name for the learner, and the idea each
+// The stages, for the progress page: a name for the learner, and the concept each
 // one starts with.
 export const stages: Array<[name: string, from: string]> = [
   ['First sentences, and the letters', 'cyrillic-reading'],

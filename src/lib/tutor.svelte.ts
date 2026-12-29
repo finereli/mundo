@@ -46,7 +46,7 @@ interface State {
   notes: Record<string, string> // per course
   remindAt: string | null
   totalCost: number
-  progress?: Record<string, { used: number; of: number }> // ideas used at least once, per course
+  progress?: Record<string, { used: number; of: number }> // concepts used at least once, per course
   last: Record<string, number> // when they last wrote, per course
   recent: Array<{ lang: string; at: number; done: number }> // their Done for today of the last two days
 }

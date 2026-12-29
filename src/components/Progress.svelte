@@ -1,5 +1,5 @@
 <script lang="ts">
-  // How far they've got in the open course: a circle for every idea, by stage,
+  // How far they've got in the open course: a circle for every concept, by stage,
   // and in Math the times table. It comes from the tutor's record
   // (worker/record.ts, stages) and the drills (worker/facts.ts, table).
   import { tutor } from '../lib/tutor.svelte'
@@ -38,7 +38,7 @@
     <p class="hint">…</p>
   {:else}
     <h2>{tutor.course?.name}</h2>
-    <p class="percent"><strong>{percent}%</strong> <span>{used(all)} of {all.length} ideas so far</span></p>
+    <p class="percent"><strong>{percent}%</strong> <span>{used(all)} of {all.length} concepts so far</span></p>
     <div class="bar" aria-hidden="true"><div style:width="{percent}%"></div></div>
     <ul class="stages">
       {#each stages as s (s.name)}
@@ -59,7 +59,6 @@
       {/each}
     </ul>
     <p class="key"><span><i class="full"></i> used on two days or more</span><span><i class="some"></i> used on one day</span><span><i></i> not yet</span></p>
-    <p class="small">An empty circle can also be something you know that hasn't come up yet.{#if tutor.course?.kind === 'language'}{' '}Your tutor can't hear you, so a sound counts on the days it comes up in a lesson.{/if}</p>
 
     {#if table}
       <h2 class="next">Times tables</h2>
@@ -107,7 +106,6 @@
   .not { color: var(--text-secondary); }
   .key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-size: 0.8rem; color: var(--text-secondary); }
   .key span { display: inline-flex; align-items: center; gap: 6px; }
-  .small { margin: 8px 0 0; font-size: 0.8rem; color: var(--text-secondary); }
   .grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; max-width: 480px; touch-action: manipulation; }
   .head { display: grid; place-items: center; font-size: clamp(0.55rem, 2.4vw, 0.72rem); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   .head.on { color: var(--accent-text); font-weight: 700; }

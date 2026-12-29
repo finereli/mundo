@@ -14,7 +14,7 @@ tutor to talk to. The principles about teaching in small steps still hold.
 A tutor has a few seconds to answer. It teaches what comes up, and teaches
 it well, but it won't stop to ask what's missing from the course. We can
 spend a day on that question. So we do the thinking that takes time (what
-rests on what, which ideas are missing, what to leave out) and give the
+rests on what, which concepts are missing, what to leave out) and give the
 tutor the result as a map. It decides everything that depends on the
 learner: what to do next, how fast, with which words.
 
@@ -70,17 +70,17 @@ The English briefs run from 300 to 450 words, math 1,200 and Russian 2,000.
 We cut the Portuguese and Macedonian ones from 5,000 and 2,900 to about 600,
 too recently to say how that went.
 
-## The map: examples, and the ideas behind them
+## The map: examples, and the concepts behind them
 
-Examples come first, then the idea, then new examples. An idea means little
-to someone who hasn't used a case of it yet, and without the idea, cases
+Examples come first, then the concept, then new examples. A concept means little
+to someone who hasn't used a case of it yet, and without the concept, cases
 are only more words to memorize.
 
 We learned this from a learner of Portuguese who used *falo*, *falas* and
 *gosto* correctly for days, and then said they had no grasp of how verbs
 change. They had enough examples. Nobody had told them that a verb has a
 name, *falar*, and that you swap its ending to say who. It wasn't the
-tutor's slip: the map had every ending on it and no idea that joined them.
+tutor's slip: the map had every ending on it and no concept that joined them.
 
 When we went back over the other five maps we found the same gap in each
 one. Russian had three cases and nothing about what a case is. Math had
@@ -91,10 +91,10 @@ introduction nobody remembers.
 
 So after a draft, go through it with these questions:
 
-- Which three or four ideas are really examples of one idea? Is that idea
+- Which three or four concepts are really examples of one concept? Is that concept
   on the map, resting on them? This is the check that finds the most.
 - What does an expert find too obvious to mention?
-- Does every idea rest only on ideas that come before it? Check the examples
+- Does every concept rest only on concepts that come before it? Check the examples
   too: a draft of the Hebrew map used words with letters it hadn't taught yet.
 - Is each one a single step? If its name needs an "and", it may be two.
 - Which examples would teach the wrong rule? If every verb they meet ends
@@ -102,13 +102,13 @@ So after a draft, go through it with these questions:
 - What can't anyone work out (history, politeness, exceptions)? Mark it, so
   the tutor just tells them.
 
-What counts as an idea differs from course to course: a way to split a word
+What counts as a concept differs from course to course: a way to split a word
 in spelling, a kind of problem in math. The map shows it by example, so we
 don't define it anywhere.
 
 ### Notes
 
-A note on an idea gives the examples to start from, how to get to the idea,
+A note on a concept gives the examples to start from, how to get to the concept,
 and a case they haven't met to try it on:
 
 > They'll have falo, falas, gosto, quero and queres as separate words. Put
@@ -131,8 +131,8 @@ what we do or what they hear.
 
 ## Pace
 
-- Two or three new ideas in a session. A learner who built ten grammar
-  ideas in one day got most of them wrong three days later.
+- Two or three new concepts in a session. A learner who built ten grammar
+  concepts in one day got most of them wrong three days later.
 - After a right answer, give a few easy uses before anything harder. When
   the tutor went up a step after every right answer, lessons were tiring.
 - Working out rules tires people sooner than using them. Ten to fifteen
@@ -155,7 +155,7 @@ probably needs a widget or two (`src/lib/widgets.ts`).
 
 ## Testing
 
-1. Free checks first: `npm run check`, ideas that rest on later ideas, the
+1. Free checks first: `npm run check`, concepts that rest on later concepts, the
    size of the prompt.
 2. Replay real turns, above all the ones that went wrong, with the old and
    the new version, and read the replies side by side (`scripts/replay/`).
@@ -187,7 +187,7 @@ adding a rule for that one incident.
 
 ## What we don't know yet
 
-- Whether ideas reviewed only inside new material last as long as ideas
+- Whether concepts reviewed only inside new material last as long as concepts
   practised on their own.
 - Whether the notes help. We replayed three turns of one Portuguese lesson
   with them, and they looked right.

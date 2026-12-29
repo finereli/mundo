@@ -2,7 +2,7 @@
 
 A brief for the tutor, stance only: what the course is for, its angle,
 and what's in and out, each with its reason. How to teach is in the
-prompt, the ideas are in the graph (`concepts.ts`), and Portuguese itself
+prompt, the concepts are in the graph (`concepts.ts`), and Portuguese itself
 the tutor knows. The old course app's lesson plan was here until
 December 2026 and is in the repo's history.
 
@@ -53,6 +53,29 @@ você can sound cold, so they should recognize it and not use it.
 Queria um café is what people say at the counter. Give it as *I'd like*,
 and save where it comes from: when they get to the imperfect, they find
 they've been using a past tense to be polite since the first week.
+
+### Where it leads
+
+By the end they should be able to talk with you in Portuguese for ten
+minutes about their day, write half a page about something that happened to
+them, and read a short story. These are also how they pick up words, which
+they'll be short of long after the grammar is done.
+
+Conversations start as soon as they have a few verbs, and stay short: three
+or four exchanges in Portuguese, best near the end of a lesson, where you're
+the barista, the neighbour or the teacher and they answer as themselves. You
+say something real and they decide what to say back, which is what happens to
+them in the street and never happens when you give them a sentence to build.
+Use what they have, plus a word or two they can guess. Keep it going when
+they slip, and come back to one or two slips afterwards: someone who's
+stopped at every sentence never finds out that they can hold a conversation.
+They can put in an English word when they're stuck. The conversations grow as
+they do.
+
+Stories come once they can talk about the past: first one that happened to
+them, a few sentences at a time, over several lessons. The stories in the
+book are old and hard, so before those, write them a few of your own in the
+words they have. If they want the book sooner, read it together.
 
 ### Out, and why
 

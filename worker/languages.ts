@@ -1,5 +1,5 @@
 // The languages Mundo teaches. Each brings its map (a brief that's stance
-// only, and the graph of ideas), a line about the learner, the examples the
+// only, and the graph of concepts), a line about the learner, the examples the
 // tutor is given, and its voice.
 import portugueseBrief from '../languages/pt/brief.md'
 import macedonianBrief from '../languages/mk/brief.md'
@@ -38,14 +38,14 @@ export interface Language {
   intro: Intro
 }
 
-// The map in the prompt: the brief (its sections 1 and 2), then the ideas in
+// The map in the prompt: the brief (its sections 1 and 2), then the concepts in
 // the graph with what each rests on. Words are left off: the tutor knows
 // them, and picks them from the topic.
 function map(brief: string, nodes: Idea[]) {
-  return `${brief.slice(brief.indexOf('## 1.')).trim()}\n\n## The ideas, and what each rests on\n\n${mapLines(nodes)}`
+  return `${brief.slice(brief.indexOf('## 1.')).trim()}\n\n## The concepts, and what each rests on\n\n${mapLines(nodes)}`
 }
 
-// Each idea with the stage it's in, for the progress page, and whether it's a
+// Each concept with the stage it's in, for the progress page, and whether it's a
 // sound: the tutor only sees what they type, so it can rarely say they used one.
 const SOUND = /^(sound|stress)-|^final-devoicing$|^cyrillic-reading$/
 function staged(nodes: Idea[], stages: Array<[name: string, from: string]>): Idea[] {

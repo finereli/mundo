@@ -161,7 +161,7 @@ it matters; don't guess from a name.
 
 Most verbs come in pairs, and the pair isn't about time: читал is
 about the reading, прочитал about the result, the book done. It's the
-idea English speakers find hardest, so it comes in slowly, through the
+concept English speakers find hardest, so it comes in slowly, through the
 past, with pairs they already need (делать and сделать, читать and
 прочитать, говорить and сказать). Then the perfective future (сделаю,
 I'll get it done) and requests (скажи, давай). Never as a list of
