@@ -761,6 +761,13 @@ those ten.
   block of its own in the request, so the older ones still come from the
   cache when one is added. Every reply logs a `usage` line to Workers
   Logs: `in`, how much of it was `cached` and `written`, `out` and `cost`.
+- A message sent twice: a learner's phone lost the connection after *Done for
+  today*, and the same message was posted again half a minute later, too
+  quickly after another tap to be the learner's own, so they got two goodbyes
+  (December 2026). Now the app sends the number of the last message it had
+  (`after`), and when the server already has the same words since then, from
+  the last ten minutes, it answers 409 and the app fetches the reply that was
+  saved. The same answer given twice in a row still goes through.
 - The map and the record (`worker/record.ts`, migration 0009). The tutor
   gets the whole graph of its course, with what each concept rests on, and
   the whole record of the learner: what they've met, when, and how it

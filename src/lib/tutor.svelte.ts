@@ -220,7 +220,8 @@ class Tutor {
 
   // Sends what they wrote; the reply streams into onPiece. Resolves with the
   // two saved messages. The server finishes and saves a reply even when the
-  // connection drops, so a broken stream looks for the saved pair first.
+  // connection drops, so a broken stream looks for the saved pair first. So
+  // does a message the server already has (a 409, with the code cut).
   async send(text: string, onPiece: (t: string) => void): Promise<Message[]> {
     this.busy = true
     const code = this.state?.lang ?? ''
@@ -230,7 +231,7 @@ class Tutor {
     }
     const before = this.messages?.at(-1)?.seq ?? -1
     try {
-      return this.append(code, await this.read(text, onPiece, code))
+      return this.append(code, await this.read(text, onPiece, code, this.messagesFor === code ? before : undefined))
     } catch (e) {
       if (e instanceof TutorError && e.code !== 'cut') throw e
       const saved = await this.recover(text, before, code)
@@ -266,8 +267,8 @@ class Tutor {
     return null
   }
 
-  private async read(text: string, onPiece: (t: string) => void, code: string): Promise<Message[]> {
-    const res = await api(`/api/chat?c=${encodeURIComponent(code)}`, { method: 'POST', body: { text } })
+  private async read(text: string, onPiece: (t: string) => void, code: string, after?: number): Promise<Message[]> {
+    const res = await api(`/api/chat?c=${encodeURIComponent(code)}`, { method: 'POST', body: { text, after } })
     if (!res.ok || !res.body) throw await failure(res)
     const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
     let buf = ''

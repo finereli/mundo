@@ -238,10 +238,17 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
     return json({ messages: [] })
   }
   if ((path === '/chat' || path === '/prompt') && method === 'POST') {
-    const b = await body<{ text?: string }>()
+    const b = await body<{ text?: string; after?: number }>()
     const text = String(b.text ?? '').trim().slice(0, 8000)
     if (!text) return error('Say something first', 400)
     if (!u.openrouter_key) return error('Connect OpenRouter first, in Settings.', 400, 'key')
+    // A phone that loses the connection can post the same message again by
+    // itself. `after` is the last message the app had, so the same words since
+    // then, a moment ago, are that message: the app fetches its reply instead.
+    if (path === '/chat' && typeof b.after === 'number') {
+      const again = await env.DB.prepare("SELECT 1 FROM messages WHERE user_sub = ? AND lang = ? AND role = 'user' AND seq > ? AND content = ? AND created_at > ?").bind(sub, lang.code, b.after, text, Date.now() - 10 * 60_000).first()
+      if (again) return error('That message is already here.', 409, 'cut')
+    }
     // The tutor is Sonnet: the prompt is written and tuned for it.
     const model = MODELS[DEFAULT_MODEL]
     const [kept, known] = await Promise.all([record(env.DB, sub, lang, tz), facts(env.DB, sub, lang, tz)])
