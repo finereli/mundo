@@ -68,7 +68,7 @@ export const concepts: Concept[] = [
   { id: "sound-zh", kind: "pattern", name: "j, g before e/i, and s before a voiced consonant sound like the s in measure (hoje, Lisboa)", requires: [], frequency: 4, complexity: 2 },
   { id: "sound-lh", kind: "pattern", name: "lh sounds close to the lli in million (trabalho)", requires: [], frequency: 4, complexity: 1 },
 
-  // === Module 2: You already speak some Portuguese ===
+  // === Module 2: First sentences ===
   { id: "é-it-is", kind: "grammar", name: "é - it is (no word for 'it')", requires: [], frequency: 5, complexity: 1, note: "After two or three (é possível, é normal, é bom), ask where the English *it* went. They'll meet this again in fica aqui and está frio." },
   { id: "cognate-vel", kind: "pattern", name: "-ble → -vel (possível)", requires: ["é-it-is"], frequency: 3, complexity: 1 },
   { id: "cognate-al", kind: "pattern", name: "-al → -al (normal)", requires: ["é-it-is"], frequency: 3, complexity: 1 },
@@ -341,7 +341,7 @@ export const conceptsById = new Map(concepts.map((c) => [c.id, c]));
 // one starts with.
 export const stages: Array<[name: string, from: string]> = [
   ['How it sounds', 'sound-reduced-a'],
-  ['You already speak some', 'é-it-is'],
+  ['First sentences', 'é-it-is'],
   ['Wanting and having', 'queria-polite'],
   ['More verbs, and going places', 'verb-er-present'],
   ['Talking with people', 'clitic-enclisis'],
