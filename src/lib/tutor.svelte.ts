@@ -35,7 +35,9 @@ export interface Course {
   intro: { title: string; body: string; small: string }
 }
 export interface Progress {
-  stages: Array<{ name: string; ideas: Array<{ name: string; days: number }> }>
+  stages: Array<{ name: string; ideas: Array<{ name: string; days: number; kept: boolean }> }>
+  sounds: boolean // some of its concepts are sounds, which count differently
+  pair: boolean // a parent reads it, and the child is the learner
   table: Array<{ a: number; b: number; how: 'quick' | 'steady' | 'slow' | 'missed'; seconds: number | null }> | null
 }
 interface State {

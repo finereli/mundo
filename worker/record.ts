@@ -161,17 +161,31 @@ export async function progress(db: D1Database, sub: string, courses: { [lang: st
 // since a concept used on several days has held overnight. A sound counts on the
 // days it came up: the tutor can't hear them, so it seldom logs one as used,
 // and most of the sounds would have stayed empty however well they read.
+//
+// kept is the long-term half: they used it right a month or more after the first
+// time they did, and haven't missed it since. A month is a convention, about where
+// Anki calls a card mature (21 days). It's the time since the first use and not
+// a gap without any, since the common concepts come up nearly every day. Sounds
+// have to be used for this, not only come up.
+const MONTH = 30 * 86400_000
+function kept(rows: Row[]): boolean {
+  const tried = rows.filter((r) => r.what === 'used' || r.what === 'missed')
+  const first = tried.find((r) => r.what === 'used')
+  const last = tried[tried.length - 1]
+  return !!first && last.what === 'used' && Date.parse(last.day) - Date.parse(first.day) >= MONTH
+}
 export interface Stage {
   name: string
-  ideas: Array<{ name: string; days: number }>
+  ideas: Array<{ name: string; days: number; kept: boolean }>
 }
 export async function stages(db: D1Database, sub: string, c: Course): Promise<Stage[]> {
   const [rows, changes] = await Promise.all([rowsOf(db, sub, c.code), changesOf(db, sub, c.code)])
   const sounds = new Set(c.nodes.filter((n) => n.sound).map((n) => n.id))
   const days = new Map([...byIdea(rows.filter((r) => COUNTS(sounds.has(r.idea), r.what)))].map(([idea, r]) => [idea, new Set(r.map((x) => x.day)).size]))
+  const long = new Set([...byIdea(rows)].filter(([, r]) => kept(r)).map(([idea]) => idea))
   const change = new Map(changes.map((ch) => [ch.idea, ch]))
   const out = new Map<string, Stage['ideas']>()
-  const add = (stage: string, id: string, name: string) => out.set(stage, [...(out.get(stage) ?? []), { name, days: days.get(id) ?? 0 }])
+  const add = (stage: string, id: string, name: string) => out.set(stage, [...(out.get(stage) ?? []), { name, days: days.get(id) ?? 0, kept: long.has(id) }])
   for (const n of c.nodes) if (n.kind !== 'word' && !change.get(n.id)?.removed) add(n.stage ?? c.name, n.id, change.get(n.id)?.name ?? n.name)
   const on = new Set(c.nodes.map((n) => n.id))
   for (const ch of changes) if (!on.has(ch.idea) && !ch.removed && ch.name) add('Added for you', ch.idea, ch.name)

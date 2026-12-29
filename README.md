@@ -841,7 +841,18 @@ those ten.
   only when it's used: the tutor sees what they type, so it seldom logs a sound
   as used, and Portuguese, with 21 of them on its map, could hardly have reached
   100%. The
-  languages' stages are named at the end of their `concepts.ts`. Under it Math
+  languages' stages are named at the end of their `concepts.ts`. Two days of
+  use isn't retention, as Eli pointed out, so there's a second, smaller
+  percentage for what has lasted: a circle turns green once they've used the
+  concept correctly a month or more after the first time, and stops being green
+  if they miss it after that (`kept` in `worker/record.ts`). The big number is
+  roughly short-term memory and the small one long-term, and the ? next to them
+  says so first and explains the counting after (`Measure.svelte`). A month is a
+  convention, near the 21 days after which Anki calls a card mature. We measure
+  from the first use, not a gap without any, because the common concepts come up
+  nearly every day. The small number stays at zero for the first month, which is
+  a bit discouraging but honest. Neither number reaches the tutor: it goes by the
+  record itself, and judges what's slipping. Under it Math
   has the times tables up to 20 (`table` in `worker/facts.ts`), each square
   colored by how quickly the answer came the last time.
 - Sessions: a pause of 30 minutes draws a dated separator, and the tutor

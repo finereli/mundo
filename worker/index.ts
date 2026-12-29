@@ -279,7 +279,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext, url: URL
   }
   // How far they've got, for the progress page.
   if (path === '/progress' && method === 'GET')
-    return json({ stages: await stages(env.DB, sub, lang), table: !isLanguage(lang) && lang.table ? await table(env.DB, sub, lang) : null })
+    return json({ stages: await stages(env.DB, sub, lang), sounds: lang.nodes.some((n) => n.sound), pair: !isLanguage(lang) && !!lang.pair, table: !isLanguage(lang) && lang.table ? await table(env.DB, sub, lang) : null })
   // The tutor's record of this learner and their facts, as it reads them
   // (worker/record.ts, worker/facts.ts).
   if (path === '/record' && method === 'GET') return json({ ...(await record(env.DB, sub, lang, tz)), facts: await facts(env.DB, sub, lang, tz) })
