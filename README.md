@@ -620,8 +620,9 @@ those ten.
 - Tables: the app draws an ordinary markdown table (`table` in
   `src/lib/markdown.ts`). It isn't a widget with a marker, because the tutors
   already write tables that way without being told, and a spelling lesson
-  showed one as rows of bars and dashes (December 2026). A wide one scrolls
-  sideways on its own. The language tutors are still asked not to list forms
+  showed one as rows of bars and dashes (December 2026). Rows stay on one
+  line, and a wide table scrolls sideways on its own, fading at the edge
+  where there's more: squeezed into a phone, its cells were hard to compare. The language tutors are still asked not to list forms
   in tables, since that's many new things at once.
 - Pictures the tutor draws itself (`src/lib/picture.ts`, December 2026):
   in a math lesson the tutor wanted to show 17 × 14 as a floor cut into

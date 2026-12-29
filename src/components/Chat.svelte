@@ -636,11 +636,34 @@
   .msg :global(:has(+ .gone:last-child)) { margin-bottom: 0; }
   .msg.assistant:not(:has(> :global(:not(.gone)))) { display: none; }
   .msg :global(ul), .msg :global(ol) { margin: 0 0 0.6em; padding-inline-start: 1.3em; }
-  /* A table wider than the screen scrolls sideways on its own. */
-  .msg :global(.table) { max-width: 100%; margin: 0 0 0.6em; overflow-x: auto; }
-  .msg :global(table) { border-collapse: collapse; overflow-wrap: normal; word-break: normal; }
+  /* A table keeps its rows on one line and scrolls sideways when it's wider
+     than the screen. It fades at an edge where there's more, following the
+     scroll; one that fits has nothing to scroll, so it doesn't fade. */
+  @property --fade-start { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @property --fade-end { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  @keyframes edges {
+    from { --fade-start: 0px; --fade-end: 40px; }
+    15% { --fade-start: 40px; }
+    85% { --fade-end: 40px; }
+    to { --fade-start: 40px; --fade-end: 0px; }
+  }
+  .msg :global(.table) {
+    --side: 90deg;
+    max-width: 100%;
+    margin: 0 0 0.6em;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    mask-image: linear-gradient(var(--side), transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+    animation: edges linear both;
+    animation-timeline: scroll(self inline);
+  }
+  .msg :global(.table[dir='rtl']) { --side: 270deg; }
+  /* Right in the message, it can use the whole width of the chat. */
+  .msg.assistant > :global(.table) { width: max-content; max-width: calc(100% / 0.88); }
+  .msg :global(table) { width: max-content; border-collapse: collapse; overflow-wrap: normal; word-break: normal; }
   .msg :global(table .say), .msg :global(table .marked) { white-space: nowrap; }
-  .msg :global(th), .msg :global(td) { padding: 7px 18px 7px 0; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+  /* Only a cell with a whole sentence in it wraps. */
+  .msg :global(th), .msg :global(td) { max-width: 17em; padding: 7px 18px 7px 0; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
   .msg :global(th) { font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); }
   .msg :global(tr > :last-child) { padding-inline-end: 0; }
   .msg :global([dir='rtl'] th), .msg :global([dir='rtl'] td) { padding: 7px 0 7px 18px; }
