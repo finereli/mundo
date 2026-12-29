@@ -617,10 +617,16 @@ those ten.
   true`, which tells the app's parser to draw the learner's answer again) and the math course's `widgets`. A contributor wrote the
   pictures (PR #1); the hover, the tap and the chips came after, in
   December 2026.
+- Tables: the app draws an ordinary markdown table (`table` in
+  `src/lib/markdown.ts`). It isn't a widget with a marker, because the tutors
+  already write tables that way without being told, and a spelling lesson
+  showed one as rows of bars and dashes (December 2026). A wide one scrolls
+  sideways on its own. The language tutors are still asked not to list forms
+  in tables, since that's many new things at once.
 - Pictures the tutor draws itself (`src/lib/picture.ts`, December 2026):
   in a math lesson the tutor wanted to show 17 × 14 as a floor cut into
   four pieces, and could draw only number lines and graphs. It typed a
-  table, which the app doesn't draw, then bent a graph into a rectangle.
+  table, which the app didn't draw then, and bent a graph into a rectangle.
   Eli turned down a widget for rectangles, since we can't predict what a
   tutor will need to draw, so it writes plain `<svg>` in its message. The
   default style is in `picture-style.ts`: classes for what you're talking

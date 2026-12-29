@@ -636,6 +636,14 @@
   .msg :global(:has(+ .gone:last-child)) { margin-bottom: 0; }
   .msg.assistant:not(:has(> :global(:not(.gone)))) { display: none; }
   .msg :global(ul), .msg :global(ol) { margin: 0 0 0.6em; padding-inline-start: 1.3em; }
+  /* A table wider than the screen scrolls sideways on its own. */
+  .msg :global(.table) { max-width: 100%; margin: 0 0 0.6em; overflow-x: auto; }
+  .msg :global(table) { border-collapse: collapse; overflow-wrap: normal; word-break: normal; }
+  .msg :global(table .say), .msg :global(table .marked) { white-space: nowrap; }
+  .msg :global(th), .msg :global(td) { padding: 7px 18px 7px 0; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+  .msg :global(th) { font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); }
+  .msg :global(tr > :last-child) { padding-inline-end: 0; }
+  .msg :global([dir='rtl'] th), .msg :global([dir='rtl'] td) { padding: 7px 0 7px 18px; }
   .msg :global(blockquote) { margin: 0 0 0.6em; padding-inline-start: 10px; border-inline-start: 3px solid var(--border); color: var(--text-secondary); }
   .msg :global(pre) { margin: 0 0 0.6em; padding: 8px 10px; border-radius: 8px; background: var(--bg-hover); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.4; overflow-x: auto; white-space: pre; }
   .msg :global(.he) { font-style: normal; font-size: 1.12em; }

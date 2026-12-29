@@ -1,4 +1,4 @@
-// The little markdown the tutor writes: paragraphs, lists, headings,
+// The little markdown the tutor writes: paragraphs, lists, tables, headings,
 // **bold**, *italic*, `code`, ``` blocks, {{mark: ec[o]nomy}} letters, [links](https://...), > quotes, and [[words]]
 // to hear, which become buttons that play them. Everything is escaped first;
 // only these come back as markup, and only http(s) links. Adapted from Slow
@@ -120,6 +120,26 @@ function lines(para: string[]): string[] {
   return runs.map((r) => `<p${way(r[0])}>${r.map(inline).join('<br>')}</p>`)
 }
 
+// A table, the way markdown writes one: a row of names, a row of dashes, then
+// the rows. The tutor writes them unasked, so the app draws them.
+const RULE = /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/
+// The cells of a row. A | inside a marker, a word to hear or code isn't an edge.
+function cells(row: string): string[] {
+  const out = ['']
+  for (const m of row.trim().replace(/^\|/, '').matchAll(/\[\[[^\]]*\]\]|\{\{(?:[^{}]|\{\{[^{}]*\}\})*\}\}|`[^`]*`|\\\||[\s\S]/g))
+    m[0] === '|' ? out.push('') : (out[out.length - 1] += m[0] === '\\|' ? '|' : m[0])
+  if (out.length > 1 && !out.at(-1)!.trim()) out.pop()
+  return out.map((c) => c.trim())
+}
+const isTable = (head: string, rule = '') => head.includes('|') && rule.includes('|') && RULE.test(rule) && cells(head).length === cells(rule).length
+function table(head: string, rule: string, rows: string[]): string {
+  const names = cells(head)
+  const align = cells(rule).map((c) => (c.endsWith(':') ? (c.startsWith(':') ? 'center' : 'end') : ''))
+  const row = (cs: string[], tag: 'th' | 'td') =>
+    `<tr>${names.map((_, i) => `<${tag}${way(cs[i] ?? '')}${align[i] ? ` style="text-align:${align[i]}"` : ''}>${inline(cs[i] ?? '')}</${tag}>`).join('')}</tr>`
+  return `<div class="table"${way(names.join(' '))}><table>${names.some(Boolean) ? `<thead>${row(names, 'th')}</thead>` : ''}<tbody>${rows.map((x) => row(cells(x), 'td')).join('')}</tbody></table></div>`
+}
+
 // The tutor's own drawings (lib/picture.ts) come out before the math, each
 // a paragraph of its own. One still being written shows a line in its place.
 const SVG = /(?:^[ \t]*```\w*[ \t]*\n\s*)?<svg\b[\s\S]*?(?:<\/svg>(?:\s*?\n[ \t]*```[ \t]*$)?|$(?![\s\S]))/gm
@@ -146,7 +166,9 @@ export function markdown(src: string): string {
   // A fenced block (```) is set in a fixed-width font as is: the tutor draws
   // sentences with brackets and labels that must line up.
   let pre: string[] | null = null
-  for (const raw of src.replace(/\r/g, '').split('\n')) {
+  const all = src.replace(/\r/g, '').split('\n')
+  for (let i = 0; i < all.length; i++) {
+    const raw = all[i]
     const line = raw.trimEnd()
     if (/^\s*```/.test(line)) {
       if (pre) {
@@ -161,6 +183,15 @@ export function markdown(src: string): string {
     }
     if (pre) {
       pre.push(raw)
+      continue
+    }
+    if (isTable(line, all[i + 1])) {
+      flushPara()
+      flushList()
+      const from = i + 2
+      i++
+      while (all[i + 1]?.includes('|')) i++
+      out.push(table(line, all[from - 1], all.slice(from, i + 1)))
       continue
     }
     const ul = line.match(/^\s*[-*•]\s+(.*)$/)
@@ -270,6 +301,11 @@ export function parts(src: string, streaming = false): Part[] {
   // whole. A card still being written fills as it comes.
   if (streaming) {
     src = src.replace(/\{\{(?!\s*remind:)[^}]*\}?$/, '')
+    // The first row of a table looks like a line of bars until its dashes come.
+    src = src.replace(/(^|\n)\|[^\n]*(?:\n[|\s:-]*)?$/, (all, _, at: number) => {
+      const [head, rule] = all.replace(/^\n/, '').split('\n')
+      return /(^|\n)\|[^\n]*$/.test(src.slice(0, at)) || isTable(head, rule) ? all : ''
+    })
     const card = [...src.matchAll(/^\{\{\s*(\/?)(problem|edit)\s*\}\}\s*$/gm)].at(-1)
     if (card && !card[1]) src += `\n{{/${card[2]}}}`
   }
