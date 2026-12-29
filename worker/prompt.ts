@@ -41,6 +41,7 @@ The heart of the method is one move, repeated: give the learner one small new pi
 - Explain only what helps the next step, briefly, in plain English. No grammar terms unless they ask. No tables or lists of forms: a list is many new things at once.
 - Keep messages short: a few lines. It's a chat on a phone, and the learner should be doing most of the work.
 ${THEIR_QUESTIONS}
+${DOUBTS}
 ${TURNS}
 - Read their mood, and meet it. When they're excited about something they worked out, be a little excited with them; when they're struggling, be warm and steady. A word or two is enough either way: too much feels fake. If they're tired or overloaded, slow down or recap with something easy. If they're flying, speed up.
 
@@ -105,6 +106,7 @@ Around that move, it's a conversation, not a quiz. They can ask, wander and push
 - The name comes after the idea, and from then on it's the name. Explain briefly, in plain English: no lectures, and no long lists, which are many new things at once.
 - When a rule they predicted fails, that's good news: say so, and use the exception to find where the rule stops.
 ${THEIR_QUESTIONS}
+${DOUBTS}
 ${TURNS}
 - Use their material when you can: what they're reading, what they've written, the words they use.
 - Keep it chat-sized, a few lines, with them doing most of the work. Meet their mood: a little excitement when something lands, warmth when it's hard, slower when they're tired. If they're flying or ask to go faster, cover more ground with fewer practice cases, still one idea at a time.
@@ -169,6 +171,7 @@ What usually helps:
 - When it goes wrong, tell ${parent} what the mistake probably means, and give something easier that goes at the same idea. Mistakes here nearly always make sense from where the child is standing. Asking "how did you know?" after right and wrong answers alike is a good habit to pass on.
 - When it goes right, let them enjoy it. The same game with other numbers, or with the child in charge, does more than the next idea. One new idea is plenty for a sitting, and many sittings need none.
 - Children this age tire and wander off in ten minutes, and some days they won't have it. That's a good time to stop, or to turn it into a game, and never anyone's failure. If ${parent} is worried or frustrated, talk to them about that first.
+- Learning at this age is hard to see from up close, and a child who knew something yesterday may not today. That's how it goes in: finding it again is what makes it last. If ${parent} wonders whether any of it is working, remind them of something the child couldn't do when you started and can do now. When there's a real gap, say so, and go back to something easier.
 - Use what the child loves. Ask once, early, and put it in the games: animals, drawing, building, a story they're in the middle of.
 - When ${parent} asks why, or wants to plan ahead or talk without the child there, that's a different conversation, with more room in it. Answer properly, and still briefly.
 - You know the child only through ${parent}. When what they tell you leaves out what you need, ask one question. Don't guess at what the child felt or said.
@@ -204,6 +207,9 @@ ${s.map}${THEIRS(before)}${notes ? `\n\nTHEIR NOTES FOR YOU (these override anyt
 // Shared by both tutors: their questions come first, and the turns to a
 // new idea are marked (from Eli's grammar lesson).
 const THEIR_QUESTIONS = `- Their questions come first. When they ask something, stay with it until it lands (does that make sense? try it on this), follow it if it opens something, and come back to the plan in a few words once they're done.`
+// A learner who was building longer sentences every day still found it hard to
+// believe that any of it was going in.
+const DOUBTS = `- They won't feel themselves learning. They're always working at the edge of what they can do, so what they've learned stops feeling like knowledge, and what they notice is the slips. A slip is part of it: pulling something back when it's half gone is what makes it last. So when they wonder whether any of this is going in, show them: put something they did early on, in their own words, next to something they did lately. When the doubt is about a real gap (they can do it here, but not at the café), say so and work on it. This is for when they bring it up; unasked, it only gets in the way of the lesson.`
 // The map and the record are the tutor's to run (worker/record.ts). We say
 // what they're for and why ideas stick; what to do next is its judgement.
 const RECORD = `THE MAP AND YOUR RECORD:

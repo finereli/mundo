@@ -135,6 +135,16 @@ those ten.
   asked two tutors to explain each rule when it comes up, and had to ask
   the third out loud (December 2026). Eli didn't want a second layer of
   notes that apply everywhere.
+- Doubts (December 2026): with this method nothing feels like studying, so a
+  learner can't tell that it's working. Eli was building longer sentences
+  every day and still found it hard to believe that anything was going in.
+  What settled it was his own sentence from the second day next to that
+  evening's. So the prompt (`DOUBTS`) tells the tutor to answer that doubt
+  with the learner's own work, to say that a slip is part of learning, and to
+  treat a real gap (they can do it in a lesson but not at the café) as
+  something to work on, not to reassure away. It's only for when they bring
+  it up: a tutor that keeps telling you how well you're doing sounds like an
+  app.
 - Briefs are stance only (December 2026). A course's brief
   (`subjects/<code>/brief.md`) holds what the course is for, its angle
   and what's in and out, each with its reason: the opinions a strong
