@@ -12,6 +12,9 @@
   const stages = $derived(tutor.progress?.stages ?? [])
   const used = (ideas: Array<{ days: number }>) => ideas.filter((i) => i.days).length
   const all = $derived(stages.flatMap((s) => s.ideas))
+  // How much of the circles is filled in: a full one is one, a half one a half.
+  // Rounded down, so 100% is only when they're all full.
+  const percent = $derived(all.length ? Math.floor((all.reduce((n, i) => n + Math.min(i.days, 2) / 2, 0) / all.length) * 100) : 0)
   let open = $state<string | null>(null)
   const often = (days: number) => (days > 1 ? `${days} days` : days ? '1 day' : '')
 
@@ -35,7 +38,8 @@
     <p class="hint">…</p>
   {:else}
     <h2>{tutor.course?.name}</h2>
-    <p class="sum">You've used {used(all)} of {all.length} ideas so far.</p>
+    <p class="percent"><strong>{percent}%</strong> <span>{used(all)} of {all.length} ideas so far</span></p>
+    <div class="bar" aria-hidden="true"><div style:width="{percent}%"></div></div>
     <ul class="stages">
       {#each stages as s (s.name)}
         {@const isOpen = open === s.name}
@@ -55,7 +59,7 @@
       {/each}
     </ul>
     <p class="key"><span><i class="full"></i> used on two days or more</span><span><i class="some"></i> used on one day</span><span><i></i> not yet</span></p>
-    <p class="small">An empty circle can also be something you know that hasn't come up yet.</p>
+    <p class="small">An empty circle can also be something you know that hasn't come up yet.{#if tutor.course?.kind === 'language'}{' '}Your tutor can't hear you, so a sound counts on the days it comes up in a lesson.{/if}</p>
 
     {#if table}
       <h2 class="next">Times tables</h2>
@@ -81,6 +85,10 @@
   .hint { color: var(--text-secondary); text-align: center; padding: 30px 10px; }
   h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
   .next { margin-top: 32px; }
+  .percent { margin: 6px 0 8px; font-size: 0.92rem; color: var(--text-secondary); }
+  .percent strong { margin-inline-end: 6px; font-size: 1.7rem; font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; margin-bottom: 14px; border-radius: 4px; background: var(--bg-hover); overflow: hidden; }
+  .bar div { height: 100%; border-radius: 4px; background: var(--accent); }
   .sum { margin: 4px 0 12px; font-size: 0.92rem; color: var(--text-secondary); }
   ul { list-style: none; margin: 0; padding: 0; }
   .stages > li { border-bottom: 1px solid var(--border); }

@@ -25,6 +25,7 @@ export interface Idea {
   kind?: string // "word" in the languages' graphs: the tutor knows words, so they're left off the map
   note?: string // how they meet it: examples, then the idea, then new cases
   stage?: string // the part of the course it's in, for the progress page
+  sound?: boolean // heard, not typed: it counts on the days it came up
 }
 
 const WHAT = ['met', 'explained', 'used', 'missed'] as const
@@ -132,13 +133,16 @@ const rowsOf = async (db: D1Database, sub: string, lang: string) =>
 const changesOf = async (db: D1Database, sub: string, lang: string) =>
   (await db.prepare('SELECT idea, name, needs, removed, why FROM map_changes WHERE user_sub = ? AND lang = ? ORDER BY created_at').bind(sub, lang).all<Change>()).results
 
+// Which entries count as progress: using an idea, or any time a sound came up.
+const COUNTS = (sound: boolean | undefined, what: What) => what === 'used' || (!!sound && what !== 'missed')
+
 // How far they've got in each course: the ideas on their map they've used at
 // least once, of all of them. For the catalog, so it's rough on purpose:
 // someone who knew half the course already looks further back than they are.
 // The courses come as an argument, since they import this file.
 export async function progress(db: D1Database, sub: string, courses: { [lang: string]: Course }): Promise<{ [lang: string]: { used: number; of: number } }> {
   const [used, changes] = await Promise.all([
-    db.prepare("SELECT DISTINCT lang, idea FROM record WHERE user_sub = ? AND what = 'used'").bind(sub).all<{ lang: string; idea: string }>(),
+    db.prepare('SELECT DISTINCT lang, idea, what FROM record WHERE user_sub = ?').bind(sub).all<{ lang: string; idea: string; what: What }>(),
     db.prepare('SELECT lang, idea, removed FROM map_changes WHERE user_sub = ?').bind(sub).all<{ lang: string; idea: string; removed: number }>(),
   ])
   const out: { [lang: string]: { used: number; of: number } } = {}
@@ -146,21 +150,25 @@ export async function progress(db: D1Database, sub: string, courses: { [lang: st
     if (!courses[lang]) continue
     const map = new Set(courses[lang].nodes.filter((n) => n.kind !== 'word').map((n) => n.id))
     for (const c of changes.results) if (c.lang === lang) c.removed ? map.delete(c.idea) : map.add(c.idea)
-    out[lang] = { used: used.results.filter((r) => r.lang === lang && map.has(r.idea)).length, of: map.size }
+    const sounds = new Set(courses[lang].nodes.filter((n) => n.sound).map((n) => n.id))
+    out[lang] = { used: new Set(used.results.filter((r) => r.lang === lang && map.has(r.idea) && COUNTS(sounds.has(r.idea), r.what)).map((r) => r.idea)).size, of: map.size }
   }
   return out
 }
 
 // The progress page: every idea on their map, by stage, with how many days
 // they've used it on. It only counts, like the rest: days say more than times,
-// since an idea used on several days has held overnight.
+// since an idea used on several days has held overnight. A sound counts on the
+// days it came up: the tutor can't hear them, so it seldom logs one as used,
+// and most of the sounds would have stayed empty however well they read.
 export interface Stage {
   name: string
   ideas: Array<{ name: string; days: number }>
 }
 export async function stages(db: D1Database, sub: string, c: Course): Promise<Stage[]> {
   const [rows, changes] = await Promise.all([rowsOf(db, sub, c.code), changesOf(db, sub, c.code)])
-  const days = new Map([...byIdea(rows.filter((r) => r.what === 'used'))].map(([idea, r]) => [idea, new Set(r.map((x) => x.day)).size]))
+  const sounds = new Set(c.nodes.filter((n) => n.sound).map((n) => n.id))
+  const days = new Map([...byIdea(rows.filter((r) => COUNTS(sounds.has(r.idea), r.what)))].map(([idea, r]) => [idea, new Set(r.map((x) => x.day)).size]))
   const change = new Map(changes.map((ch) => [ch.idea, ch]))
   const out = new Map<string, Stage['ideas']>()
   const add = (stage: string, id: string, name: string) => out.set(stage, [...(out.get(stage) ?? []), { name, days: days.get(id) ?? 0 }])

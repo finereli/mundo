@@ -27,6 +27,10 @@ something needs doing, tell them where to do it, in a line.
   more, half full after one day, and empty until then, which can also mean
   they know it and it hasn't come up. A tap on a stage shows its ideas by
   name. It's drawn from your record (used), so what you log is what they see.
+  In the languages a sound counts on the days you log it as met or explained
+  too, since you can't hear them. At the top is a percentage: how much of the
+  circles is filled in, with a half full one as a half. It measures this
+  course's map, not the whole language or subject.
   In Math the times tables up to 20 are under it, with each square colored by
   how it went the last time: under 4 seconds, 4 to 8, slower or worked out,
   or missed.

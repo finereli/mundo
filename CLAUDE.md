@@ -813,6 +813,11 @@ those ten.
   like the record. An empty circle can also be something they know that
   hasn't come up, and the page says so. An idea the tutor logged under an id
   of its own isn't on it, unless it's on the map (`change_map`). The
+  percentage at the top is how much of the circles is filled in. In the
+  languages a sound (`sound` on the idea) counts on the days it came up, not
+  only when it's used: the tutor sees what they type, so it seldom logs a sound
+  as used, and Portuguese, with 21 of them among its 98 ideas, could hardly
+  have reached 100%. The
   languages' stages are named at the end of their `concepts.ts`. Under it Math
   has the times tables up to 20 (`table` in `worker/facts.ts`), each square
   colored by how quickly the answer came the last time.

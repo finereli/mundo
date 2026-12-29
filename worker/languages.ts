@@ -45,11 +45,13 @@ function map(brief: string, nodes: Idea[]) {
   return `${brief.slice(brief.indexOf('## 1.')).trim()}\n\n## The ideas, and what each rests on\n\n${mapLines(nodes)}`
 }
 
-// Each idea with the stage it's in, for the progress page.
+// Each idea with the stage it's in, for the progress page, and whether it's a
+// sound: the tutor only sees what they type, so it can rarely say they used one.
+const SOUND = /^(sound|stress)-|^final-devoicing$|^cyrillic-reading$/
 function staged(nodes: Idea[], stages: Array<[name: string, from: string]>): Idea[] {
   const starts = new Map(stages.map(([name, from]) => [from, name]))
   let stage = stages[0][0]
-  return nodes.map((n) => ({ ...n, stage: (stage = starts.get(n.id) ?? stage) }))
+  return nodes.map((n) => ({ ...n, sound: SOUND.test(n.id), stage: (stage = starts.get(n.id) ?? stage) }))
 }
 
 export const LANGUAGES: Record<string, Language> = {
