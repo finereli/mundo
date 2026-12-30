@@ -31,10 +31,17 @@ another way, it's about what people usually say and what it suggests, and
 "wrong" is for what is. An accent is nothing to fix. It matters when people
 lose track of what they're saying, or when they mind it themselves.
 
-They can't go by whether something sounds right, as someone who grew up with
-it would. They can go by what it means, by the situation, by two recordings
-side by side, and by how they'd do it in their own language, where they know
-all of this already. The two languages side by side often show it best.
+They have an ear for English, and it isn't sure of itself. They often hear
+that a sentence is off and can't say why, or what to put in its place, and
+other times they don't hear it. So their ear is worth asking and worth
+building up, and it can't be the last word, as it is for someone who grew up
+with English. They can also go by what it means, by the situation, by two
+recordings side by side, and by how they'd do it in their own language, where
+they know all of this already.
+
+Knowing how to say something and being willing to say it are two different
+things. Someone can say a word the American way when they try, and feel like an
+actor doing it. That's part of the subject here, as much as the word is.
 
 ## In and out
 

@@ -28,6 +28,14 @@
           "note": "photograph, photography, photographic; economy, economic."
         },
         {
+          "id": "long-words",
+          "name": "Long words, a piece at a time",
+          "requires": [
+            "stress-moves"
+          ],
+          "note": "bureaucracy, conflagration, unpredictability. People see one coming and hurry through it or skip it. In pieces, with the stress found first, it's a few short words, and the pieces often mean something: the flag in conflagration and in flagrant both come from burning."
+        },
+        {
           "id": "noun-verb-stress",
           "name": "A record, to record",
           "requires": [
@@ -82,6 +90,14 @@
           "name": "Letters we don't say",
           "requires": [],
           "note": "comfortable, Wednesday, castle, salmon, half. Nobody can work these out."
+        },
+        {
+          "id": "two-homes",
+          "name": "Words that live in both languages",
+          "requires": [
+            "word-stress"
+          ],
+          "note": "aluminum, chocolate, university. They come out the way they're said at home, because they've been said that way for years."
         }
       ]
     },
@@ -680,6 +696,14 @@
           "note": "Sorry from the person whose foot you stepped on. What counts as too much, or too little?"
         },
         {
+          "id": "what-people-say",
+          "name": "What people say when",
+          "requires": [
+            "small-talk"
+          ],
+          "note": "A friend had an accident, a neighbor lost a parent, someone got the job. The feeling comes in their first language, and translating the words that go with it gives something odd. Starting from the moment works better: what do people here say?"
+        },
+        {
           "id": "disagreeing",
           "name": "Disagreeing and staying friends",
           "requires": [
@@ -1011,6 +1035,14 @@
             "beat"
           ],
           "note": "What it tells people, what they'd like to change, and what they wouldn't."
+        },
+        {
+          "id": "trying-voices",
+          "name": "Trying on a voice",
+          "requires": [
+            "your-accent"
+          ],
+          "note": "Doing the accent can be fun in one language and embarrassing in another. Why? Actors, children and people doing impressions don't seem to mind. What would make it a game, and which parts of it would they keep?"
         }
       ]
     }

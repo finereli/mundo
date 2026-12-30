@@ -329,13 +329,15 @@ those ten.
   punctuation and writing) were written by Opus for a home-schooled learner's language arts
   (The Core's grammar stage), and the learners correct them by using
   them: nobody reviewed them first.
-- English fluency (`en-fluent`, 118 concepts in eleven areas,
+- English fluency (`en-fluent`, 122 concepts in eleven areas,
   `subjects/en-fluent/`, December 2026): for people who are fluent and grew up
   with another language, so that they can be as much themselves in English as
   they are at home. A learner like that took the spelling course and kept getting
   lost, because it asks the ear to settle questions (is the *a* in *cabin*
   the one in *cape*?) and theirs couldn't. The grammar course assumes the same
-  ear. It took four tries to find the goal. We thought of English built from its
+  ear. (They do have one: a learner rewrote a short message three times because
+  they heard that it was off. It just isn't sure, so it can't be the last word.)
+  It took four tries to find the goal. We thought of English built from its
   parts, like Portuguese, then of reading aloud, then of staying with a passage,
   and Eli found each one too narrow: they were skills, and the goal is above
   them. One question runs under all of it: why this way and not another, and
