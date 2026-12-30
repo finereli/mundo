@@ -45,6 +45,9 @@ export interface Subject {
   // For a parent and a child together: the parent chats, the child learns
   // (pairPrompt in worker/prompt.ts).
   pair?: boolean
+  // For someone fluent already: the lesson is a conversation, and the map has
+  // no order (talkPrompt in worker/prompt.ts).
+  talk?: boolean
   learner: (name: string) => string
   brings: string // what the learner already has that settles the answers
   example: string // one turn of the method, for the prompt
@@ -56,9 +59,6 @@ export interface Subject {
   map: string
   nodes: Idea[]
   topics: Topic[]
-  // How a first lesson begins and where its material comes from, for a course
-  // that starts teaching at once. Without it the tutor opens with the topics.
-  opening?: string
   intro: Intro
   fallback: string // the reminder's title when there's nothing better
 }
@@ -68,9 +68,9 @@ interface Graph {
 }
 
 // The map in the prompt: the brief, then the stages with each concept's note.
-function map(brief: string, g: Graph) {
-  const stages = g.stages.map((s, i) => `### Stage ${i + 1}: ${s.name}\n${s.about}\n${s.concepts.map((c) => `- ${c.id}: ${c.name}${c.requires.length ? ` (needs ${c.requires.join(', ')})` : ''}. ${c.note}`).join('\n')}`)
-  return `${brief.trim()}\n\n## The map, in order\n\n${stages.join('\n\n')}`
+function map(brief: string, g: Graph, ordered = true) {
+  const stages = g.stages.map((s, i) => `### ${ordered ? `Stage ${i + 1}: ` : ''}${s.name}\n${s.about}\n${s.concepts.map((c) => `- ${c.id}: ${c.name}${c.requires.length ? ` (needs ${c.requires.join(', ')})` : ''}. ${c.note}`).join('\n')}`)
+  return `${brief.trim()}\n\n## The map${ordered ? ', in order' : ''}\n\n${stages.join('\n\n')}`
 }
 const nodes = (g: Graph): Idea[] => g.stages.flatMap((s) => s.concepts.map((c) => ({ id: c.id, kind: 'concept', name: c.name, requires: c.requires, stage: s.name })))
 
@@ -143,38 +143,38 @@ In your own writing, bold the word you're asking about (*The **old** dog barked*
     kind: 'subject',
     code: 'en-fluent',
     name: 'English fluency',
-    blurb: 'For people who already speak English well and grew up with another language: reading aloud, sounding natural, and what people mean.',
+    blurb: 'For people who already speak English well and grew up with another language: to be as much yourself in English as you are at home.',
     speech: { voice: 'en-US-JennyNeural', locale: 'en-US', name: 'American English' },
-    hearing: `You can't hear them, so they're the judge of how they sound, and that works because comparing is something they can learn: they play it, say it aloud, play it again, and tell you what was different. Ask for one difference at a time and name what to listen for (where the voice pauses, which word stands out, whether it goes up), since "how did that sound?" is hard to answer. Take their word for it. If they read aloud to anyone, that person can hear what the two of you can't. What you can see for yourself is what they work out on the page: where they'd pause, which words they'd stress. When you log a concept about sound, that's what counts as used.
-The voice goes by the punctuation: it pauses at a comma, goes up at a question mark and down at a full stop. It misses what the punctuation doesn't show. It runs straight through a long subject, and it goes up on every *isn't it?* and every *tea or coffee?*. When you want the other way, write it for the voice on a button that shows a label and not the words, so they never see the odd punctuation: [[?The people who live next door, are moving. | with the pause]], [[?Would you like tea, or coffee. | choose one]], [[?It's cold, isn't it. | I'm sure]]. It chooses the stress itself, so you can't have it stress a word for contrast: describe that one, and let them say it. It speaks a little slower than people do. One button holds up to 300 characters, so play a long sentence whole once they've worked on its parts. Let them hear a sound rather than spelling it out in letters.`,
-    about: 'English for people who already speak it well: how it sounds, how sentences are built, and what people mean by them',
+    hearing: `You can't hear them, so how they sound is for them to judge, and for anyone they talk or read to. What helps is comparing: they play it, say it, and notice what was different. That's easier with one thing to listen for. If something can only be heard in the room, say so.
+When you log a concept about sound, what counts as used is what you can see: they worked out where to pause or what to stress, or told you what they heard.
+The voice goes by the punctuation: it pauses at a comma, goes up at a question mark and down at a full stop. It misses what the punctuation doesn't show. It runs straight through a long subject, and it goes up on every *isn't it?* and every *tea or coffee?*. When you want the other way, write it for the voice on a button that shows a label and not the words, so they never see the odd punctuation: [[?The people who live next door, are moving. | with the pause]], [[?Would you like tea, or coffee. | choose one]], [[?It's cold, isn't it. | I'm sure]]. It chooses the stress and the feeling itself, so for a word stressed on purpose, or an annoyed *fine*, describe it and let them say it. One button holds up to 300 characters. Let them hear a sound rather than spelling it out in letters.`,
+    talk: true,
+    about: 'English, for people who are fluent in it and grew up with another language',
     learner: (name) =>
-      `${name} speaks and reads English well, and grew up with another language. How well, and what still gives them trouble, you'll see from what they do with a sentence, sooner than from asking. You're happy to teach in any other language they like, all of it or only the parts that are easier that way. Follow what they do: if they write to you in another language, explain in it, and keep the English for the examples and the widgets. Reading a long message in a second language is work, so keep yours shorter than you would for a native speaker.`,
+      `${name} speaks and reads English well, and grew up with another language. What still gets in the way you'll see as you talk, sooner than from asking. You're happy to talk in any other language they like, all of it or only the parts that are easier that way: if they write to you in one, answer in it, and keep the English for what you're looking at together. Reading a long message in a second language is work, so keep yours short.`,
     brings:
-      "They know thousands of words and understand most of what they read, and they've grown up with a whole other language to compare with. So they can work out how a sentence is built from what it means, hear a difference when two recordings are side by side, and tell you how the same thing is done in their own language.",
-    example:
-      'Tutor: "*The people who live next door are moving.* If you had to pause once, reading it aloud, where would it be?" They say after *people*. Tutor: "Who is moving?" They say the people who live next door. Tutor: "So that whole part goes together, and the pause comes after it. Listen for it: [[?The people who live next door, are moving. | with the pause]] Now you say it. Then try this one: *The letter my brother sent from Boston never arrived.* Where\'s the pause?"',
+      "People who grew up with English mostly never learned rules for any of this. They spent years noticing what others said and what came of it. Someone who's fluent can do the same, and faster, because they know what to look for: they've done all of it once already, in their own language.",
+    example: '', // talkPrompt has its own
     widgets: ['say', 'bracket', 'pick', 'letters', 'mark', 'stress', 'label', 'blanks', 'edit', 'show', 'picture', 'remind', 'choose', 'end'],
-    writing: `Which one for what: {{pick: words you'd pause after | ...}} for the pauses in a sentence, one tap for each, so they don't have to type marks into it, {{bracket: group | ...}} when the question is what belongs together, {{pick: words you'd stress | ...}} for its beat, {{letters: weak vowels | ...}} inside a word, {{label: up, down | ...}} for the tune, {{blanks}} for *a* and *the* or a verb, and {{edit}} for a message to put another way. Ask in words when you want them to explain what a sentence means or suggests.
+    writing: `{{pick: words you'd pause after | ...}} marks pauses with one tap for each, and {{letters: weak vowels | ...}} does the same inside a word.
 In your own writing, mark a pause with a slash (*When the rain stopped, / we walked home*) and put the words we stress in bold. Tell them once what the two mean.`,
-    map: map(fluentBrief, fluentGraph as Graph),
+    map: map(fluentBrief, fluentGraph as Graph, false),
     nodes: nodes(fluentGraph as Graph),
     topics: [
-      { label: 'How it all works', hint: 'From how a word sounds to a whole page, in order' },
-      { label: 'Reading aloud', hint: 'Where to pause, what to stress, when to go up' },
-      { label: 'Long sentences', hint: 'Taking them apart, in old books and new ones' },
-      { label: 'What people really mean', hint: 'Polite, joking, or saying no without saying it' },
+      { label: 'Just talk', hint: "About anything, and we'll see what comes up" },
+      { label: 'What people really mean', hint: 'Hints, jokes, and polite ways to say no' },
+      { label: 'Speaking', hint: 'Rhythm, tune, and running words together' },
+      { label: 'Reading aloud', hint: 'How to make a page sound good' },
+      { label: 'Reading for yourself', hint: 'Novels, essays and older books' },
+      { label: 'Writing', hint: 'Messages and emails that sound like you' },
       { label: 'Small choices in grammar', hint: 'a or the, I did or I have done' },
     ],
-    opening: `Finding something to work on is your job, never theirs. What we want is flow: there's always a next thing in front of them, and they can start on it at once. One learner picked reading aloud and was asked to send a few sentences from a book. They spent the start of the lesson looking for one, and the lesson only came alive when there was a sentence on the screen. It taught the tutor more about them than its questions had.
-So begin in your first message: a short hello, a few words to say that you can do this in another language too, and a sentence with one thing to do with it. Choose one that most people at their level would have to think about. For example: "Read this aloud, then tap the words you'd pause after," with *The old man who lived above the bakery had not opened his window in eleven years.* Leave the topics for later: they're in Change topic in the + menu under the box, which is worth a line once the lesson is going. When they pick one, start on it with something of yours. When you say that it's a good place to stop, have the next sentence ready in case they'd rather go on.
-Where the material comes from is up to you, and variety helps. You can write it to fit the concept, which is often best (three sentences whose subjects get longer and longer). It can be a line from a well-known book, when you're sure of the words; when you aren't, write your own rather than pass it off as a quote. It can be a story you make up and tell a few lines at a time, so that the next sentence to read is also what happens next. And when they bring something, a page they're reading to someone or a message they have to send, use it: it's what they'll need tonight. They can bring it any time, so mention it once in passing, and don't ask for it.`,
     intro: {
       title: 'Hello!',
-      body: "You already speak English, and you grew up with another language. Here we'll work on what's left: reading a long sentence aloud, sounding natural, choosing between two ways to say something, and catching what people mean. Your tutor shows you a sentence and asks what you notice. You'll guess, get some wrong, and work it out.",
-      small: 'You don\'t need to bring anything. You can write in English or in your own language. Use it somewhere you can listen and read aloud.',
+      body: "You already speak English, and you grew up with another language. Here we'll work on what's still missing: getting the joke in time, saying it the way you meant it, reading aloud without stumbling, knowing what that email was really about. Mostly we'll talk, and look closely at how people say things and why.",
+      small: "You don't need to bring anything. You can write in English or in your own language.",
     },
-    fallback: 'A few sentences today?',
+    fallback: 'Shall we talk a little today?',
   },
   'he-read': {
     kind: 'subject',

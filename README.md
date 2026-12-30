@@ -329,31 +329,33 @@ those ten.
   punctuation and writing) were written by Opus for a home-schooled learner's language arts
   (The Core's grammar stage), and the learners correct them by using
   them: nobody reviewed them first.
-- English fluency (`en-fluent`, 71 concepts in nine stages,
-  `subjects/en-fluent/`, December 2026): from very good English to the
-  English of someone who grew up with it, for people with another first
-  language. A learner like that took the spelling course and kept getting
+- English fluency (`en-fluent`, 118 concepts in eleven areas,
+  `subjects/en-fluent/`, December 2026): for people who are fluent and grew up
+  with another language, so that they can be as much themselves in English as
+  they are at home. A learner like that took the spelling course and kept getting
   lost, because it asks the ear to settle questions (is the *a* in *cabin*
-  the one in *cape*?) and theirs couldn't. It did fine when the answer was
-  in the letters, or in two recordings side by side. The grammar course
-  assumes the same ear. We first thought of English as one of the languages,
-  built from its parts, but someone who reads novels doesn't need that. It's
-  one course and not two, because here the parts rest on each other: you
-  can't tell where to pause in a long sentence until you see how it's built,
-  and the stressed word and *a* or *the* both depend on what's news. So it's
-  a subject, and what settles an answer is the meaning, the page, a pair of
-  recordings, or how the learner's own language does it. The tutor starts in
-  English and offers any other language. It teaches from its first message
-  (`opening` in `worker/subjects.ts`). At first it asked what they'd like to be
-  easier, offered five topics and then asked for a few sentences from a book,
-  and the learner spent the start of the lesson looking for one (December 2026).
-  Eli wants flow, and finding material is the tutor's job: it writes a sentence,
-  quotes a book it knows, tells a story a few lines at a time, or uses what the
-  learner brings, but doesn't ask for it. We thought about giving it Project
-  Gutenberg to search and left it out, since a sentence written to fit the
-  concept is usually better. It isn't told anything about a
-  particular learner: Eli knew what the first one needed and left it out, so
-  they could say it in their own words.
+  the one in *cape*?) and theirs couldn't. The grammar course assumes the same
+  ear. It took four tries to find the goal. We thought of English built from its
+  parts, like Portuguese, then of reading aloud, then of staying with a passage,
+  and Eli found each one too narrow: they were skills, and the goal is above
+  them. One question runs under all of it: why this way and not another, and
+  what does it do to the person who hears it?
+  It has its own prompt (`talk`, `talkPrompt` in `worker/prompt.ts`). On the
+  subjects' prompt, a lesson felt to Eli like a tutor judged on how much it
+  covers: four concepts in six minutes, eight of his ten answers only taps or
+  edits, and exercises taken nearly word for word from our notes on the map. For
+  someone fluent a conversation is the practice, so the tutor talks with them
+  about something, and English comes up in it. We took out what pushed it on and
+  didn't add an order to go slowly. Eli wants it on a long leash: the prompt says
+  what we're after and what we've learned, and the tutor finds out what the goal
+  means for this learner. The map is there for breadth, with no stages and no
+  exercises in its notes, only what there is to notice.
+  The tutor brings the material. The first lesson asked for sentences from a
+  book, and the learner spent the start of it looking for one. We thought about
+  letting it search Project Gutenberg and left that out: it can write a line or
+  quote one it's sure of. It starts in English and offers any other language, and
+  it isn't told anything about a particular learner: Eli knew what the first one
+  needed and left it out, so they could say it in their own words.
   There's no recording. The learner listens, says it and judges, and a
   person who hears them read can tell them the rest: Eli wants Mundo for the
   fundamentals, not for fine adjustments of pronunciation. The voice is

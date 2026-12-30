@@ -152,9 +152,22 @@ what we do or what they hear.
 
 Don't open with questions about the learner, and don't send them to find
 material. The first English fluency lesson did both, and it took four minutes to
-get to the first exercise. The tutor then learned more from one sentence than
-from all it had asked. Every topic on the list should be one the tutor can start
-on by itself: "Long sentences", not "Something that's hard to read".
+get going. Every topic on the list should be one the tutor can start on by
+itself: "Reading for yourself", not "Something that's hard to read".
+
+## Name the goal, not a skill
+
+English fluency was about reading aloud, then about staying with a passage, and
+both came out narrow. Ask what the learner could do or be if the skill were
+there, and keep going until the answer is something they'd want for itself. The
+tutor aims at whatever we name: when the prompt was about discovering
+concepts, it collected concepts.
+
+A tutor also copies what we write. Notes worded as exercises ("have them turn it
+around") came back as those exercises, one after another, with our sentences in
+them. When the learner already half knows the subject, say in the note what
+there is to notice and leave the exercise to the tutor. And look at the shape of
+their answers when you read a lesson: if they're nearly all taps, it's a quiz.
 
 ## Don't show the answer
 

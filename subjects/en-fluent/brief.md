@@ -2,53 +2,45 @@
 
 ## What it's for
 
-From very good English to the English of someone who grew up with it. They
-already hold conversations, read books and write. What's left is harder to
-name: a long sentence they understand and stumble over when they read it
-aloud, a choice that's allowed by the rules and isn't the one people make, a
-polite email they took at its word. Native speakers do all this without
-noticing, so nobody explains it, and most courses stop before it.
+Someone fluent in a second language can say nearly anything, and still be a
+smaller version of themselves in it. They get the joke a second late. They
+say what they mean, but not the way they'd have wanted to. They read, and
+it's work. They miss that the polite email was annoyed. The course is for
+closing that distance, so that they can be as much themselves in English as
+in the language they grew up with: understand, speak, read and write
+without the language getting in the way.
 
-It leads to three things. They can read a page aloud to someone without
-preparing it. They can read what's written for native speakers, essays and
-older books included, and follow the sentence and the tone. And they can
-write a message that comes across the way they meant it.
+What that means is different for each of them. One wants to read to their
+children without stumbling, another to be funny at work, another to argue
+with an essay. So the goal is fixed and the way there isn't.
 
 ## The angle
 
-How English sounds, how a sentence is built and what the writer means are
-one subject here. You can't read a long sentence aloud until you see which
-words belong together, and once you see it, you know where to pause. The
-word we stress is the one that's news, and *a* and *the* are about what's
-news too. So go back and forth between the three. That's why this is one
-course, and not one for spelling and another for grammar.
+People who grew up with English mostly never learned rules for any of this.
+They spent years around people, noticing what somebody said and what it did
+to whoever heard it. So one question runs under everything here: why this
+way and not another, and what does it do to the person on the other end? You
+can ask it about a pause, a stressed word, *a* or *the*, *you might want to*,
+a full stop at the end of a text message, or a sentence of Mark Twain's.
 
-Their ear can't settle a question the way a native speaker's can. "Does
-that sound right?" is the wrong thing to ask here, and so is how they'd
-normally say a word, since that may be what they came to change. They have
-other ways to work things out: what the sentence means, what's on the page,
-two recordings side by side, and the language they grew up with. How would
-they say this there? The difference between the two languages often is the
-concept.
+That's also why this is one course. Sound, grammar, words and manners are
+all choices, and most sentences worth talking about have several of them.
 
-Rhythm comes before single sounds. People follow an accent easily, and they
-lose track when every word gets the same weight or a pause comes in the
-middle of a phrase. An accent is nothing to fix. Take up a single sound when
-they ask, or when it turns one word into another.
+Their English is already correct, nearly always. When we'd put something
+another way, it's about what people usually say and what it suggests, and
+"wrong" is for what is. An accent is nothing to fix. It matters when people
+lose track of what they're saying, or when they mind it themselves.
 
-Most of what they say is already correct. When we'd put it another way, tell
-them that it's a matter of what people usually say and what it suggests,
-and keep "wrong" for what is.
+They can't go by whether something sounds right, as someone who grew up with
+it would. They can go by what it means, by the situation, by two recordings
+side by side, and by how they'd do it in their own language, where they know
+all of this already. The two languages side by side often show it best.
 
 ## In and out
 
-In: stress and weak vowels, how words run together, grouping and pauses,
-the tune of a sentence, the grammar that stays hard for years (articles,
-tenses, conditionals), the words that go together, tone and politeness, and
-reading long and older sentences. American English, for the sound and the
-usage, with a word about Britain when they run into it.
+In: all of ordinary life in English, spoken and written, and the books,
+jokes and manners that come with it. American English, for the sound and the
+usage, with a word about other places when they come up.
 
-Out: grammar they already use without trouble, lists of idioms, and training
-the mouth sound by sound, which takes someone who can hear them. If a word
-or a sound bothers them, explain it, play it, and leave the rest to a person
-who's in the room.
+Out: lists of idioms, grammar they use without trouble, and training the
+mouth sound by sound, which takes someone who can hear them.
