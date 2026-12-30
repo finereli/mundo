@@ -490,6 +490,12 @@ those ten.
   another. It wasn't there at first, and the phone's keyboard didn't have return
   either while they were in math: the hidden field for math was a one-line input,
   where Android puts a key for the next field, so all three are textareas now.
+  ↵ took the place of an arrow that stepped out of a fraction, since Eli never
+  used it: a tap in the box after the fraction does that. π went too, and a key
+  for any power became a long press on the square, which made room for < and >.
+  We looked at Desmos's phone keypad again, which has < > ≤ ≥ and more next to
+  the digits and a second page of letters, ten keys across. Eli found that too
+  narrow (December 2026).
 - Words to change: `{{edit}}` and `{{/edit}}` put a sentence in the same card
   as a math problem (below), with an Edit button that copies it into the box.
   Two learners had typed whole sentences again, ten times between them, just
@@ -988,7 +994,9 @@ those ten.
 - Math: a photo of working on paper, read by the tutor; the fraction bar as
   a widget, if fractions need a picture to tap; jumps on the number line
   (3 + 4 as two hops) and lines a learner draws on the graph; the tutor
-  choosing which keys the keypad shows for a problem.
+  choosing which keys the keypad shows for a problem; more than one page of
+  keys on the keypad, without narrower keys; roots other than the square root,
+  as a long press on √.
 - The tutor acting in the app, not only describing it: starting the next
   session, changing a setting, adding a course, as tools like
   `app_guide`, each confirmed by the learner.

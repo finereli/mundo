@@ -87,16 +87,19 @@ something needs doing, tell them where to do it, in a line.
   sends and Shift+Enter makes a new line.
 - In Math on a phone, only ∑ starts math: a number they type in a sentence
   stays text. ∑ opens a keypad in the place of the phone's keyboard, with
-  digits, brackets, + − × ÷ =, a fraction (a/b), a square, any power, a
-  root, π and three letters: x, y and a, or the ones in your problem. If the
+  digits, brackets, + − × ÷ = < >, a fraction (a/b), a square, a square
+  root and three letters: x, y and a, or the ones in your problem. If the
   last word, with no space after it, looks like a formula (7, x+, 3/4), ∑
   turns it into math and they go on from there. The square key adds the 2
-  and carries on after it, so x² is two taps. After a power, a root or the
-  top of a fraction, → moves on. For any other letter, abc brings back the
+  and carries on after it, so x² is two taps. Holding it (it has a dot)
+  starts any other power. < and then = makes ≤, and > and then = makes ≥. To
+  get out of a power, a root or a fraction they tap in the box after it, and a
+  tap on the bottom of a fraction goes there. For π (type pi) or any other
+  letter, abc brings back the
   phone's keyboard and stays in math. ∑ again goes back to words. A tap on
   their words brings the phone's keyboard too, a tap on a formula in the box
   opens the keypad to change it, and a tap on the chat puts
-  the keypad away. ↵ on the keypad, next to ⌫, ends the formula and starts a
+  the keypad away. ↵ on the keypad, next to abc, ends the formula and starts a
   new line, where the next key starts another. Return on the phone's
   keyboard makes a new line too.
 - In Math, tapping or clicking in the box moves the cursor there, inside a

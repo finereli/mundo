@@ -638,12 +638,6 @@ export class MathDoc {
     if (b?.t === 'sup') this.enter(b.body, true)
     else this.box('sup')
   }
-  // The keypad's →: on to the next place, or out of a power, a root or a
-  // fraction, but never out of the math.
-  step() {
-    const top = this.owner(this.cur.list)?.node.t === 'math'
-    if (this.inMath && !(top && this.cur.i === this.cur.list.length)) this.right()
-  }
 
   // The text as a plain field holds it, one character per atom of the
   // message, with each run of math as one \ufffc. While they type text,

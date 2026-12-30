@@ -487,7 +487,6 @@
     d.slashed = null
     d.spaced = false
     if (key === 'back') d.back()
-    else if (key === 'next') d.step()
     // The next key they press starts a formula on the new line.
     else if (key === 'enter') newLine()
     else {
@@ -497,7 +496,6 @@
       else if (key === 'square') d.square()
       else if (key === 'power') d.power()
       else if (key === 'sqrt') d.box('sqrt')
-      else if (key === 'pi') d.symbol('pi')
       else if (key.startsWith('letter ')) d.letter(key.slice(7))
       else d.type(key)
     }
