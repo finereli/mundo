@@ -23,6 +23,7 @@ const LEAD_MS = 300
 const CARRIER: Record<string, { phrase: string; ms: number }> = {
   'pt-PT': { phrase: 'A palavra é...', ms: 1000 },
   'en-CA': { phrase: 'The word is...', ms: 600 },
+  'en-US': { phrase: 'The word is...', ms: 600 },
 }
 const RATE = 24000
 const QUIET = 0.01 // of the loudest 10 ms

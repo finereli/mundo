@@ -1,0 +1,638 @@
+{
+  "stages": [
+    {
+      "name": "How a word sounds",
+      "about": "What the spelling tells them and what it doesn't. They read many words they've never heard said, so this is where a word they know turns out to sound different. Go through it quickly if they have it.",
+      "concepts": [
+        {
+          "id": "word-stress",
+          "name": "One syllable is stressed",
+          "requires": [],
+          "note": "Play [[banana]] and [[cabinet]]. One syllable in each is longer and higher than the others: which? Then words they use every day (tomorrow, hospital, computer). Ask how their first language does it, since in some languages the stress is nearly always in the same place."
+        },
+        {
+          "id": "schwa",
+          "name": "The weak vowel (schwa)",
+          "requires": [
+            "word-stress"
+          ],
+          "note": "In banana they'll see three a's. Play it: only the middle one is a full a. Then about, sofa, problem, support. Have them tap the weak vowels, and then predict them in a word they haven't heard, from the stress."
+        },
+        {
+          "id": "stress-moves",
+          "name": "The stress moves when the ending changes",
+          "requires": [
+            "word-stress",
+            "schwa"
+          ],
+          "note": "photograph, photography, photographic; economy, economic. Which syllable each time, and what happens to the vowels around it? Then a new one: from democracy, where would the stress be in democratic?"
+        },
+        {
+          "id": "noun-verb-stress",
+          "name": "A record, to record",
+          "requires": [
+            "word-stress"
+          ],
+          "note": "a present and to present, an object and to object. Play them in short sentences. The noun has the stress first and the verb second. Not every pair does it (answer, travel)."
+        },
+        {
+          "id": "compound-stress",
+          "name": "A greenhouse and a green house",
+          "requires": [
+            "word-stress"
+          ],
+          "note": "Play both in a sentence. When two words have become the name of one kind of thing, we stress the first: bus stop, coffee cup, reading glasses. Then have them sort some from their own kitchen."
+        },
+        {
+          "id": "vowel-patterns",
+          "name": "What the letters say about the vowel",
+          "requires": [],
+          "note": "cap and cape, hop and hope, dinner and diner. The letters after the vowel usually tell you. With one consonant in the middle they don't: robot and cabin look alike and sound different, so tell them that one has to be heard. Play the word before you ask about it."
+        },
+        {
+          "id": "ed-sounds",
+          "name": "The three sounds of -ed",
+          "requires": [],
+          "note": "[[walked]], [[played]], [[wanted]]. When do we hear another syllable? Only after t or d. Many people learn to say it in all of them, so have them count the syllables in jumped, asked, needed, watched."
+        },
+        {
+          "id": "s-sounds",
+          "name": "The sounds of -s",
+          "requires": [
+            "ed-sounds"
+          ],
+          "note": "cats, dogs, buses. It works the same way as -ed: a new syllable only when we couldn't hear the s without one. washes, thinks, judges, reads."
+        },
+        {
+          "id": "quiet-letters",
+          "name": "Letters we don't say",
+          "requires": [
+            "vowel-patterns"
+          ],
+          "note": "comfortable, vegetable, Wednesday, castle, salmon, half. Nobody can work these out, so tell them, a few at a time, when one turns up in what they read."
+        }
+      ]
+    },
+    {
+      "name": "The beat of a sentence",
+      "about": "The biggest change for most people, and it helps everything after it: some words are said in full and the rest go by quickly.",
+      "concepts": [
+        {
+          "id": "content-words",
+          "name": "The words that carry the news",
+          "requires": [
+            "word-stress"
+          ],
+          "note": "My train is late, so I'll be there at nine. Cut it to four words for a telegram. The ones they keep (train, late, there, nine) are the ones we stress. Then the same with a sentence from their book."
+        },
+        {
+          "id": "weak-words",
+          "name": "The small words go weak",
+          "requires": [
+            "schwa",
+            "content-words"
+          ],
+          "note": "to, of, and, for, at, can, was: play [[a cup of tea]] and [[bread and butter]] and ask which vowel they hear in of and and. It's the schwa again. Their full forms come back at the end of a sentence (What are you looking at?)."
+        },
+        {
+          "id": "can-cant",
+          "name": "Can and can't",
+          "requires": [
+            "weak-words"
+          ],
+          "note": "Play [[I can go]] and [[I can't go]]. The t is hard to hear, so how do people tell? can is weak and can't has a full vowel. So a careful, full can may be heard as can't."
+        },
+        {
+          "id": "beat",
+          "name": "English goes by its stressed words",
+          "requires": [
+            "content-words",
+            "weak-words"
+          ],
+          "note": "This sums up the ones before: stress, the weak vowel and the weak words. Dogs chase cats. The dogs chase the cats. The dogs have been chasing the cats. Play them. The last has more than twice the words and doesn't take anywhere near twice as long. What do we do with the small words? Then have them pick the stressed words in a line of their own and say it."
+        },
+        {
+          "id": "focus-word",
+          "name": "One word stands out",
+          "requires": [
+            "beat"
+          ],
+          "note": "In each group of words we stress one the most, and usually it's the last one that carries news: I left my keys in the CAR. Have them find it in several, including some that end in a small word (I've been waiting for you, Put it on)."
+        }
+      ]
+    },
+    {
+      "name": "Words run together",
+      "about": "A phrase is said as if it were one long word. Hearing this also helps them follow people who talk fast.",
+      "concepts": [
+        {
+          "id": "link-consonant",
+          "name": "A consonant moves on to the next word",
+          "requires": [
+            "beat"
+          ],
+          "note": "Play [[an apple]] and [[pick it up]]. Where does the n seem to belong? Have them mark the places in turn it off, half an hour, one of us."
+        },
+        {
+          "id": "link-same",
+          "name": "The same sound twice is said once",
+          "requires": [
+            "link-consonant"
+          ],
+          "note": "[[black coat]], [[big game]], [[this side]]. How many k's do they hear? We hold the sound a little and don't say it again."
+        },
+        {
+          "id": "link-vowels",
+          "name": "From vowel to vowel",
+          "requires": [
+            "link-consonant"
+          ],
+          "note": "[[go out]], [[see it]], [[the end]]. There's a little w or y between them that nobody writes. The lips are already round after go: what comes out if you don't stop?"
+        },
+        {
+          "id": "american-t",
+          "name": "The soft t",
+          "requires": [
+            "link-consonant"
+          ],
+          "note": "[[water]], [[got it]], [[a lot of]]. In American English a t between two vowels sounds close to a quick d. It's fine to say a clear t, but they need to recognize this one."
+        },
+        {
+          "id": "dropped-sounds",
+          "name": "Sounds we leave out",
+          "requires": [
+            "link-consonant",
+            "weak-words"
+          ],
+          "note": "[[next door]], [[last night]], [[tell him]], [[ask her]]. Three consonants in a row are hard for everyone, so we drop the middle one, and him and her lose the h when they're weak. Which sound went?"
+        },
+        {
+          "id": "contractions",
+          "name": "I'd, she'll, would've",
+          "requires": [
+            "weak-words"
+          ],
+          "note": "These are weak words that got a spelling. Without them people sound stiff, or as if they're insisting. When would we say I will and not I'll? And what is the d in I'd rather, and in I'd seen it?"
+        }
+      ]
+    },
+    {
+      "name": "Groups and pauses",
+      "about": "How to read a long sentence aloud: find the groups, and pause between them, not inside them. The grammar in this stage is there because it tells them where the groups are.",
+      "concepts": [
+        {
+          "id": "word-groups",
+          "name": "We speak in groups of words",
+          "requires": [
+            "beat",
+            "link-consonant"
+          ],
+          "note": "The old man at the corner / sells flowers / on Sundays. Give them a sentence without the marks and have them bracket the groups. A test: could someone stop there without sounding as if they'd forgotten the next word? Never after the, of or a."
+        },
+        {
+          "id": "eyes-ahead",
+          "name": "Look ahead while you read",
+          "requires": [
+            "word-groups"
+          ],
+          "note": "People who read aloud well are looking at the next group while they say this one. Have them take in one group, look up and say it, then the next. It's slow at first. The pauses at the ends of groups are where there's time to look."
+        },
+        {
+          "id": "core",
+          "name": "The core of the sentence",
+          "requires": [
+            "word-groups"
+          ],
+          "note": "The letter that my brother sent from Boston last summer never arrived. Who or what is it about, and what happened to it? The letter never arrived. Find it in longer sentences, since everything else hangs on it."
+        },
+        {
+          "id": "long-subject",
+          "name": "A pause after a long subject",
+          "requires": [
+            "core"
+          ],
+          "note": "We don't write a comma there, and people reading aloud often pause: The people who live next door / are moving. Have them find the place where the subject ends, first in short ones and then in sentences from their book."
+        },
+        {
+          "id": "opening-pause",
+          "name": "An opening, then the main part",
+          "requires": [
+            "core"
+          ],
+          "note": "When the rain finally stopped, we walked home. The first part leaves us waiting. Have them turn it around (We walked home when...) and see what happens to the comma and the pause."
+        },
+        {
+          "id": "comma-meaning",
+          "name": "Two commas around extra information",
+          "requires": [
+            "core"
+          ],
+          "note": "The passengers who were tired fell asleep. The passengers, who were tired, fell asleep. In which one did everyone sleep? Play both. We say the extra part a little lower and quicker, and then go back up."
+        },
+        {
+          "id": "not-every-comma",
+          "name": "Commas and pauses aren't the same",
+          "requires": [
+            "long-subject",
+            "opening-pause",
+            "comma-meaning"
+          ],
+          "note": "This sums up the last three. Some pauses have no comma (after a long subject) and some commas hardly get a pause (Yes, please. a big, old house). The comma is there for the eye, and the group is what we say."
+        },
+        {
+          "id": "other-marks",
+          "name": "Semicolon, colon, dash and brackets",
+          "requires": [
+            "not-every-comma"
+          ],
+          "note": "What does each one lead them to expect? A colon: here it comes. A semicolon: another sentence, close to this one. A dash: a turn, or a surprise. Brackets: said quietly, on the side. Have them read one sentence with each."
+        },
+        {
+          "id": "nested",
+          "name": "A sentence inside a sentence",
+          "requires": [
+            "comma-meaning",
+            "long-subject"
+          ],
+          "note": "Start with The dog barked, and add to it in steps until there's a clause inside a clause. Then go the other way: a long sentence from an older book, taken apart until the core is left, and read aloud whole."
+        }
+      ]
+    },
+    {
+      "name": "The tune",
+      "about": "How the voice goes up and down, and what a listener understands from it. Play pairs, since it's much easier to hear in two than in one.",
+      "concepts": [
+        {
+          "id": "falling",
+          "name": "Down when we're done",
+          "requires": [
+            "focus-word"
+          ],
+          "note": "Play [[You left the door open.]] Where does the voice go on the last stressed word? People hear that fall as the end. Without it they wait for more."
+        },
+        {
+          "id": "yes-no-rise",
+          "name": "Up when we ask yes or no",
+          "requires": [
+            "falling"
+          ],
+          "note": "[[You left the door open?]] against [[You left the door open.]] The same words. Which one is a question, and how do they know?"
+        },
+        {
+          "id": "wh-fall",
+          "name": "Down again with where, who and why",
+          "requires": [
+            "yes-no-rise"
+          ],
+          "note": "[[Where did you leave the keys?]] They may expect it to go up like the last one. Play it. Then ask which kind each of these is, before they play it: Are you coming? When are you coming?"
+        },
+        {
+          "id": "more-coming",
+          "name": "Not finished yet",
+          "requires": [
+            "falling",
+            "word-groups"
+          ],
+          "note": "When the rain stopped, ... Our voice stays up a little at the end of a group when there's more to come. Lists do the same: apples, bread, cheese and milk, up until the last. Have them mark each comma up or down."
+        },
+        {
+          "id": "or-questions",
+          "name": "Tea or coffee?",
+          "requires": [
+            "yes-no-rise",
+            "more-coming"
+          ],
+          "note": "Up on tea and down on coffee: choose one. Up at the end: would you like something hot? What would a waiter understand from each? The voice needs a full stop to go down here."
+        },
+        {
+          "id": "tags",
+          "name": "..., isn't it?",
+          "requires": [
+            "yes-no-rise",
+            "falling"
+          ],
+          "note": "It's cold, isn't it? Up means that I'm asking, and down means that I expect you to agree. Which would they use about the weather? And about a train that may have left? Write the sure one with a full stop for the voice."
+        },
+        {
+          "id": "tune",
+          "name": "The tune tells the listener what to do",
+          "requires": [
+            "more-coming",
+            "wh-fall",
+            "tags"
+          ],
+          "note": "This sums up the stage: down for finished, up for your turn or wait, there's more. So why does Where did you... go down? The word where already says that it's a question. Then give them a short dialogue to mark and read."
+        },
+        {
+          "id": "new-given",
+          "name": "What's new gets the stress",
+          "requires": [
+            "focus-word"
+          ],
+          "note": "A: I bought a car. B: What kind of car? We don't stress car the second time, since you already have it. Have them find where the stress goes in the answers to three questions about one sentence."
+        },
+        {
+          "id": "contrast",
+          "name": "Stress that means \"not the other one\"",
+          "requires": [
+            "new-given"
+          ],
+          "note": "I didn't say he took it. Put the stress on each word in turn: what does each version suggest? The recording can't show this one, so describe it and have them say it."
+        },
+        {
+          "id": "reading-dialogue",
+          "name": "Reading a dialogue aloud",
+          "requires": [
+            "tune",
+            "contrast",
+            "eyes-ahead"
+          ],
+          "note": "\"You're late,\" she said. The words in quotes have a tune of their own, and she said is low and quick after it. How would they say it if she's angry, or worried? Use a page with two people talking."
+        }
+      ]
+    },
+    {
+      "name": "Grammar that stays hard",
+      "about": "What people still hesitate over after years of good English. In each there's a choice, and both sentences may be correct and mean different things. So ask what the difference is, not which one is right.",
+      "concepts": [
+        {
+          "id": "a-the",
+          "name": "A and the: does the listener know which one?",
+          "requires": [
+            "new-given"
+          ],
+          "note": "I saw a dog. The dog was limping. Why did it change? Then harder: Close the door. The sun. We went to a restaurant and the waiter was rude (who said there was a waiter?). Ask how their first language shows this, if it does."
+        },
+        {
+          "id": "no-article",
+          "name": "No article: things in general",
+          "requires": [
+            "a-the"
+          ],
+          "note": "Dogs bark. The dogs barked. Life is short; the life of a sailor. Go to school, go to the school. When do we leave it out?"
+        },
+        {
+          "id": "article-kind",
+          "name": "A for a kind, the for the only one",
+          "requires": [
+            "a-the"
+          ],
+          "note": "She's a doctor. She's the doctor. a sun, the sun. He's not a Shakespeare. Then take a paragraph with the articles gone, and have them fill in the blanks and say why."
+        },
+        {
+          "id": "perfect-now",
+          "name": "I did and I have done",
+          "requires": [],
+          "note": "I lost my keys. I've lost my keys. After which one are they still lost? The second is about now. Then why we can't say I have seen him yesterday: yesterday is a finished time."
+        },
+        {
+          "id": "perfect-ing",
+          "name": "I've read it, I've been reading it",
+          "requires": [
+            "perfect-now"
+          ],
+          "note": "Which one says I finished the book? And How long have you lived here?, where many languages use the plain present. Have them say how theirs does it."
+        },
+        {
+          "id": "past-perfect",
+          "name": "What had already happened",
+          "requires": [
+            "perfect-now"
+          ],
+          "note": "When we arrived, they ate. When we arrived, they'd eaten. Who missed dinner? Once the order is clear, writers go back to the simple past, so look for that in a story."
+        },
+        {
+          "id": "ing-now",
+          "name": "I live here, I'm living here",
+          "requires": [],
+          "note": "Which sounds as if it might change? Then You're being silly and You're silly, and He's always losing his keys, where the speaker is a bit annoyed."
+        },
+        {
+          "id": "future-choices",
+          "name": "Will, going to, I'm meeting",
+          "requires": [
+            "ing-now"
+          ],
+          "note": "The phone rings: I'll get it. I'm going to paint the kitchen. I'm meeting Ann at six. When was each one decided?"
+        },
+        {
+          "id": "unreal",
+          "name": "If I were, if I had known",
+          "requires": [
+            "past-perfect"
+          ],
+          "note": "If I have time and If I had time: which one sounds hopeful? The past form here isn't about the past, it's about how far from real it is. Then one step further back: if I had known. The same step makes I wanted to ask you politer than I want to."
+        },
+        {
+          "id": "would-used",
+          "name": "Would and used to",
+          "requires": [
+            "unreal"
+          ],
+          "note": "Every summer we'd swim in the river. We used to live there, but not we would live there. What kind of verb is each? Stories about childhood are full of these."
+        },
+        {
+          "id": "ing-to",
+          "name": "Stop smoking, stop to smoke",
+          "requires": [],
+          "note": "He stopped smoking. He stopped to smoke. Then remember, forget and try. -ing often looks at something real or already going on, and to looks ahead. Many verbs just take one of them (enjoy, avoid, want), and those you tell them."
+        },
+        {
+          "id": "asking-inside",
+          "name": "A question inside a sentence",
+          "requires": [],
+          "note": "Where is it? Do you know where it is? What happened to is? We ask only once in a sentence. Have them wrap some direct questions in Could you tell me and I wonder."
+        }
+      ]
+    },
+    {
+      "name": "Words that go together",
+      "about": "Beyond knowing a word: which words it's used with, and what we choose it for.",
+      "concepts": [
+        {
+          "id": "collocation",
+          "name": "Words that keep company",
+          "requires": [],
+          "note": "We make a mistake and do the dishes, and rain is heavy, not strong. Nobody can work these out. So the habit to build is to take a new word along with its neighbours. Have them hunt for pairs in a paragraph they've just read."
+        },
+        {
+          "id": "particles",
+          "name": "What up, out and off add",
+          "requires": [
+            "collocation"
+          ],
+          "note": "eat and eat up, use up, clean up: what does up add? Then figure out, find out, work out; and call off, put off. There's usually a thread, and it doesn't cover every case. Let them guess one from the thread and check it in a sentence."
+        },
+        {
+          "id": "two-layers",
+          "name": "Ask and inquire",
+          "requires": [
+            "collocation"
+          ],
+          "note": "get and obtain, buy and purchase, enough and sufficient. The short ones are the old English words, and most of the long ones came through French and Latin. Which would they use with a friend? Speakers of a Romance language often reach for the long one first, since it looks familiar."
+        },
+        {
+          "id": "suggests",
+          "name": "What a word suggests",
+          "requires": [
+            "two-layers"
+          ],
+          "note": "thrifty and cheap, curious and nosy, slim and skinny. Would they like to be called that? Take a sentence and change one word until it turns unkind."
+        },
+        {
+          "id": "picture-words",
+          "name": "The picture inside a phrase",
+          "requires": [
+            "collocation"
+          ],
+          "note": "run out of time, a warm welcome, fall behind. We talk about time as money and about moods as up and down. Once they see the picture, a new phrase is easier to guess. Then an idiom with a story behind it, which you just tell."
+        },
+        {
+          "id": "from-context",
+          "name": "Working out a word from its sentence",
+          "requires": [
+            "particles",
+            "picture-words"
+          ],
+          "note": "Take a hard word from what they're reading and cover it. What must it mean, roughly? Is it good or bad? Does it matter, or can they read on? People who read a lot do this and look up very little."
+        }
+      ]
+    },
+    {
+      "name": "Between the lines",
+      "about": "What people mean that the words don't say. Much of it is habit and can't be worked out, so tell them plainly, and let them try it on something they've received or written.",
+      "concepts": [
+        {
+          "id": "register",
+          "name": "Who are you talking to?",
+          "requires": [
+            "two-layers",
+            "contractions"
+          ],
+          "note": "One request three ways: to a friend, to a neighbour you don't know well, to an office. What changed? Length, contractions, the choice of words. Then put a message of theirs one step up or down."
+        },
+        {
+          "id": "softening",
+          "name": "Asking politely",
+          "requires": [
+            "register",
+            "unreal"
+          ],
+          "note": "Send me the file. Could you send me the file? I was wondering if you could... What makes each one softer? They've met the step back in time before, with if I had. In many languages the direct one is perfectly polite, and in English it can sound like an order."
+        },
+        {
+          "id": "hints",
+          "name": "Saying no without saying it",
+          "requires": [
+            "softening"
+          ],
+          "note": "That's an interesting idea. I'm not sure that would work. You might want to check that. What would they do after hearing each? Tell them what it usually means, and that it depends on the person."
+        },
+        {
+          "id": "understatement",
+          "name": "Not bad",
+          "requires": [
+            "hints"
+          ],
+          "note": "not bad, a bit of a problem, I wasn't thrilled. The speaker means more than the words say. How big is the problem? And quite good, which is warmer in America than in Britain."
+        },
+        {
+          "id": "irony",
+          "name": "When they mean the opposite",
+          "requires": [
+            "understatement"
+          ],
+          "note": "Oh, great. Another meeting. How do we know? Something doesn't fit: the words are happy and the situation isn't. In print there's no voice to help, so look for what doesn't fit. Use a line from a book they like."
+        },
+        {
+          "id": "emphasis",
+          "name": "Moving the weight",
+          "requires": [
+            "focus-word",
+            "core"
+          ],
+          "note": "I do like it. It was Tom who called. What I need is sleep. What does each one push forward, and what would someone have said just before it?"
+        },
+        {
+          "id": "coming-across",
+          "name": "How a message comes across",
+          "requires": [
+            "hints",
+            "emphasis",
+            "suggests"
+          ],
+          "note": "Take something they wrote. Who will read it, and what will that person think they want, and feel? Then change as little as possible. If it's fine as it is, say so."
+        }
+      ]
+    },
+    {
+      "name": "Reading what's written for native speakers",
+      "about": "Long sentences, older books and arguments. They bring the page, and use everything from before on it.",
+      "concepts": [
+        {
+          "id": "signposts",
+          "name": "Words that show where an argument goes",
+          "requires": [
+            "core"
+          ],
+          "note": "however, granted, after all, for that matter, let alone. Hide what comes after however and have them predict it. Granted is the one people miss: the writer agrees for a moment and is about to turn."
+        },
+        {
+          "id": "pointing-back",
+          "name": "What this, it and which point to",
+          "requires": [
+            "core"
+          ],
+          "note": "In a paragraph with several, have them say in their own words what each one stands for. Sometimes this means a whole paragraph. When a sentence stops making sense, that's the first place to look."
+        },
+        {
+          "id": "left-out",
+          "name": "Words the writer left out",
+          "requires": [
+            "core"
+          ],
+          "note": "Some like it hot, others cold. She can swim and he can't. The book I bought. What's missing? They'll put it back without trouble once they look for it."
+        },
+        {
+          "id": "turned-around",
+          "name": "Sentences turned around",
+          "requires": [
+            "nested",
+            "emphasis"
+          ],
+          "note": "Never had I seen such a thing. On the hill stood a house. Had I known... Have them put each one back in its usual order, and then say what the writer gained."
+        },
+        {
+          "id": "older-english",
+          "name": "Older books",
+          "requires": [
+            "turned-around",
+            "left-out"
+          ],
+          "note": "I know not. He had but one coat. She was grown quite tall. A few habits explain most of it, and the sentences are longer because readers were used to that. Take a paragraph and have them say it the way we'd say it now."
+        },
+        {
+          "id": "writers-voice",
+          "name": "Hearing the writer",
+          "requires": [
+            "older-english",
+            "irony",
+            "signposts"
+          ],
+          "note": "Two short passages about the same kind of thing, by different writers. Who's joking, who's angry, who's sure? How can they tell? Then read a paragraph aloud the way that writer would have said it."
+        },
+        {
+          "id": "hard-page",
+          "name": "A hard page, start to finish",
+          "requires": [
+            "writers-voice",
+            "nested",
+            "from-context",
+            "eyes-ahead"
+          ],
+          "note": "This puts it all together. They choose a page that's a little too hard. First the core of each long sentence, then the groups, then the few words that matter. Then they read it aloud whole, and say what was hard."
+        }
+      ]
+    }
+  ]
+}

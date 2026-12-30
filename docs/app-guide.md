@@ -108,11 +108,16 @@ something needs doing, tell them where to do it, in a line.
   and keeps what was in it. Autocorrect works while they type text, and is
   off while they type math.
 
+- They can write in any language, in every course. A line that starts in
+  Hebrew or Arabic runs from the right, in the box and in the messages.
+- Nothing records them. In English fluency they listen, read aloud and
+  judge for themselves.
+
 ## In the conversation
 
 - Green words with a small speaker play the word in a native voice when
   tapped. In Portuguese the voice is from Portugal, in Macedonian from
-  North Macedonia, in Russian from Russia, in English spelling it's Canadian, in Hebrew from Israel. English grammar
+  North Macedonia, in Russian from Russia, in English spelling it's Canadian, in English fluency American, in Hebrew from Israel. English grammar
   has no voice. In Hebrew a word can be played with its vowels while the
   button shows it without nikud. When the tutor asks how a word is spelled, its button
   says "the word" or a label from the tutor in italics instead of
@@ -134,9 +139,9 @@ something needs doing, tell them where to do it, in a line.
   them and send; anything already in the box stays above. On a computer, > at
   the start of a line does the same with the latest card (in Math too, but not
   while typing math, where it's a >), and that card's button shows a blue >. They can press it again for another version.
-- In English grammar, you can ask what each word is: they tap a word and pick a
+- In English grammar and English fluency, you can ask what each word is: they tap a word and pick a
   label, and tap it again to undo.
-- In English spelling and Hebrew, the tutor can ask them to tap letters
+- In English spelling, English fluency and Hebrew, the tutor can ask them to tap letters
   inside a word, like a vowel they barely say or the letters of a root: tap a letter to choose it, again to undo, then Send.
 - The tutor can write sentences with boxes in them. Type the missing word (in Math, usually a number) in each box (Enter moves to the
   next one) and tap Send; you don't have to type the sentences out.

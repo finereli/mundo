@@ -1,5 +1,7 @@
-// Hebrew inside an app that runs left to right (the he-read course). The
-// browser already puts Hebrew letters in order inside an English sentence;
+// Hebrew inside an app that runs left to right. This is the he-read course's
+// rule; elsewhere a line that mixes Hebrew and English is dir="auto" (way in
+// lib/markdown.ts).
+// The browser already puts Hebrew letters in order inside an English sentence;
 // what it can't know is which way a whole line runs, so we tell it: right to
 // left when the line has Hebrew and no Latin letters. dir="auto" goes by the
 // first letter instead, and would turn "\u05e1\u05e4\u05e8 means book" around.

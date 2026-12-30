@@ -40,6 +40,12 @@ knows every word by ear and none by eye: that's the Hebrew course
 (`subjects/he-read/`), which runs as a subject, since their ear has the
 answers. Write down what they have and what they lack before anything else.
 
+The same subject can need two courses. English spelling and grammar were
+made for people who grew up with English, and ask them to go by ear. A
+learner with another first language got lost there: the ear was what they
+came to improve. English fluency (`subjects/en-fluent/`) settles its answers
+by meaning, by what's on the page and by two recordings side by side.
+
 The one who writes in the chat isn't always the one who learns. In Math
 kids (`subjects/math-kids/`) a parent writes and a small child learns, so the
 tutor has its own prompt (`pairPrompt`), and the record is about the child.
@@ -180,7 +186,9 @@ adding a rule for that one incident.
   the widgets, and what the app shows before the first message.
 - Typing, if they need another alphabet (`src/lib/translit.ts`), and `rtl`
   if it's written from right to left (`src/lib/hebrew.ts`).
-- The voice: check that it reads single words the way you mean. The Hebrew one
+- The voice: check that it reads single words the way you mean, and sentences
+  too if a note sends the learner to listen for something. The American one
+  doesn't pause where a note said it did. The Hebrew one
   guesses the vowels of a bare word, so the tutor writes nikud for it.
 - `docs/app-guide.md`, for whatever is new for the learner to see.
 - `CLAUDE.md` and `README.md`: the decisions and their reasons.

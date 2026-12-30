@@ -8,8 +8,9 @@ from the very beginning), the experiment in `docs/ideas.md`, built in
 December 2026 after the Portuguese course app (since retired) felt like it wasn't making
 Eli think. Since then it also teaches subjects that aren't languages,
 anything a learner can work out by thinking and that we can lay out as a
-graph of concepts: English spelling, English grammar, math, first math
-for a parent and a child together, and reading and writing Hebrew so far.
+graph of concepts: English spelling, English grammar, English fluency for people who grew up
+with another language, math, first math for a parent and a child together,
+and reading and writing Hebrew so far.
 
 Svelte 5 PWA on the pwa kit (shell, login, settings, updates in
 `shared/`, copied from Slow Reader with their `pwa-kit` headers), and a
@@ -328,6 +329,33 @@ those ten.
   punctuation and writing) were written by Opus for a home-schooled learner's language arts
   (The Core's grammar stage), and the learners correct them by using
   them: nobody reviewed them first.
+- English fluency (`en-fluent`, 71 concepts in nine stages,
+  `subjects/en-fluent/`, December 2026): from very good English to the
+  English of someone who grew up with it, for people with another first
+  language. A learner like that took the spelling course and kept getting
+  lost, because it asks the ear to settle questions (is the *a* in *cabin*
+  the one in *cape*?) and theirs couldn't. It did fine when the answer was
+  in the letters, or in two recordings side by side. The grammar course
+  assumes the same ear. We first thought of English as one of the languages,
+  built from its parts, but someone who reads novels doesn't need that. It's
+  one course and not two, because here the parts rest on each other: you
+  can't tell where to pause in a long sentence until you see how it's built,
+  and the stressed word and *a* or *the* both depend on what's news. So it's
+  a subject, and what settles an answer is the meaning, the page, a pair of
+  recordings, or how the learner's own language does it. The tutor starts in
+  English and offers any other language. It isn't told anything about a
+  particular learner: Eli knew what the first one needed and left it out, so
+  they could say it in their own words.
+  There's no recording. The learner listens, says it and judges, and a
+  person who hears them read can tell them the rest: Eli wants Mundo for the
+  fundamentals, not for fine adjustments of pronunciation. The voice is
+  American (en-US-JennyNeural, chosen because it pauses at commas). We
+  measured it before writing the notes: it goes up for a question and down
+  at a full stop, but it runs through a long subject without a pause and
+  goes up on every *tea or coffee?* and *isn't it?*. So the tutor writes the
+  punctuation it wants on a button that hides the words
+  (`[[?Would you like tea, or coffee. | choose one]]`). Opus wrote the map,
+  and nobody has reviewed it.
 - Hebrew reading and writing (`he-read`, 62 concepts in eight stages,
   `subjects/he-read/`, December 2026): for someone who speaks Hebrew
   fluently and is starting to read and write it. It's a subject, not a
@@ -353,7 +381,10 @@ those ten.
   brackets, and `[[סֵפֶר | ספר]]` plays the first and shows the second.
   Right to left is in `src/lib/hebrew.ts`: a line with Hebrew and no Latin
   letters runs from the right, and so do its widgets (`dir="auto"` goes by
-  the first letter, so it's only in the box). Hebrew inside a line has a
+  the first letter, so in this course it's only in the box, since an English
+  sentence here can start with a Hebrew word. Every other course uses it for
+  each line that mixes the two, and in the box, so a learner and a tutor can
+  write in Hebrew anywhere). Hebrew inside a line has a
   class but no `dir`, since a word with one bold letter is two runs, and
   the browser would put them in the wrong order. A letter and its nikud
   count as one letter in every widget. `{{letters: root letters | מכתב}}`
@@ -1018,7 +1049,8 @@ those ten.
   and Azure's pronunciation assessment (the same key as the voices) scores
   each word and sound against the sentence they meant; and an unscripted
   one, a conversation with a model that hears audio itself, not a
-  transcript, and can say which sound was off.
+  transcript, and can say which sound was off. Azure also scores pauses and
+  intonation, but only for American English (checked December 2026).
 - What the tutor makes of the record. Read it against the conversations
   after a few weeks of lessons: does the tutor log what matters, does it
   change the maps, and do the changes it makes for one learner belong in

@@ -373,12 +373,12 @@
 
 {#snippet theirs(content: string)}
   {#each mine(content) as p, k (k)}
-    {#if p.kind === 'show'}<Sentence show={p.text} />{:else if p.kind === 'numberline'}<NumberLine body={p.text} />{:else if p.kind === 'graph'}<Graph body={p.text} />{:else if p.kind === 'blanks'}<Blanks body={p.text} answer />{:else if p.kind === 'drill'}<Drill body={p.text} answer />{:else if math}<p>{@html withMath(p.text)}</p>{:else if lang?.rtl}{#each p.text.split('\n') as l, j (j)}<p class="mine" dir={dirOf(l)}>{@html dress(esc(l)) || '&nbsp;'}</p>{/each}{:else}<p>{p.text}</p>{/if}
+    {#if p.kind === 'show'}<Sentence show={p.text} />{:else if p.kind === 'numberline'}<NumberLine body={p.text} />{:else if p.kind === 'graph'}<Graph body={p.text} />{:else if p.kind === 'blanks'}<Blanks body={p.text} answer />{:else if p.kind === 'drill'}<Drill body={p.text} answer />{:else if math}<p dir="auto">{@html withMath(p.text)}</p>{:else if lang?.rtl}{#each p.text.split('\n') as l, j (j)}<p class="mine" dir={dirOf(l)}>{@html dress(esc(l)) || '&nbsp;'}</p>{/each}{:else}<p dir="auto">{p.text}</p>{/if}
   {/each}
 {/snippet}
 
 {#snippet reply(content: string, streaming: boolean, choose: boolean, seq?: number, said?: string)}
-  {@const ps = parts(content, streaming)}
+  {@const ps = parts(content, streaming, lang?.rtl)}
   {@const used = answers(ps, said)}
   {#each ps as p, k (k)}
     {#if p.kind === 'text'}{@html p.html}
@@ -403,7 +403,7 @@
     {:else if p.kind === 'plot'}<Graph body={p.body} live={choose} id={seq === undefined ? undefined : `${seq}:${k}`} />
     {:else if choose && p.kind === 'choices'}
       <div class="choices">
-        {#each p.options as o (o)}<button class="choice" onclick={() => send(o)}>{o}</button>{/each}
+        {#each p.options as o (o)}<button class="choice" dir="auto" onclick={() => send(o)}>{o}</button>{/each}
       </div>
     {/if}
   {/each}
@@ -503,7 +503,7 @@
           maxHeight={160}
           placeholder="Your answer…"
           lang={st.lang}
-          dir={lang?.rtl ? 'auto' : undefined}
+          dir="auto"
           autocorrect={lang?.rtl ? 'off' : undefined}
           autocomplete="off"
           autocapitalize="sentences"
@@ -629,6 +629,8 @@
     overflow-wrap: anywhere;
   }
   .msg :global(p) { margin: 0 0 0.6em; }
+  /* Each line of a paragraph starts from the side of its own first letter. */
+  .msg :global(p[dir='auto']) { unicode-bidi: plaintext; }
   .msg :global(p:last-child) { margin-bottom: 0; }
   /* A widget they've answered: it's in their bubble now. Hidden, not taken out,
      so their taps are still there if the message doesn't go through. */

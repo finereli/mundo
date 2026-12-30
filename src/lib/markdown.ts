@@ -41,9 +41,15 @@ const SPEAKER = '<svg class="ear" viewBox="0 0 24 24" width="14" height="14" fil
 
 // The direction of a line, as an attribute, from what the learner sees in it:
 // not a hidden word, a marker's name or a link's address.
+// Hebrew, Arabic and the other scripts written from the right.
+const RIGHT = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/
+// Mixed lines (Hebrew with an English word in it) go by their first letter, as
+// anywhere on the web, except in the Hebrew course, where an English sentence
+// can start with a Hebrew word.
+let auto = true
 const way = (s: string) => {
   const seen = s.replace(/\[\[\?[^\]]*\]\]/g, '').replace(/\{\{\s*\w+:/g, '').replace(/https?:\S+/g, '')
-  return dirOf(seen) ? ' dir="rtl"' : ''
+  return dirOf(seen) ? ' dir="rtl"' : auto && RIGHT.test(seen) ? ' dir="auto"' : ''
 }
 
 // The name of a concept with a reminder behind it, {{remind: tag test | ...}}
@@ -295,7 +301,9 @@ function sentences(line: string): string[] {
   return out
 }
 
-export function parts(src: string, streaming = false): Part[] {
+// hebrew: this is the Hebrew course (way).
+export function parts(src: string, streaming = false, hebrew = false): Part[] {
+  auto = !hebrew
   src = braced(src).replace(ONE_LINE, '{{edit}}\n$1\n{{/edit}}')
   // While a reply streams, a marker can be half-written: hide it until it's
   // whole. A card still being written fills as it comes.
