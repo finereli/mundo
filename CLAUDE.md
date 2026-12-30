@@ -470,7 +470,7 @@ those ten.
   digits and symbols on different screens, and Eli found writing
   (x − a)(x + a) = x² + ax − ax − a² there terrible. The row of keys over the
   box had no x, no + and no digits. So on a phone ∑ now opens a keypad in the
-  place of the keyboard, laid out like Desmos's, and that formula takes one
+  place of the keyboard, and that formula takes one
   tap a character. 1 2 3 are on top, as on a phone and in the drill. The
   square key steps back out, since most powers are squares. The letters are
   x, y and a, and one the tutor's problem uses takes the key of one it doesn't
@@ -495,7 +495,11 @@ those ten.
   for any power became a long press on the square, which made room for < and >.
   We looked at Desmos's phone keypad again, which has < > ≤ ≥ and more next to
   the digits and a second page of letters, ten keys across. Eli found that too
-  narrow (December 2026).
+  narrow (December 2026). ⌫ and ↵ are in the bottom right corner, where the
+  phone's keyboard has them, since he kept reaching for them there. abc used to
+  bring the phone's keyboard back and stay in math, which felt odd without the
+  math keys, so now it goes back to words, like ∑. A letter that isn't on the
+  keypad is typed there, and ∑ takes it into the formula before it.
 - Words to change: `{{edit}}` and `{{/edit}}` put a sentence in the same card
   as a math problem (below), with an Edit button that copies it into the box.
   Two learners had typed whole sentences again, ten times between them, just

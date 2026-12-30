@@ -57,7 +57,7 @@ function formula(s: string): boolean {
   if (/\d(st|nd|rd|th|am|pm)$/i.test(s) || /^[-–—]$/.test(s)) return false
   const longest = Math.max(0, ...(s.replace(/sqrt|sin|cos|tan|log|ln|pi/gi, '').match(/[a-z]+/gi) ?? []).map((w) => w.length))
   const signs = /[0-9+\-–—−*×÷·/=^<>≤≥≠%√²³]/.test(s)
-  return signs ? longest < 3 : /^[(]?[a-zπ][),]?$/i.test(s)
+  return signs ? longest < 3 : /^([(]?[a-zπ][),]?|pi)$/i.test(s)
 }
 // The bracketed group a string starts with, or nothing.
 function group(s: string): string {

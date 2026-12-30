@@ -1,11 +1,12 @@
 <script lang="ts">
   // The keys for math on a phone, in the place of its keyboard, which puts
   // letters, digits and symbols on three different screens. ∑ opens it, and
-  // what they press goes into the same box (MathBox.pressKey). It's laid out
-  // like the Desmos keypad, but with 1 2 3 on top, as on a phone and in the
-  // drill. On its side a phone has little height, so the same keys go in
+  // what they press goes into the same box (MathBox.pressKey). The digits
+  // have 1 2 3 on top, as on a phone and in the drill, and ⌫ and ↵ are in the
+  // bottom right corner, where the phone's keyboard has them. On its side a phone has little height, so the same keys go in
   // three rows. The letters are the ones in the lesson (lib/letters.ts),
-  // and abc brings back the phone's keyboard for any other. ↵ is there since
+  // and abc goes back to words and the phone's keyboard, as ∑ does. Another
+  // letter is typed there, and ∑ takes it into the formula. ↵ is there since
   // people work a problem out one line under another. A power that isn't a
   // square is a long press on the square, since most powers are squares.
   import { keyboard } from '../lib/keyboard.svelte'
@@ -37,7 +38,7 @@
     k('mi', '-', 'Minus', '−'),
     k('pl', '+', 'Plus'),
     k('eq', '=', 'Equals'),
-    k('ab', 'abc', "The phone's keyboard", 'abc', 'word'),
+    k('ab', 'abc', 'Back to words', 'abc', 'word'),
   ])
 
   // A key works as the finger lands, like the phone's own. abc waits for the
@@ -105,17 +106,17 @@
     touch-action: manipulation;
     grid-template: repeat(5, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr));
     grid-template-areas:
-      'fr sq rt lt gt de'
-      'v0 op n1 n2 n3 di'
-      'v1 cl n4 n5 n6 ti'
-      'v2 co n7 n8 n9 mi'
-      'ab en do n0 eq pl';
+      'fr sq rt lt gt ti'
+      'v0 op n1 n2 n3 mi'
+      'v1 cl n4 n5 n6 pl'
+      'v2 di n7 n8 n9 de'
+      'ab co do n0 eq en';
   }
   .flat {
     grid-template: repeat(3, minmax(0, 1fr)) / repeat(10, minmax(0, 1fr));
     grid-template-areas:
-      'fr sq v0 op n1 n2 n3 di rt de'
-      'lt gt v1 cl n4 n5 n6 ti mi pl'
+      'fr sq v0 op n1 n2 n3 ti lt gt'
+      'rt di v1 cl n4 n5 n6 mi pl de'
       'ab co v2 do n7 n8 n9 n0 eq en';
   }
   button {

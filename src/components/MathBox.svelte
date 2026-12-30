@@ -489,9 +489,10 @@
     if (key === 'back') d.back()
     // The next key they press starts a formula on the new line.
     else if (key === 'enter') newLine()
+    // Back to words: math without the math keys felt odd.
+    else if (key === 'abc') return toggle()
     else {
       d.intoMath()
-      if (key === 'abc') return toKeyboard()
       if (key === 'frac') d.fraction()
       else if (key === 'square') d.square()
       else if (key === 'power') d.power()

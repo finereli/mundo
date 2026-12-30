@@ -94,12 +94,13 @@ something needs doing, tell them where to do it, in a line.
   and carries on after it, so x² is two taps. Holding it (it has a dot)
   starts any other power. < and then = makes ≤, and > and then = makes ≥. To
   get out of a power, a root or a fraction they tap in the box after it, and a
-  tap on the bottom of a fraction goes there. For π (type pi) or any other
-  letter, abc brings back the
-  phone's keyboard and stays in math. ∑ again goes back to words. A tap on
+  tap on the bottom of a fraction goes there. ∑ again
+  or abc goes back to words and the phone's keyboard. For π or a letter that
+  isn't on the keypad, they type pi or the letter there, right after the
+  formula with no space, and ∑ takes it in. A tap on
   their words brings the phone's keyboard too, a tap on a formula in the box
   opens the keypad to change it, and a tap on the chat puts
-  the keypad away. ↵ on the keypad, next to abc, ends the formula and starts a
+  the keypad away. ↵ on the keypad, at the bottom right under ⌫, ends the formula and starts a
   new line, where the next key starts another. Return on the phone's
   keyboard makes a new line too.
 - In Math, tapping or clicking in the box moves the cursor there, inside a
