@@ -83,7 +83,7 @@
           "requires": [
             "word-stress"
           ],
-          "note": "My train is late, so I'll be there at nine. Cut it to four words for a telegram. The ones they keep (train, late, there, nine) are the ones we stress. Then the same with a sentence from their book."
+          "note": "My train is late, so I'll be there at nine. Cut it to four words for a telegram. The ones they keep (train, late, there, nine) are the ones we stress. Then the same with a longer sentence."
         },
         {
           "id": "weak-words",
@@ -187,7 +187,7 @@
             "beat",
             "link-consonant"
           ],
-          "note": "The old man at the corner / sells flowers / on Sundays. Give them a sentence without the marks and have them bracket the groups. A test: could someone stop there without sounding as if they'd forgotten the next word? Never after the, of or a."
+          "note": "The old man at the corner / sells flowers / on Sundays. Give them a sentence without the marks and ask where they'd pause. A test: could someone stop there without sounding as if they'd forgotten the next word? Never after the, of or a."
         },
         {
           "id": "eyes-ahead",
@@ -211,7 +211,7 @@
           "requires": [
             "core"
           ],
-          "note": "We don't write a comma there, and people reading aloud often pause: The people who live next door / are moving. Have them find the place where the subject ends, first in short ones and then in sentences from their book."
+          "note": "We don't write a comma there, and people reading aloud often pause: The people who live next door / are moving. Have them find the place where the subject ends, first in short ones and then in longer ones."
         },
         {
           "id": "opening-pause",
@@ -453,7 +453,7 @@
           "id": "collocation",
           "name": "Words that keep company",
           "requires": [],
-          "note": "We make a mistake and do the dishes, and rain is heavy, not strong. Nobody can work these out. So the habit to build is to take a new word along with its neighbours. Have them hunt for pairs in a paragraph they've just read."
+          "note": "We make a mistake and do the dishes, and rain is heavy, not strong. Nobody can work these out. So the habit to build is to take a new word along with its neighbours. Have them hunt for pairs in a paragraph you give them."
         },
         {
           "id": "particles",
@@ -494,13 +494,13 @@
             "particles",
             "picture-words"
           ],
-          "note": "Take a hard word from what they're reading and cover it. What must it mean, roughly? Is it good or bad? Does it matter, or can they read on? People who read a lot do this and look up very little."
+          "note": "Take a hard word in a sentence and cover it. What must it mean, roughly? Is it good or bad? Does it matter, or can they read on? People who read a lot do this and look up very little."
         }
       ]
     },
     {
       "name": "Between the lines",
-      "about": "What people mean that the words don't say. Much of it is habit and can't be worked out, so tell them plainly, and let them try it on something they've received or written.",
+      "about": "What people mean that the words don't say. Much of it is habit and can't be worked out, so tell them plainly, and let them try it on messages people might really send.",
       "concepts": [
         {
           "id": "register",
@@ -542,7 +542,7 @@
           "requires": [
             "understatement"
           ],
-          "note": "Oh, great. Another meeting. How do we know? Something doesn't fit: the words are happy and the situation isn't. In print there's no voice to help, so look for what doesn't fit. Use a line from a book they like."
+          "note": "Oh, great. Another meeting. How do we know? Something doesn't fit: the words are happy and the situation isn't. In print there's no voice to help, so look for what doesn't fit. Make one up, or use a line from a book you both know."
         },
         {
           "id": "emphasis",
@@ -561,13 +561,13 @@
             "emphasis",
             "suggests"
           ],
-          "note": "Take something they wrote. Who will read it, and what will that person think they want, and feel? Then change as little as possible. If it's fine as it is, say so."
+          "note": "Take a message someone might send (a note to a neighbour about noise, a request to a teacher), or one of theirs if they've brought it. Who will read it, and what will that person think they want, and feel? Then change as little as possible. If it's fine as it is, say so."
         }
       ]
     },
     {
       "name": "Reading what's written for native speakers",
-      "about": "Long sentences, older books and arguments. They bring the page, and use everything from before on it.",
+      "about": "Long sentences, older books and arguments. They use everything from before on whole passages.",
       "concepts": [
         {
           "id": "signposts",
@@ -630,7 +630,7 @@
             "from-context",
             "eyes-ahead"
           ],
-          "note": "This puts it all together. They choose a page that's a little too hard. First the core of each long sentence, then the groups, then the few words that matter. Then they read it aloud whole, and say what was hard."
+          "note": "This puts it all together. Take a passage that's a little too hard. First the core of each long sentence, then the groups, then the few words that matter. Then they read it aloud whole, and say what was hard."
         }
       ]
     }

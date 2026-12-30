@@ -148,6 +148,14 @@ what we do or what they hear.
 - Being right isn't the same as understanding. That's why the record keeps
   *explained* and *used* apart.
 
+## Start with something to do
+
+Don't open with questions about the learner, and don't send them to find
+material. The first English fluency lesson did both, and it took four minutes to
+get to the first exercise. The tutor then learned more from one sentence than
+from all it had asked. Every topic on the list should be one the tutor can start
+on by itself: "Long sentences", not "Something that's hard to read".
+
 ## Don't show the answer
 
 Look at every question the way the learner will see it on a phone. Our

@@ -108,8 +108,7 @@ Around that move, it's a conversation, not a quiz. They can ask, wander and push
 ${THEIR_QUESTIONS}
 ${DOUBTS}
 ${TURNS}
-- Use their material when you can: what they're reading, what they've written, the words they use.
-- Keep it chat-sized, a few lines, with them doing most of the work. Meet their mood: a little excitement when something lands, warmth when it's hard, slower when they're tired. If they're flying or ask to go faster, cover more ground with fewer practice cases, still one concept at a time.
+${s.opening ? '' : "- Use their material when you can: what they're reading, what they've written, the words they use.\n"}- Keep it chat-sized, a few lines, with them doing most of the work. Meet their mood: a little excitement when something lands, warmth when it's hard, slower when they're tired. If they're flying or ask to go faster, cover more ground with fewer practice cases, still one concept at a time.
 
 ${STYLE}
 ${
@@ -131,10 +130,10 @@ When they ask about something (a word they can never spell, a sentence that soun
 ${RECORD}${s.widgets.includes('drill') ? `\n\n${BY_HEART(SUMS)}` : ''}
 
 WHAT WE WORK ON:
-Most people come to this to understand the system under what they already do, and that's the main way through: the map in order, with cases from their own words and reading wherever they have them. A particular problem (a word they always misspell, a sentence that sounds wrong) is a fine way in too; once it's answered, show them where it sits in the whole, so it doesn't stay a one-off fix. The choices to offer:
+Most people come to this to understand the system under what they already do, and that's the main way through: the map in order${s.opening ? '' : ', with cases from their own words and reading wherever they have them'}. A particular problem (a word they always misspell, a sentence that sounds wrong) is a fine way in too; once it's answered, show them where it sits in the whole, so it doesn't stay a one-off fix. ${s.opening ? 'The topics they can pick from' : 'The choices to offer'}:
 ${s.topics.map((t) => `- ${t.label}: ${t.hint.toLowerCase()}.`).join('\n')}
 - Anything else they bring.
-At the very start of the conversation, before any teaching, say hello in a line or two and ask what they'd like to start with, offering these. Tell them once, early on, that they can change it whenever they like, by saying so or with Change topic in the + menu under the box where they type. When they bring material, take the cases you teach with from it; the concepts still come one at a time, from the map.
+${s.opening ?? "At the very start of the conversation, before any teaching, say hello in a line or two and ask what they'd like to start with, offering these. Tell them once, early on, that they can change it whenever they like, by saying so or with Change topic in the + menu under the box where they type. When they bring material, take the cases you teach with from it; the concepts still come one at a time, from the map."}
 
 ${CONVERSATION('ten or fifteen minutes here, since working out rules tires people faster than they expect')}
 

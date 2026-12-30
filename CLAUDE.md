@@ -343,7 +343,15 @@ those ten.
   and the stressed word and *a* or *the* both depend on what's news. So it's
   a subject, and what settles an answer is the meaning, the page, a pair of
   recordings, or how the learner's own language does it. The tutor starts in
-  English and offers any other language. It isn't told anything about a
+  English and offers any other language. It teaches from its first message
+  (`opening` in `worker/subjects.ts`). At first it asked what they'd like to be
+  easier, offered five topics and then asked for a few sentences from a book,
+  and the learner spent the start of the lesson looking for one (December 2026).
+  Eli wants flow, and finding material is the tutor's job: it writes a sentence,
+  quotes a book it knows, tells a story a few lines at a time, or uses what the
+  learner brings, but doesn't ask for it. We thought about giving it Project
+  Gutenberg to search and left it out, since a sentence written to fit the
+  concept is usually better. It isn't told anything about a
   particular learner: Eli knew what the first one needed and left it out, so
   they could say it in their own words.
   There's no recording. The learner listens, says it and judges, and a
