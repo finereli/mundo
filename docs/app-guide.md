@@ -96,7 +96,9 @@ something needs doing, tell them where to do it, in a line.
   phone's keyboard and stays in math. ∑ again goes back to words. A tap on
   their words brings the phone's keyboard too, a tap on a formula in the box
   opens the keypad to change it, and a tap on the chat puts
-  the keypad away. Return on the phone's keyboard makes a new line.
+  the keypad away. ↵ on the keypad, next to ⌫, ends the formula and starts a
+  new line, where the next key starts another. Return on the phone's
+  keyboard makes a new line too.
 - In Math, tapping or clicking in the box moves the cursor there, inside a
   fraction too. Backspace at the start of a fraction or power takes it away
   and keeps what was in it. Autocorrect works while they type text, and is

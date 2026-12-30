@@ -4,8 +4,10 @@
   // what they press goes into the same box (MathBox.pressKey). It's laid out
   // like the Desmos keypad, but with 1 2 3 on top, as on a phone and in the
   // drill. On its side a phone has little height, so the same keys go in
-  // three rows of ten. The letters are the ones in the lesson (lib/letters.ts),
-  // and abc brings back the phone's keyboard for any other.
+  // three rows. The letters are the ones in the lesson (lib/letters.ts),
+  // and abc brings back the phone's keyboard for any other. The top row has
+  // seven keys and the others six, since a new line was missing: people work
+  // a problem out one line under another.
   import { keyboard } from '../lib/keyboard.svelte'
   let { letters, onkey }: { letters: string[]; onkey: (key: string) => void } = $props()
 
@@ -16,13 +18,16 @@
 
   type Key = { key: string; label: string; name: string; at: string; kind?: 'num' | 'var' | 'word' }
   const k = (at: string, key: string, name = key, label = key, kind?: Key['kind']): Key => ({ key, label, name, at, kind })
-  const keys = $derived([
+  const top = [
     k('fr', 'frac', 'Fraction', 'a/b'),
     k('sq', 'square', 'Squared', '2'),
     k('pw', 'power', 'Power', 'n'),
     k('rt', 'sqrt', 'Square root', '√'),
     k('pi', 'pi', 'Pi', 'π'),
+    k('en', 'enter', 'New line', '↵'),
     k('de', 'back', 'Delete', '⌫'),
+  ]
+  const rest = $derived([
     ...letters.map((c, i) => k(`v${i}`, `letter ${c}`, c, c, 'var')),
     k('op', '(', 'Open bracket'),
     k('cl', ')', 'Close bracket'),
@@ -68,12 +73,15 @@
 <svelte:document onpointerup={release} onpointercancel={release} />
 
 <div class="pad" class:flat role="toolbar" tabindex="-1" aria-label="Math keypad" style:height="calc({height}px + var(--safe-bottom))" onpointerdown={(e) => e.preventDefault()} oncontextmenu={(e) => e.preventDefault()}>
-  {#each keys as { key, label, name, at, kind } (at)}
+  <div class="top">{#each top as t (t.at)}{@render button(t)}{/each}</div>
+  {#each rest as r (r.at)}{@render button(r)}{/each}
+</div>
+
+{#snippet button({ key, label, name, at, kind }: Key)}
     <button type="button" class={kind} class:lit={lit === key} style:grid-area={at} aria-label={name} onpointerdown={(e) => down(e, key)} onclick={(e) => click(e, key)}>
       {#if key === 'square' || key === 'power'}<span class="base"></span><sup>{label}</sup>{:else}{label}{/if}
     </button>
-  {/each}
-</div>
+{/snippet}
 
 <style>
   .pad {
@@ -91,18 +99,21 @@
     touch-action: manipulation;
     grid-template: repeat(5, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr));
     grid-template-areas:
-      'fr sq pw rt pi de'
+      'top top top top top top'
       'v0 op n1 n2 n3 di'
       'v1 cl n4 n5 n6 ti'
       'v2 co n7 n8 n9 mi'
       'ab ne do n0 eq pl';
   }
+  .top { grid-area: top; display: flex; gap: 5px; }
+  .top > button { flex: 1; min-width: 0; }
+  .flat .top { display: contents; }
   .flat {
-    grid-template: repeat(3, minmax(0, 1fr)) / repeat(10, minmax(0, 1fr));
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(11, minmax(0, 1fr));
     grid-template-areas:
-      'fr sq v0 op n1 n2 n3 di rt de'
-      'pw pi v1 cl n4 n5 n6 ti mi pl'
-      'ab ne v2 co n7 n8 n9 n0 do eq';
+      'fr sq v0 op n1 n2 n3 di rt en de'
+      'pw pi v1 cl n4 n5 n6 ti mi pl pl'
+      'ab ne v2 co n7 n8 n9 n0 do eq eq';
   }
   button {
     display: flex;

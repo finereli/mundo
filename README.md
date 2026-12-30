@@ -485,7 +485,11 @@ those ten.
   `inputmode="none"`, takes it. A phone resizes the page when its keyboard
   comes or goes, and `lib/keyboard.svelte.ts` waits for that to swap the two in
   the same frame. The keypad is as tall as their keyboard was, so the chat
-  hardly moves. Back on Android puts it away, through `CloseWatcher`.
+  hardly moves. Back on Android puts it away, through `CloseWatcher`. ↵ ends the
+  formula and starts another line, since people work a problem out one line under
+  another. It wasn't there at first, and the phone's keyboard didn't have return
+  either while they were in math: the hidden field for math was a one-line input,
+  where Android puts a key for the next field, so all three are textareas now.
 - Words to change: `{{edit}}` and `{{/edit}}` put a sentence in the same card
   as a math problem (below), with an Edit button that copies it into the box.
   Two learners had typed whole sentences again, ten times between them, just

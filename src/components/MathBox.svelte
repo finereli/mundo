@@ -10,6 +10,9 @@
   // move between the fields only when they type a letter (sync), since
   // Android opens a new field's keyboard on its letters, and someone
   // typing numbers had to go back to them each time.
+  // All three are textareas, never one-line inputs: in an input an Android
+  // keyboard has a key for the next field where return should be, and that
+  // key took the focus to another of our hidden fields.
   // On a computer it's all done from the keyboard: a number or / starts math.
   // On a phone nothing they type starts math, only ∑, which takes in the
   // formula they've just typed (MathDoc.absorb), or a tap on a formula. Both open our own keypad in the keyboard's place (Keypad.svelte).
@@ -42,8 +45,8 @@
   let html = $state('')
   let focused = $state(false)
   let tf = $state<HTMLTextAreaElement>()
-  let mf = $state<HTMLInputElement>()
-  let pf = $state<HTMLInputElement>()
+  let mf = $state<HTMLTextAreaElement>()
+  let pf = $state<HTMLTextAreaElement>()
   let box = $state<HTMLElement>()
   // They're typing on the keypad. While the two keyboards change places,
   // this is ahead of pad, which says whether the keypad is on the screen.
@@ -121,7 +124,7 @@
     if (had && at !== tf) go(tf)
   }
   // Leaving a field finishes the word being composed in it.
-  function go(f: HTMLInputElement | HTMLTextAreaElement) {
+  function go(f: HTMLTextAreaElement) {
     if (f !== tf) f.value = lastM = SENT
     moving = true
     f.focus()
@@ -170,7 +173,7 @@
   }
   // Math: the field keeps a little filler and every change is typing. On a
   // phone that can be either field, and for a moment either mode (sync).
-  function onMath(f: HTMLInputElement | HTMLTextAreaElement, e: Event) {
+  function onMath(f: HTMLTextAreaElement, e: Event) {
     const a = lastM
     const v = f.value
     let p = 0
@@ -189,11 +192,19 @@
     } else {
       // A space made nothing in math, so deleting one deletes nothing.
       for (const c of gone) if (c !== ' ' || !d.inMath) d.back()
-      for (const c of added) if (c !== '\u200b') d.type(c)
+      for (const c of added) {
+        if (c === '\n') newLine()
+        else if (c !== '\u200b') d.type(c)
+      }
     }
     lastM = v
     if (!(e as InputEvent).isComposing && ((v.length > 24 && !v.endsWith(' ')) || v.length < 2)) f.value = lastM = SENT
     show(/\p{L}/u.test(added))
+  }
+  // A formula is one line, so a new line ends it first.
+  function newLine() {
+    if (d.inMath) d.toggle()
+    d.type('\n')
   }
   function oninput(e: Event) {
     // A word the phone finishes as the keypad opens is in the message already.
@@ -267,10 +278,7 @@
         onenter?.()
         return
       } else if (!ours) return
-      else {
-        if (d.inMath) d.toggle()
-        d.type('\n')
-      }
+      else newLine()
     } else return
     e.preventDefault()
     show()
@@ -480,6 +488,8 @@
     d.spaced = false
     if (key === 'back') d.back()
     else if (key === 'next') d.step()
+    // The next key they press starts a formula on the new line.
+    else if (key === 'enter') newLine()
     else {
       d.intoMath()
       if (key === 'abc') return toKeyboard()
@@ -525,9 +535,11 @@
     spellcheck="true"
     aria-hidden="true"
   ></textarea>
-  <input
+  <textarea
     bind:this={mf}
     value={SENT}
+    rows="1"
+    tabindex="-1"
     {oninput}
     {onkeydown}
     {oncopy}
@@ -541,10 +553,12 @@
     autocorrect="off"
     spellcheck="false"
     aria-hidden="true"
-  />
-  <input
+  ></textarea>
+  <textarea
     bind:this={pf}
     value={SENT}
+    rows="1"
+    tabindex="-1"
     inputmode="none"
     {oninput}
     {onkeydown}
@@ -558,7 +572,7 @@
     autocorrect="off"
     spellcheck="false"
     aria-hidden="true"
-  />
+  ></textarea>
   <span class="view">{@html html}</span>
 </div>
 </div>
@@ -586,7 +600,7 @@
   .view { white-space: pre-wrap; }
   .mbox.focused { border-color: var(--accent-light); }
   .mbox.on { border-color: var(--accent); }
-  input, textarea {
+  textarea {
     position: absolute;
     resize: none;
     overflow: hidden;
