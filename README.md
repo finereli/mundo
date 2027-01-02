@@ -543,6 +543,13 @@ those ten.
   bring the phone's keyboard back and stay in math, which felt odd without the
   math keys, so now it goes back to words, like ∑. A letter that isn't on the
   keypad is typed there, and ∑ takes it into the formula before it.
+  A space key took the comma's place next to abc (January 2027), and holding the
+  period gives a comma, which learners had typed in a formula twice. Eli couldn't
+  write 1 1/3: a/b put the 1 on top. We thought of a long press on a/b for a
+  fraction beside the number, and he didn't want both. The space is a key you can
+  see, it's how you'd write it, and it's also the way out of a fraction, a power or
+  a root. On the keypad it never leaves math, as a space typed on a computer does
+  (`space` in `mathedit.ts`).
 - Words to change: `{{edit}}` and `{{/edit}}` put a sentence in the same card
   as a math problem (below), with an Edit button that copies it into the box.
   Two learners had typed whole sentences again, ten times between them, just

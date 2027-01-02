@@ -491,6 +491,7 @@
     else if (key === 'enter') newLine()
     // Back to words: math without the math keys felt odd.
     else if (key === 'abc') return toggle()
+    else if (key === 'space') d.space()
     else {
       d.intoMath()
       if (key === 'frac') d.fraction()
@@ -632,6 +633,7 @@
     max-width: 100%;
   }
   .view :global(.op) { padding: 0 0.18em; }
+  .view :global(.gap) { display: inline-block; width: 0.4em; }
   .view :global(.fn) { padding-right: 0.12em; }
   .view :global(.frac) { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 0.1em; font-size: 0.92em; line-height: 1.15; }
   .view :global(.frac > span) { display: block; padding: 0 0.15em; }

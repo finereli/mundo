@@ -8,7 +8,8 @@
   // and abc goes back to words and the phone's keyboard, as ∑ does. Another
   // letter is typed there, and ∑ takes it into the formula. ↵ is there since
   // people work a problem out one line under another. A power that isn't a
-  // square is a long press on the square, since most powers are squares.
+  // square is a long press on the square, since most powers are squares. The
+  // space is for 1 1/3 and for getting out of a fraction (MathDoc.space).
   import { keyboard } from '../lib/keyboard.svelte'
   let { letters, onkey }: { letters: string[]; onkey: (key: string) => void } = $props()
 
@@ -29,9 +30,9 @@
     ...letters.map((c, i) => k(`v${i}`, `letter ${c}`, c, c, 'var')),
     k('op', '(', 'Open bracket'),
     k('cl', ')', 'Close bracket'),
-    k('co', ',', 'Comma'),
+    k('sp', 'space', 'Space'),
     k('en', 'enter', 'New line'),
-    k('do', '.', 'Decimal point'),
+    { ...k('do', '.', 'Decimal point, or hold for a comma'), held: ',' },
     ...[...'0123456789'].map((c) => k(`n${c}`, c, c, c, 'num')),
     k('di', '÷', 'Divided by'),
     k('ti', '*', 'Times', '×'),
@@ -85,7 +86,8 @@
 <div class="pad" class:flat role="toolbar" tabindex="-1" aria-label="Math keypad" style:height="calc({height}px + var(--safe-bottom))" onpointerdown={(e) => e.preventDefault()} oncontextmenu={(e) => e.preventDefault()}>
   {#each keys as { key, label, name, at, kind, held } (at)}
     <button type="button" class={kind} class:lit={lit === key} style:grid-area={at} aria-label={name} onpointerdown={(e) => down(e, key, held)} onclick={(e) => click(e, key)}>
-      {#if key === 'square'}<span class="base"></span><sup>{label}</sup><span class="more"></span>{:else if key === 'enter'}<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v7H4m5-5-5 5 5 5" /></svg>{:else}{label}{/if}
+      {#if key === 'square'}<span class="base"></span><sup>{label}</sup>{:else if key === 'space'}<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v4h16v-4" /></svg>{:else if key === 'enter'}<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6v7H4m5-5-5 5 5 5" /></svg>{:else}{label}{/if}
+      {#if held}<span class="more"></span>{/if}
     </button>
   {/each}
 </div>
@@ -110,14 +112,14 @@
       'v0 op n1 n2 n3 mi'
       'v1 cl n4 n5 n6 pl'
       'v2 di n7 n8 n9 de'
-      'ab co do n0 eq en';
+      'ab sp do n0 eq en';
   }
   .flat {
     grid-template: repeat(3, minmax(0, 1fr)) / repeat(10, minmax(0, 1fr));
     grid-template-areas:
       'fr sq v0 op n1 n2 n3 ti lt gt'
       'rt di v1 cl n4 n5 n6 mi pl de'
-      'ab co v2 do n7 n8 n9 n0 eq en';
+      'ab sp v2 do n7 n8 n9 n0 eq en';
   }
   button {
     position: relative;

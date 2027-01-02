@@ -42,6 +42,14 @@ const SPACED = '=+−×÷<>≤≥≠'
 const ch = (c: string): Atom => ({ t: 'ch', c, k: /[0-9.]/.test(c) ? 'num' : /\p{L}/u.test(c) ? 'var' : 'op' })
 const sym = (w: string): Atom => ({ t: 'ch', k: 'sym', c: GREEK[w][0], tex: GREEK[w][1] })
 
+// The space from the keypad, between two things in one formula. In 1 1/3 it
+// only keeps the two numbers apart, so next to the fraction it's hidden.
+const gap = (n?: Atom) => n?.t === 'ch' && n.c === ' '
+const hidden = (list: Atom[], i: number) => {
+  const [b, a] = [list[i - 1], list[i + 1]]
+  return gap(list[i]) && a?.t === 'frac' && b?.t === 'ch' && b.k === 'num'
+}
+
 // Whether an atom can end an expression, so a word after it is prose.
 const ended = (n?: Atom) => !!n && (n.t !== 'ch' ? n.t !== 'tx' && n.t !== 'math' : n.k === 'num' || n.k === 'var' || n.k === 'sym' || n.c === ')' || n.c === '%')
 
@@ -250,13 +258,17 @@ export class MathDoc {
     if (n > 0) this.enter(k[n - 1], true)
     else this.cur = { list: o.list, i: o.j }
   }
-  back() {
+  back(): void {
     this.spaced = false
     if (this.remove()) return
     const { list, i } = this.cur
     if (i > 0) {
       const p = list[i - 1]
       const k = kids(p)
+      if (hidden(list, i - 1)) {
+        list.splice(--this.cur.i, 1)
+        return this.back()
+      }
       // Backspace after a box goes into it; an empty box just goes.
       // A run of math has no edge to see, so there it deletes as well.
       if (k.some((l) => l.length)) {
@@ -418,6 +430,7 @@ export class MathDoc {
     }
     this.spaced = false
     if (c === '/') return this.fraction()
+    if (!/[\p{L}0-9.(√]/u.test(c)) this.ungap()
     if (c === '^') return this.box('sup')
     const p = this.cur.list[this.cur.i - 1]
     if (c === '=' && p?.t === 'ch' && '<>!'.includes(p.c)) {
@@ -548,10 +561,30 @@ export class MathDoc {
     let o = this.owner(this.cur.list)!
     while (o.list !== this.doc) o = this.owner(o.list)!
     const body = (o.node as { body: Atom[] }).body
+    const space = gap(body[body.length - 1]) // it's a space in the text now
+    if (space) body.pop()
     if (!body.length) {
       this.doc.splice(o.j, 1)
       this.cur = { list: this.doc, i: o.j }
     } else this.cur = { list: this.doc, i: o.j + 1 }
+    if (space) this.put({ t: 'tx', c: ' ' })
+  }
+
+  // The keypad's space, which never leaves math: out of a power, a root or a
+  // fraction (from its top to its bottom first), and after a number or a
+  // letter a gap, so the next number starts afresh (1 1/3). After an
+  // operator, or with nothing written yet, it does nothing.
+  space() {
+    if (!this.inMath && this.before?.t !== 'math') return
+    this.intoMath()
+    const { list, i } = this.cur
+    if (this.inBox) {
+      if (list.length) this.out(list)
+    } else if (ended(this.before) && !gap(list[i])) this.put(ch(' '))
+  }
+  // x, a space and a plus: the space was on the way to the plus.
+  private ungap() {
+    if (gap(this.before)) this.cur.list.splice(--this.cur.i, 1)
   }
 
   // For the keypad (components/Keypad.svelte), whose keys are always math:
@@ -628,12 +661,14 @@ export class MathDoc {
   // Squares what's before the caret and stays after it.
   square() {
     this.collapse(1)
+    this.ungap()
     if (this.before?.t !== 'sup') this.put({ t: 'sup', body: [ch('2')] })
   }
   // A power, or back into the one just written: x with two powers in a row
   // means nothing.
   power() {
     this.collapse(1)
+    this.ungap()
     const b = this.before
     if (b?.t === 'sup') this.enter(b.body, true)
     else this.box('sup')
@@ -699,6 +734,7 @@ export class MathDoc {
       case 'tx':
         return `<span ${a}>${esc(n.c)}</span>`
       case 'ch':
+        if (gap(n)) return hidden(l, i) ? '' : `<span class="gap" ${a}></span>\u200b`
         if (n.k === 'var' || n.k === 'sym') return `<i ${a}>${esc(n.c)}</i>`
         if (n.k === 'fn') return `<span class="fn" ${a}>${n.c}</span>`
         if (SPACED.includes(n.c)) return `<span class="op" ${a}>${esc(n.c)}</span>\u200b`
@@ -745,13 +781,14 @@ export class MathDoc {
   }
 }
 
-const written = (list: Atom[]) => list.map((n) => (n.t === 'tx' ? n.c : n.t === 'math' && n.body.length ? `\\(${latex(n.body)}\\)` : '')).join('')
+const written = (list: Atom[]) => list.map((n) => (n.t === 'tx' ? n.c : n.t === 'math' && latex(n.body) ? `\\(${latex(n.body)}\\)` : '')).join('')
 
 function latex(list: Atom[]): string {
   let s = ''
-  for (const n of list) {
+  for (const [i, n] of list.entries()) {
     let p = ''
-    if (n.t === 'ch') p = n.k === 'fn' ? `\\${n.c}` : (n.tex ?? TEX[n.c] ?? n.c)
+    if (gap(n)) p = i && i < list.length - 1 && !hidden(list, i) ? '\\ ' : ''
+    else if (n.t === 'ch') p = n.k === 'fn' ? `\\${n.c}` : (n.tex ?? TEX[n.c] ?? n.c)
     else if (n.t === 'frac') p = `\\frac{${latex(n.num)}}{${latex(n.den)}}`
     else if (n.t === 'sup') p = `^{${latex(n.body)}}`
     else if (n.t === 'sqrt') p = `\\sqrt{${latex(n.body)}}`

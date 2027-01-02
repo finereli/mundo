@@ -93,8 +93,11 @@ something needs doing, tell them where to do it, in a line.
   turns it into math and they go on from there. The square key adds the 2
   and carries on after it, so x² is two taps. Holding it (it has a dot)
   starts any other power. < and then = makes ≤, and > and then = makes ≥. To
-  get out of a power, a root or a fraction they tap in the box after it, and a
-  tap on the bottom of a fraction goes there. ∑ again
+  get out of a power, a root or the bottom of a fraction they press the space key
+  next to abc (from the top it goes to the bottom), or tap in the box where they
+  want to go on. For 1⅓ they press 1, space, 1, a/b, 3: without the space, a/b
+  puts all of the number before it on top. Holding the period key gives a comma.
+  ∑ again
   or abc goes back to words and the phone's keyboard. For π or a letter that
   isn't on the keypad, they type pi or the letter there, right after the
   formula with no space, and ∑ takes it in. A tap on
